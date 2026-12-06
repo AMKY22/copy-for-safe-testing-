@@ -1,0 +1,1053 @@
+# Pages CMS configuration for MyZina  (https://pagescms.org)
+# Everything the website shows lives in the /data folder. Edit it with these forms.
+# NOTE: written from memory of the Pages CMS format — verify against https://pagescms.org/docs if a field looks wrong.
+
+media:
+  input: images
+  output: images
+
+content:
+
+  # ---------------- PRODUCTS ----------------
+  - name: products
+    label: Produits / منتجات
+    type: file
+    path: data/products.json
+    format: json
+    fields:
+      - name: products
+        label: Produits
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "Identifiant unique (sans espaces, ne jamais changer)", type: string, required: true }
+          - { name: fr, label: Nom (Français), type: string, required: true }
+          - { name: ar, label: الاسم (عربي), type: string, required: true }
+          - { name: img, label: Image de la carte, type: image }
+          - { name: is_new, label: "Badge ✨ Nouveau", type: boolean }
+          - { name: prestige, label: "Badge 👑 Prestige", type: boolean }
+          - name: variants
+            label: Variantes (goûts / formats) — au moins une
+            type: object
+            list: true
+            fields:
+              - { name: key, label: "Clé unique de la variante (ne jamais changer)", type: string, required: true }
+              - { name: fr, label: Nom (Français), type: string, required: true }
+              - { name: ar, label: الاسم (عربي), type: string, required: true }
+              - { name: img, label: Image, type: image }
+              - { name: prix, label: Prix (DA) par pièce, type: number, required: true }
+              - { name: prix_promo, label: Prix promo (DA) — laisser vide si aucune promo, type: number }
+              - name: ingredients
+                label: Ingrédients
+                type: object
+                fields:
+                  - { name: fr, label: Ingrédients (Français), type: string, list: true }
+                  - { name: ar, label: المكونات (عربي), type: string, list: true }
+              - name: nutrition
+                label: Valeurs nutritionnelles
+                type: object
+                fields:
+                  - { name: calories, label: Calories (ex 432 kcal), type: string }
+                  - { name: glucides, label: Glucides (ex 50 g), type: string }
+                  - { name: lipides, label: Lipides (ex 24 g), type: string }
+                  - name: bars
+                    label: Barres du graphique (0 à 100)
+                    type: object
+                    fields:
+                      - { name: cal, label: Calories, type: number }
+                      - { name: glu, label: Glucides, type: number }
+                      - { name: lip, label: Lipides, type: number }
+
+  # ---------------- CHOCOLATES ----------------
+  - name: chocolates
+    label: Chocolats & Coffrets / شوكولاتة
+    type: file
+    path: data/chocolates.json
+    format: json
+    fields:
+      - name: chocolates
+        label: Chocolats
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "Identifiant unique (ne jamais changer)", type: string, required: true }
+          - { name: img, label: Image, type: image }
+          - { name: price, label: Prix par chocolat (DA), type: number, required: true }
+          - { name: name_fr, label: Nom (Français), type: string }
+          - { name: desc_fr, label: Description (Français), type: string }
+          - { name: name_ar, label: الاسم (عربي), type: string }
+          - { name: desc_ar, label: الوصف (عربي), type: string }
+      - name: box_sizes
+        label: Tailles de coffret
+        type: object
+        list: true
+        fields:
+          - { name: size, label: Nombre de pièces, type: number, required: true }
+          - { name: discount_percent, label: Remise (%) — 0 si aucune, type: number }
+          - { name: label_fr, label: Libellé FR (ex pièces), type: string }
+          - { name: badge_fr, label: Badge FR (vide = aucun), type: string }
+          - { name: label_ar, label: Libellé AR, type: string }
+          - { name: badge_ar, label: Badge AR, type: string }
+
+  # ---------------- SETTINGS ----------------
+  - name: settings
+    label: Réglages (contact, livraison) / إعدادات
+    type: file
+    path: data/settings.json
+    format: json
+    fields:
+      - { name: site_title, label: Titre du site (onglet Google), type: string }
+      - { name: meta_description, label: Description Google, type: text }
+      - { name: phone_display, label: Téléphone affiché (ex +213 793 00 57 12), type: string }
+      - { name: whatsapp_number, label: "Numéro WhatsApp (chiffres seulement, ex 213793005712)", type: string }
+      - { name: email, label: Email, type: string }
+      - { name: address_fr, label: Adresse (Français), type: string }
+      - { name: address_ar, label: العنوان (عربي), type: string }
+      - { name: store_area_fr, label: Quartier boutique FR (retrait), type: string }
+      - { name: store_area_ar, label: حي المحل (عربي), type: string }
+      - { name: delivery_fee_alger, label: Frais de livraison Alger (DA), type: number }
+      - { name: delivery_fee_other, label: Frais de livraison autres wilayas (DA), type: number }
+      - { name: free_delivery_threshold, label: Livraison gratuite à partir de (DA), type: number }
+      - { name: wilayas, label: Wilayas proposées (ex "16 Alger"), type: string, list: true }
+      - { name: logo_header, label: Logo en-tête (chemin), type: string }
+      - { name: logo_footer, label: Logo pied de page (chemin), type: string }
+      - { name: logo_choco, label: Logo page chocolats (chemin), type: string }
+
+  # ---------------- SLIDER ----------------
+  - name: slides
+    label: Bannières du haut (slider) / البنرات
+    type: file
+    path: data/slides.json
+    format: json
+    fields:
+      - name: slides
+        label: Bannières
+        type: object
+        list: true
+        fields:
+          - { name: image, label: Image, type: image }
+          - { name: alt, label: Texte alternatif, type: string }
+          - { name: button_action, label: "Le bouton mène à (products / chocolates / quality)", type: string }
+          - name: fr
+            label: Français
+            type: object
+            fields:
+              - { name: eyebrow, label: Petit titre, type: string }
+              - { name: title, label: "Titre (HTML ok: <em>..</em>, <br>)", type: text }
+              - { name: desc, label: Description, type: text }
+              - { name: btn, label: Texte du bouton, type: string }
+          - name: ar
+            label: عربي
+            type: object
+            fields:
+              - { name: eyebrow, label: عنوان صغير, type: string }
+              - { name: title, label: "العنوان", type: text }
+              - { name: desc, label: الوصف, type: text }
+              - { name: btn, label: نص الزر, type: string }
+
+  # ---------------- TRUST BAR ----------------
+  - name: trust
+    label: Bandeau de confiance / شريط الثقة
+    type: file
+    path: data/trust.json
+    format: json
+    fields:
+      - { name: fr, label: Phrases (Français), type: string, list: true }
+      - { name: ar, label: العبارات (عربي), type: string, list: true }
+
+  # ---------------- TEXTS ----------------
+  # Placeholders like {phone}, {delivery_fee_alger}, {free_delivery_threshold}, {store_area} are filled in automatically from Réglages. Do not remove them.
+  - name: texts
+    label: Textes du site / نصوص الموقع
+    type: file
+    path: data/texts.json
+    format: json
+    fields:
+      - name: fr
+        label: Français
+        type: object
+        fields:
+          - name: nav0
+            label: "nav0"
+            type: text
+            description: "Nouveautés"
+          - name: nav1
+            label: "nav1"
+            type: text
+            description: "Nos Créations"
+          - name: nav2
+            label: "nav2"
+            type: text
+            description: "Nos Gammes"
+          - name: nav3
+            label: "nav3"
+            type: text
+            description: "Commander"
+          - name: nav_choco
+            label: "nav_choco"
+            type: text
+            description: "🍫 Coffrets Chocolats"
+          - name: hero_badge
+            label: "hero_badge"
+            type: text
+            description: "🌸 Spécialités Traditionnelles Algériennes"
+          - name: hero_h2
+            label: "hero_h2"
+            type: text
+            description: "L'Art des Gâteaux<br>Traditionnels Algériens"
+          - name: hero_p
+            label: "hero_p"
+            type: text
+            description: "Chaque douceur est façonnée à la main avec amour, en suivant"
+          - name: hero_cta1
+            label: "hero_cta1"
+            type: text
+            description: "✦ Voir nos créations"
+          - name: hero_cta2
+            label: "hero_cta2"
+            type: text
+            description: "🍫 Coffrets chocolats"
+          - name: prod_eyebrow
+            label: "prod_eyebrow"
+            type: text
+            description: "Nos Créations"
+          - name: prod_h3
+            label: "prod_h3"
+            type: text
+            description: "Nos Spécialités"
+          - name: prod_sub
+            label: "prod_sub"
+            type: text
+            description: "Sélectionnez vos douceurs pour composer votre coffret"
+          - name: qual_eyebrow
+            label: "qual_eyebrow"
+            type: text
+            description: "Excellence"
+          - name: qual_h3
+            label: "qual_h3"
+            type: text
+            description: "Nos Standards d'Excellence"
+          - name: qual_sub
+            label: "qual_sub"
+            type: text
+            description: "Deux expériences adaptées à vos exigences"
+          - name: q1_name
+            label: "q1_name"
+            type: text
+            description: "Classique"
+          - name: q1_desc
+            label: "q1_desc"
+            type: text
+            description: "L'authenticité pure. Recettes familiales transmises et saveu"
+          - name: q2_name
+            label: "q2_name"
+            type: text
+            description: "Prestige"
+          - name: q2_desc
+            label: "q2_desc"
+            type: text
+            description: "Le luxe ultime. Amandes extra-fines, miel de montagne et fin"
+          - name: q3_name
+            label: "q3_name"
+            type: text
+            description: "Coffrets Chocolats"
+          - name: q3_desc
+            label: "q3_desc"
+            type: text
+            description: "Composez votre box de 6, 12, 20 ou 30 chocolats artisanaux."
+          - name: order_eyebrow
+            label: "order_eyebrow"
+            type: text
+            description: "Commander"
+          - name: order_h3
+            label: "order_h3"
+            type: text
+            description: "Finaliser la Commande"
+          - name: order_sub
+            label: "order_sub"
+            type: text
+            description: "Récapitulatif et mode de livraison"
+          - name: form_header
+            label: "form_header"
+            type: text
+            description: "Informations de Commande"
+          - name: delivery_title
+            label: "delivery_title"
+            type: text
+            description: "1. Mode de réception"
+          - name: del_home
+            label: "del_home"
+            type: text
+            description: "Livraison"
+          - name: del_home_sub
+            label: "del_home_sub"
+            type: text
+            description: "À domicile"
+          - name: del_store
+            label: "del_store"
+            type: text
+            description: "Retrait"
+          - name: del_store_sub
+            label: "del_store_sub"
+            type: text
+            description: "En boutique"
+          - name: lbl_wilaya
+            label: "lbl_wilaya"
+            type: text
+            description: "Wilaya *"
+          - name: sel_wilaya_ph
+            label: "sel_wilaya_ph"
+            type: text
+            description: "-- Sélectionner --"
+          - name: lbl_address
+            label: "lbl_address"
+            type: text
+            description: "Adresse *"
+          - name: retrait_title
+            label: "retrait_title"
+            type: text
+            description: "Retrait Boutique — {store_area}"
+          - name: retrait_sub
+            label: "retrait_sub"
+            type: text
+            description: "Confirmation WhatsApp sous 2h. Délai de préparation : 24h–48"
+          - name: wa_note_title
+            label: "wa_note_title"
+            type: text
+            description: "Paiement à la livraison / récupération"
+          - name: wa_note_sub
+            label: "wa_note_sub"
+            type: text
+            description: "Après confirmation, notre équipe vous contactera via <strong"
+          - name: info_title
+            label: "info_title"
+            type: text
+            description: "2. Vos Informations"
+          - name: lbl_name
+            label: "lbl_name"
+            type: text
+            description: "Nom & Prénom *"
+          - name: lbl_phone
+            label: "lbl_phone"
+            type: text
+            description: "Téléphone *"
+          - name: lbl_occasion
+            label: "lbl_occasion"
+            type: text
+            description: "Occasion"
+          - name: lbl_message
+            label: "lbl_message"
+            type: text
+            description: "Demandes Spécifiques"
+          - name: occ_ph
+            label: "occ_ph"
+            type: text
+            description: "-- Choisir une occasion --"
+          - name: occ_mariage
+            label: "occ_mariage"
+            type: text
+            description: "Mariage / Fiançailles"
+          - name: occ_naissance
+            label: "occ_naissance"
+            type: text
+            description: "Naissance / Circoncision"
+          - name: occ_aid
+            label: "occ_aid"
+            type: text
+            description: "Aïd El Fitr / El Adha"
+          - name: occ_cadeau
+            label: "occ_cadeau"
+            type: text
+            description: "Cadeau Prestige"
+          - name: btn_confirm
+            label: "btn_confirm"
+            type: text
+            description: "Confirmer ma Commande ✦"
+          - name: sum_title
+            label: "sum_title"
+            type: text
+            description: "Récapitulatif de votre Panier"
+          - name: cart_empty
+            label: "cart_empty"
+            type: text
+            description: "Aucun produit sélectionné..."
+          - name: sum_subtotal_lbl
+            label: "sum_subtotal_lbl"
+            type: text
+            description: "Sous-total"
+          - name: sum_discount_lbl
+            label: "sum_discount_lbl"
+            type: text
+            description: "Remise"
+          - name: sum_shipping_lbl
+            label: "sum_shipping_lbl"
+            type: text
+            description: "Frais de Livraison"
+          - name: sum_total_lbl
+            label: "sum_total_lbl"
+            type: text
+            description: "Total Général"
+          - name: cart_articles
+            label: "cart_articles"
+            type: text
+            description: "article(s)"
+          - name: cart_order_btn
+            label: "cart_order_btn"
+            type: text
+            description: "Commander →"
+          - name: ing_lbl
+            label: "ing_lbl"
+            type: text
+            description: "Ingrédients"
+          - name: nut_lbl
+            label: "nut_lbl"
+            type: text
+            description: "Valeurs Nutritionnelles"
+          - name: qty_lbl
+            label: "qty_lbl"
+            type: text
+            description: "Quantité (Minimum 5 pièces)"
+          - name: line_total_lbl
+            label: "line_total_lbl"
+            type: text
+            description: "Total ligne"
+          - name: add_cart_btn
+            label: "add_cart_btn"
+            type: text
+            description: "Ajouter au Panier"
+          - name: choco_back
+            label: "choco_back"
+            type: text
+            description: "← Retour"
+          - name: cs1_lbl
+            label: "cs1_lbl"
+            type: text
+            description: "Format"
+          - name: cs2_lbl
+            label: "cs2_lbl"
+            type: text
+            description: "Chocolats"
+          - name: cs3_lbl
+            label: "cs3_lbl"
+            type: text
+            description: "Récap"
+          - name: choco_eyebrow
+            label: "choco_eyebrow"
+            type: text
+            description: "Nouvelle Collection"
+          - name: choco_h1
+            label: "choco_h1"
+            type: text
+            description: "Composer mon<br><em>Coffret Chocolat</em>"
+          - name: choco_hero_p
+            label: "choco_hero_p"
+            type: text
+            description: "Sélectionnez votre format, puis choisissez vos chocolats art"
+          - name: cp1_h2
+            label: "cp1_h2"
+            type: text
+            description: "Choisissez votre format"
+          - name: cp1_p
+            label: "cp1_p"
+            type: text
+            description: "Chaque coffret est une expérience unique !"
+          - name: cp1_next
+            label: "cp1_next"
+            type: text
+            description: "Choisir mes chocolats →"
+          - name: cp2_h2
+            label: "cp2_h2"
+            type: text
+            description: "Choisissez vos chocolats"
+          - name: cp2_p
+            label: "cp2_p"
+            type: text
+            description: "Appuyez sur + pour ajouter."
+          - name: cp3_h2
+            label: "cp3_h2"
+            type: text
+            description: "Votre Coffret"
+          - name: cp3_p
+            label: "cp3_p"
+            type: text
+            description: "Vérifiez votre sélection avant de valider."
+          - name: recap_sub
+            label: "recap_sub"
+            type: text
+            description: "Composition de votre box artisanale"
+          - name: recap_total_lbl
+            label: "recap_total_lbl"
+            type: text
+            description: "Total Coffret"
+          - name: recap_validate
+            label: "recap_validate"
+            type: text
+            description: "🛒 Valider & Commander"
+          - name: recap_edit
+            label: "recap_edit"
+            type: text
+            description: "← Modifier ma sélection"
+          - name: cnt_back
+            label: "cnt_back"
+            type: text
+            description: "← Format"
+          - name: cnt_next
+            label: "cnt_next"
+            type: text
+            description: "Récap →"
+          - name: foot_col1
+            label: "foot_col1"
+            type: text
+            description: "Nos Créations"
+          - name: foot_sable
+            label: "foot_sable"
+            type: text
+            description: "Sablés Artisanaux"
+          - name: foot_makrout
+            label: "foot_makrout"
+            type: text
+            description: "Makrout & Baklawa"
+          - name: foot_tcherek
+            label: "foot_tcherek"
+            type: text
+            description: "Tcherek & Ghribia"
+          - name: foot_col2
+            label: "foot_col2"
+            type: text
+            description: "Contact"
+          - name: footer_copy
+            label: "footer_copy"
+            type: text
+            description: "© 2026 MyZina · Tous droits réservés · Pâtisserie Artisanale"
+          - name: variants_lbl
+            label: "variants_lbl"
+            type: text
+            description: "variantes"
+          - name: quick_view
+            label: "quick_view"
+            type: text
+            description: "Voir les détails"
+          - name: choco_promo_new
+            label: "choco_promo_new"
+            type: text
+            description: "Nouveau"
+          - name: choco_promo_title
+            label: "choco_promo_title"
+            type: text
+            description: "🍫 Nouvelle Collection"
+          - name: choco_promo_sub
+            label: "choco_promo_sub"
+            type: text
+            description: "Coffrets à composer"
+          - name: choco_promo_cta
+            label: "choco_promo_cta"
+            type: text
+            description: "Composer mon Coffret →"
+          - name: btn_processing
+            label: "btn_processing"
+            type: text
+            description: "Traitement..."
+          - name: msg_ok
+            label: "msg_ok"
+            type: text
+            description: "✓ Commande envoyée ! Notre équipe vous contactera via WhatsA"
+          - name: msg_err
+            label: "msg_err"
+            type: text
+            description: "Erreur. Réessayez ou contactez-nous par WhatsApp."
+          - name: cart_empty_alert
+            label: "cart_empty_alert"
+            type: text
+            description: "Votre panier est vide."
+          - name: choco_select_format
+            label: "choco_select_format"
+            type: text
+            description: "Sélectionnez un format."
+          - name: choco_capacity_exceeded
+            label: "choco_capacity_exceeded"
+            type: text
+            description: "Capacité dépassée !"
+          - name: choco_exact_msg
+            label: "choco_exact_msg"
+            type: text
+            description: " restante(s)"
+          - name: choco_full
+            label: "choco_full"
+            type: text
+            description: "✓ Coffret complet !"
+          - name: choco_over
+            label: "choco_over"
+            type: text
+            description: "Capacité dépassée !"
+          - name: choco_select_msg
+            label: "choco_select_msg"
+            type: text
+            description: "Sélectionnez vos chocolats"
+          - name: box_pieces
+            label: "box_pieces"
+            type: text
+            description: "pièces"
+          - name: recap_box_lbl
+            label: "recap_box_lbl"
+            type: text
+            description: "Coffret"
+          - name: choco_added
+            label: "choco_added"
+            type: text
+            description: "🍫 Coffret ajouté !"
+          - name: banner_title_choco
+            label: "banner_title_choco"
+            type: text
+            description: "Coffret Chocolats Ajouté !"
+          - name: banner_detail_choco
+            label: "banner_detail_choco"
+            type: text
+            description: "Remplissez le formulaire pour finaliser."
+          - name: shipping_info
+            label: "shipping_info"
+            type: text
+            description: "🚚 <strong>Alger :</strong> {delivery_fee_alger} DA · <strong"
+      - name: ar
+        label: عربي
+        type: object
+        fields:
+          - name: nav0
+            label: "nav0"
+            type: text
+            description: "الجديد"
+          - name: nav1
+            label: "nav1"
+            type: text
+            description: "إبداعاتنا"
+          - name: nav2
+            label: "nav2"
+            type: text
+            description: "مجموعاتنا"
+          - name: nav3
+            label: "nav3"
+            type: text
+            description: "اطلب الآن"
+          - name: nav_choco
+            label: "nav_choco"
+            type: text
+            description: "🍫 علب الشوكولاتة"
+          - name: hero_badge
+            label: "hero_badge"
+            type: text
+            description: "🌸 حلوياتنا التقليدية الجزائرية"
+          - name: hero_h2
+            label: "hero_h2"
+            type: text
+            description: "فن الحلويات<br>الجزائرية التقليدية"
+          - name: hero_p
+            label: "hero_p"
+            type: text
+            description: "كل قطعة تُصنع يدوياً بكل حب، وفق وصفات الأجداد المتوارثة عبر"
+          - name: hero_cta1
+            label: "hero_cta1"
+            type: text
+            description: "✦ اكتشف إبداعاتنا"
+          - name: hero_cta2
+            label: "hero_cta2"
+            type: text
+            description: "🍫 علب الشوكولاتة"
+          - name: prod_eyebrow
+            label: "prod_eyebrow"
+            type: text
+            description: "إبداعاتنا"
+          - name: prod_h3
+            label: "prod_h3"
+            type: text
+            description: "تخصصاتنا"
+          - name: prod_sub
+            label: "prod_sub"
+            type: text
+            description: "اختر حلوياتك لتكوين طبقك"
+          - name: qual_eyebrow
+            label: "qual_eyebrow"
+            type: text
+            description: "التميز"
+          - name: qual_h3
+            label: "qual_h3"
+            type: text
+            description: "معايير التميز"
+          - name: qual_sub
+            label: "qual_sub"
+            type: text
+            description: "تجربتان تناسبان توقعاتك"
+          - name: q1_name
+            label: "q1_name"
+            type: text
+            description: "كلاسيكي"
+          - name: q1_desc
+            label: "q1_desc"
+            type: text
+            description: "أصالة خالصة. وصفات عائلية متوارثة ونكهات متوازنة."
+          - name: q2_name
+            label: "q2_name"
+            type: text
+            description: "بريستيج"
+          - name: q2_desc
+            label: "q2_desc"
+            type: text
+            description: "الرفاهية القصوى. لوز فاخر وعسل جبلي وتزيين ذهبي."
+          - name: q3_name
+            label: "q3_name"
+            type: text
+            description: "علب الشوكولاتة"
+          - name: q3_desc
+            label: "q3_desc"
+            type: text
+            description: "صمّم علبتك من 6 أو 12 أو 20 أو 30 قطعة شوكولاتة يدوية."
+          - name: order_eyebrow
+            label: "order_eyebrow"
+            type: text
+            description: "الطلب"
+          - name: order_h3
+            label: "order_h3"
+            type: text
+            description: "إتمام الطلبية"
+          - name: order_sub
+            label: "order_sub"
+            type: text
+            description: "ملخص وطريقة الاستلام"
+          - name: form_header
+            label: "form_header"
+            type: text
+            description: "معلومات الطلبية"
+          - name: delivery_title
+            label: "delivery_title"
+            type: text
+            description: "1. طريقة الاستلام"
+          - name: del_home
+            label: "del_home"
+            type: text
+            description: "توصيل"
+          - name: del_home_sub
+            label: "del_home_sub"
+            type: text
+            description: "إلى البيت"
+          - name: del_store
+            label: "del_store"
+            type: text
+            description: "استلام"
+          - name: del_store_sub
+            label: "del_store_sub"
+            type: text
+            description: "من المحل"
+          - name: lbl_wilaya
+            label: "lbl_wilaya"
+            type: text
+            description: "الولاية *"
+          - name: sel_wilaya_ph
+            label: "sel_wilaya_ph"
+            type: text
+            description: "-- اختر الولاية --"
+          - name: lbl_address
+            label: "lbl_address"
+            type: text
+            description: "العنوان *"
+          - name: retrait_title
+            label: "retrait_title"
+            type: text
+            description: "الاستلام من المحل — {store_area}"
+          - name: retrait_sub
+            label: "retrait_sub"
+            type: text
+            description: "تأكيد واتساب خلال ساعتين. مدة التحضير: 24 إلى 48 ساعة. الدفع"
+          - name: wa_note_title
+            label: "wa_note_title"
+            type: text
+            description: "الدفع عند الاستلام"
+          - name: wa_note_sub
+            label: "wa_note_sub"
+            type: text
+            description: "بعد تأكيد طلبيتك، سيتصل بك فريقنا عبر <strong>واتساب على <sp"
+          - name: info_title
+            label: "info_title"
+            type: text
+            description: "2. معلوماتك الشخصية"
+          - name: lbl_name
+            label: "lbl_name"
+            type: text
+            description: "الاسم واللقب *"
+          - name: lbl_phone
+            label: "lbl_phone"
+            type: text
+            description: "رقم الهاتف *"
+          - name: lbl_occasion
+            label: "lbl_occasion"
+            type: text
+            description: "المناسبة"
+          - name: lbl_message
+            label: "lbl_message"
+            type: text
+            description: "طلبات خاصة"
+          - name: occ_ph
+            label: "occ_ph"
+            type: text
+            description: "-- اختر المناسبة --"
+          - name: occ_mariage
+            label: "occ_mariage"
+            type: text
+            description: "زفاف / خطوبة"
+          - name: occ_naissance
+            label: "occ_naissance"
+            type: text
+            description: "مولود / ختان"
+          - name: occ_aid
+            label: "occ_aid"
+            type: text
+            description: "عيد الفطر / الأضحى"
+          - name: occ_cadeau
+            label: "occ_cadeau"
+            type: text
+            description: "هدية فاخرة"
+          - name: btn_confirm
+            label: "btn_confirm"
+            type: text
+            description: "تأكيد الطلبية ✦"
+          - name: sum_title
+            label: "sum_title"
+            type: text
+            description: "ملخص سلة المشتريات"
+          - name: cart_empty
+            label: "cart_empty"
+            type: text
+            description: "لم يتم اختيار أي منتج..."
+          - name: sum_subtotal_lbl
+            label: "sum_subtotal_lbl"
+            type: text
+            description: "المجموع الجزئي"
+          - name: sum_discount_lbl
+            label: "sum_discount_lbl"
+            type: text
+            description: "التخفيض"
+          - name: sum_shipping_lbl
+            label: "sum_shipping_lbl"
+            type: text
+            description: "رسوم التوصيل"
+          - name: sum_total_lbl
+            label: "sum_total_lbl"
+            type: text
+            description: "المجموع الكلي"
+          - name: cart_articles
+            label: "cart_articles"
+            type: text
+            description: "منتج"
+          - name: cart_order_btn
+            label: "cart_order_btn"
+            type: text
+            description: "اطلب الآن ←"
+          - name: ing_lbl
+            label: "ing_lbl"
+            type: text
+            description: "المكونات"
+          - name: nut_lbl
+            label: "nut_lbl"
+            type: text
+            description: "القيم الغذائية"
+          - name: qty_lbl
+            label: "qty_lbl"
+            type: text
+            description: "الكمية (5 قطع على الأقل)"
+          - name: line_total_lbl
+            label: "line_total_lbl"
+            type: text
+            description: "مجموع السطر"
+          - name: add_cart_btn
+            label: "add_cart_btn"
+            type: text
+            description: "أضف إلى السلة"
+          - name: choco_back
+            label: "choco_back"
+            type: text
+            description: "← عودة"
+          - name: cs1_lbl
+            label: "cs1_lbl"
+            type: text
+            description: "الحجم"
+          - name: cs2_lbl
+            label: "cs2_lbl"
+            type: text
+            description: "الشوكولاتة"
+          - name: cs3_lbl
+            label: "cs3_lbl"
+            type: text
+            description: "الملخص"
+          - name: choco_eyebrow
+            label: "choco_eyebrow"
+            type: text
+            description: "مجموعة جديدة"
+          - name: choco_h1
+            label: "choco_h1"
+            type: text
+            description: "صمّم<br><em>علبة الشوكولاتة</em>"
+          - name: choco_hero_p
+            label: "choco_hero_p"
+            type: text
+            description: "اختر حجم علبتك ثم اختر شوكولاتتك المفضلة."
+          - name: cp1_h2
+            label: "cp1_h2"
+            type: text
+            description: "اختر حجم العلبة"
+          - name: cp1_p
+            label: "cp1_p"
+            type: text
+            description: "كل علبة تجربة فريدة!"
+          - name: cp1_next
+            label: "cp1_next"
+            type: text
+            description: "اختر الشوكولاتة ←"
+          - name: cp2_h2
+            label: "cp2_h2"
+            type: text
+            description: "اختر شوكولاتتك"
+          - name: cp2_p
+            label: "cp2_p"
+            type: text
+            description: "اضغط + لإضافة قطعة."
+          - name: cp3_h2
+            label: "cp3_h2"
+            type: text
+            description: "علبتك"
+          - name: cp3_p
+            label: "cp3_p"
+            type: text
+            description: "تحقق من اختيارك قبل التأكيد."
+          - name: recap_sub
+            label: "recap_sub"
+            type: text
+            description: "تركيبة علبتك اليدوية"
+          - name: recap_total_lbl
+            label: "recap_total_lbl"
+            type: text
+            description: "مجموع العلبة"
+          - name: recap_validate
+            label: "recap_validate"
+            type: text
+            description: "🛒 تأكيد وطلب"
+          - name: recap_edit
+            label: "recap_edit"
+            type: text
+            description: "← تعديل اختياري"
+          - name: cnt_back
+            label: "cnt_back"
+            type: text
+            description: "← الحجم"
+          - name: cnt_next
+            label: "cnt_next"
+            type: text
+            description: "الملخص ←"
+          - name: foot_col1
+            label: "foot_col1"
+            type: text
+            description: "إبداعاتنا"
+          - name: foot_sable
+            label: "foot_sable"
+            type: text
+            description: "سابلِي يدوي"
+          - name: foot_makrout
+            label: "foot_makrout"
+            type: text
+            description: "مقروط وبقلاوة"
+          - name: foot_tcherek
+            label: "foot_tcherek"
+            type: text
+            description: "تشاراك وغريبية"
+          - name: foot_col2
+            label: "foot_col2"
+            type: text
+            description: "التواصل"
+          - name: footer_copy
+            label: "footer_copy"
+            type: text
+            description: "© 2026 ميزينا · جميع الحقوق محفوظة · حلويات جزائرية يدوية"
+          - name: variants_lbl
+            label: "variants_lbl"
+            type: text
+            description: "نكهات"
+          - name: quick_view
+            label: "quick_view"
+            type: text
+            description: "عرض التفاصيل"
+          - name: choco_promo_new
+            label: "choco_promo_new"
+            type: text
+            description: "جديد"
+          - name: choco_promo_title
+            label: "choco_promo_title"
+            type: text
+            description: "🍫 مجموعة جديدة"
+          - name: choco_promo_sub
+            label: "choco_promo_sub"
+            type: text
+            description: "علب لتصميمها بنفسك"
+          - name: choco_promo_cta
+            label: "choco_promo_cta"
+            type: text
+            description: "صمّم علبتي ←"
+          - name: btn_processing
+            label: "btn_processing"
+            type: text
+            description: "جاري المعالجة..."
+          - name: msg_ok
+            label: "msg_ok"
+            type: text
+            description: "✓ تم إرسال طلبيتك! سيتواصل معك فريقنا عبر واتساب قريباً."
+          - name: msg_err
+            label: "msg_err"
+            type: text
+            description: "حدث خطأ. أعد المحاولة أو تواصل معنا عبر واتساب."
+          - name: cart_empty_alert
+            label: "cart_empty_alert"
+            type: text
+            description: "سلة مشترياتك فارغة."
+          - name: choco_select_format
+            label: "choco_select_format"
+            type: text
+            description: "اختر حجم العلبة أولاً."
+          - name: choco_capacity_exceeded
+            label: "choco_capacity_exceeded"
+            type: text
+            description: "تجاوزت السعة!"
+          - name: choco_exact_msg
+            label: "choco_exact_msg"
+            type: text
+            description: " متبقية"
+          - name: choco_full
+            label: "choco_full"
+            type: text
+            description: "✓ العلبة مكتملة!"
+          - name: choco_over
+            label: "choco_over"
+            type: text
+            description: "تجاوزت السعة!"
+          - name: choco_select_msg
+            label: "choco_select_msg"
+            type: text
+            description: "اختر شوكولاتتك"
+          - name: box_pieces
+            label: "box_pieces"
+            type: text
+            description: "قطعة"
+          - name: recap_box_lbl
+            label: "recap_box_lbl"
+            type: text
+            description: "علبة"
+          - name: choco_added
+            label: "choco_added"
+            type: text
+            description: "🍫 تمت إضافة العلبة!"
+          - name: banner_title_choco
+            label: "banner_title_choco"
+            type: text
+            description: "تمت إضافة علبة الشوكولاتة!"
+          - name: banner_detail_choco
+            label: "banner_detail_choco"
+            type: text
+            description: "أكمل النموذج لإتمام الطلبية."
+          - name: shipping_info
+            label: "shipping_info"
+            type: text
+            description: "🚚 <strong>الجزائر :</strong> {delivery_fee_alger} دج · <stro"
