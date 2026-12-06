@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>MyZina – Gâteaux Traditionnels Algériens</title>
+<meta name="description" content="Pâtisserie traditionnelle algérienne artisanale. Makrout, Baklawa, Tcherek, Sablés, Coffrets Chocolats.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Cairo:wght@400;600;700;900&family=Josefin+Sans:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style>
+:root{
+  --burg:#4a0404;--dark:#2d0202;--gold:#c9993a;--gold2:#e8c86d;--cream:#fdf8f0;
+  --parchment:#f5ead6;--ink:#1e0e00;--muted:#7a5c3a;--white:#fff;
+  --choco-deep:#1a0a00;--choco-mid:#3b1a08;
+  --green:#27ae60;--r:cubic-bezier(.23,1,.32,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;font-size:18px;-webkit-text-size-adjust:100%;}
+@media(max-width:480px){html{font-size:16px;}}
+body{background:var(--burg);color:#fff;line-height:1.7;overflow-x:hidden;opacity:0;animation:fadeBody .5s ease .05s forwards;}
+@keyframes fadeBody{to{opacity:1;}}
+[dir="rtl"]{font-family:'Cairo',Georgia,serif;}
+[dir="ltr"]{font-family:'Lora',Georgia,serif;}
+h1,h2,h3,h4{font-family:'Playfair Display',Georgia,serif;line-height:1.2;}
+[dir="rtl"] h1,[dir="rtl"] h2,[dir="rtl"] h3,[dir="rtl"] h4{font-family:'Cairo',Georgia,serif;}
+.page{display:none;}.page.active{display:block;}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.s1{transition-delay:.1s;}.s2{transition-delay:.2s;}.s3{transition-delay:.3s;}.s4{transition-delay:.4s;}
+
+#scroll_top{position:fixed;bottom:88px;right:18px;width:46px;height:46px;background:var(--gold);color:var(--dark);border:none;border-radius:50%;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;z-index:800;opacity:0;transform:translateY(16px);transition:all .3s;box-shadow:0 4px 18px rgba(0,0,0,.3);}
+#scroll_top.show{opacity:1;transform:translateY(0);}
+#wa_float{position:fixed;bottom:148px;right:16px;width:52px;height:52px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:800;box-shadow:0 4px 18px rgba(37,211,102,.45);animation:waPulse 2s ease-in-out infinite;text-decoration:none;font-size:1.5rem;}
+@keyframes waPulse{0%,100%{box-shadow:0 4px 18px rgba(37,211,102,.45);}50%{box-shadow:0 4px 30px rgba(37,211,102,.7);}}
+
+.lang-switch{position:absolute;top:18px;right:18px;z-index:200;}
+[dir="rtl"] .lang-switch{right:auto;left:18px;}
+.lang-btn{background:rgba(201,153,58,.12);border:1.5px solid rgba(201,153,58,.5);color:var(--gold2);padding:10px 22px;border-radius:50px;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .3s;font-family:'Lora',serif;min-height:44px;backdrop-filter:blur(8px);}
+[dir="rtl"] .lang-btn{font-family:'Cairo',serif;}
+.lang-btn:hover{background:rgba(201,153,58,.25);}
+
+header{padding:6rem 1.5rem 5rem;text-align:center;background:linear-gradient(175deg,var(--dark) 0%,var(--burg) 60%,#5a0606 100%);border-bottom:1px solid rgba(201,153,58,.2);position:relative;overflow:hidden;}
+header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% -10%,rgba(201,153,58,.12) 0%,transparent 60%);pointer-events:none;}
+.logo-wrap{position:relative;display:inline-block;margin:0 auto 2rem;}
+.logo-img{width:min(78vw,420px);height:auto;display:block;filter:drop-shadow(0 0 40px rgba(201,153,58,.35));transition:transform .5s;}
+.logo-img:hover{transform:scale(1.03);}
+.logo-glow{position:absolute;inset:-30px;background:radial-gradient(ellipse at center,rgba(201,153,58,.22) 0%,transparent 70%);z-index:-1;filter:blur(6px);}
+.site-title{display:none;}
+.divider-line{display:flex;align-items:center;justify-content:center;gap:12px;margin:1.2rem 0;}
+.divider-line span{height:1px;width:60px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.5;}
+.divider-line span:last-child{background:linear-gradient(90deg,var(--gold),transparent);}
+nav{margin-top:2.5rem;display:flex;justify-content:center;align-items:center;gap:.4rem 1.4rem;flex-wrap:wrap;padding:0 16px;}
+nav a{color:rgba(255,255,255,.88);text-decoration:none;font-family:'Lora',serif;font-size:.95rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:10px 8px;transition:color .25s;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;}
+[dir="rtl"] nav a{font-family:'Cairo',serif;letter-spacing:0;}
+nav a:hover{color:var(--gold2);}
+.choco-nav-link{background:linear-gradient(135deg,#3b1a08,#1a0a00)!important;border:1.5px solid rgba(201,153,58,.6)!important;color:var(--gold2)!important;padding:11px 20px!important;border-radius:50px!important;}
+
+.trust-bar{background:linear-gradient(90deg,#2a0101,#1a0000,#2a0101);border-bottom:1px solid rgba(201,153,58,.15);padding:.8rem 1.5rem;overflow:hidden;}
+.trust-scroll{display:flex;gap:3rem;animation:trustScroll 26s linear infinite;width:max-content;}
+@keyframes trustScroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.trust-item{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:.82rem;color:rgba(232,200,109,.7);font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+[dir="rtl"] .trust-item{letter-spacing:0;}
+.trust-item span{color:var(--gold);}
+
+.promo-slider{position:relative;overflow:hidden;background:var(--dark);border-bottom:2px solid rgba(201,153,58,.25);}
+.promo-track{display:flex;transition:transform .75s cubic-bezier(.23,1,.32,1);}
+.promo-slide{min-width:100%;position:relative;overflow:hidden;}
+.promo-slide-inner{display:grid;grid-template-columns:1fr 1fr;min-height:400px;align-items:stretch;}
+@media(max-width:640px){.promo-slide-inner{grid-template-columns:1fr;min-height:auto;}}
+.promo-img-side{overflow:hidden;position:relative;}
+.promo-img-side img{width:100%;height:100%;object-fit:cover;transition:transform 7s ease;}
+.promo-slide.active .promo-img-side img{transform:scale(1.07);}
+.promo-img-overlay{position:absolute;inset:0;background:linear-gradient(90deg,transparent 40%,rgba(20,4,4,.75) 100%);}
+@media(max-width:640px){.promo-img-side{height:240px;}.promo-img-overlay{background:linear-gradient(0deg,rgba(20,4,4,.85) 0%,transparent 60%);}}
+.promo-content-side{padding:3rem 3rem 3rem 2rem;display:flex;flex-direction:column;justify-content:center;gap:1.2rem;background:linear-gradient(135deg,#1a0202,var(--burg));}
+[dir="rtl"] .promo-content-side{padding:3rem 2rem 3rem 3rem;}
+@media(max-width:640px){.promo-content-side{padding:2rem 1.5rem;order:-1;}}
+.promo-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(201,153,58,.12);border:1px solid rgba(201,153,58,.35);border-radius:50px;padding:6px 16px;color:var(--gold2);font-size:.75rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;width:fit-content;}
+[dir="rtl"] .promo-eyebrow{letter-spacing:0;}
+.promo-title{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,3.5vw,2.6rem);color:#fff;line-height:1.2;}
+[dir="rtl"] .promo-title{font-family:'Cairo',serif;}
+.promo-title em{color:var(--gold2);font-style:italic;}
+.promo-desc{font-size:.93rem;color:rgba(245,234,214,.78);line-height:1.8;max-width:380px;}
+.promo-badge{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--dark);padding:11px 24px;border-radius:50px;font-weight:900;font-size:.88rem;text-transform:uppercase;letter-spacing:1.5px;width:fit-content;cursor:pointer;transition:all .25s;border:none;}
+[dir="rtl"] .promo-badge{letter-spacing:0;}
+.promo-badge:hover{background:var(--gold2);transform:translateY(-2px);}
+.promo-dots{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:7px;z-index:10;}
+.promo-dot{width:22px;height:4px;border-radius:4px;background:rgba(201,153,58,.25);cursor:pointer;transition:all .4s;}
+.promo-dot.active{background:var(--gold);width:34px;}
+.promo-arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(20,4,4,.55);border:1.5px solid rgba(201,153,58,.35);color:var(--gold2);width:42px;height:42px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.2rem;z-index:10;transition:all .25s;}
+.promo-arrow.prev{left:14px;}.promo-arrow.next{right:14px;}
+@media(max-width:480px){.promo-arrow{display:none;}}
+
+.hero{padding:6rem 1.5rem;text-align:center;max-width:860px;margin:0 auto;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(201,153,58,.1);border:1px solid rgba(201,153,58,.3);border-radius:50px;padding:8px 20px;color:rgba(232,200,109,.9);font-size:.8rem;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:2rem;}
+[dir="rtl"] .hero-badge{letter-spacing:0;}
+.hero h2{font-family:'Cinzel Decorative','Playfair Display',serif;font-size:clamp(1.7rem,5.5vw,3.3rem);color:var(--gold2);margin-bottom:1.8rem;font-weight:700;line-height:1.28;}
+[dir="rtl"] .hero h2{font-family:'Cairo',serif;}
+.ornament{color:var(--gold);margin:2rem 0;font-size:1.1rem;letter-spacing:18px;opacity:.5;}
+.hero p{font-size:clamp(1rem,3vw,1.25rem);color:rgba(245,234,214,.88);max-width:660px;margin:0 auto;line-height:1.9;}
+.hero-cta-row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2.5rem;}
+.btn-primary{display:inline-flex;align-items:center;gap:10px;padding:16px 34px;background:var(--gold);color:var(--dark);border:none;border-radius:50px;font-family:'Playfair Display',serif;font-size:1rem;font-weight:900;text-transform:uppercase;letter-spacing:1.5px;cursor:pointer;transition:all .25s;min-height:54px;}
+[dir="rtl"] .btn-primary{font-family:'Cairo',serif;letter-spacing:0;}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px);}
+.btn-secondary{display:inline-flex;align-items:center;gap:10px;padding:14px 30px;background:transparent;color:var(--gold2);border:2px solid rgba(201,153,58,.45);border-radius:50px;font-family:'Lora',serif;font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;cursor:pointer;transition:all .25s;min-height:54px;}
+[dir="rtl"] .btn-secondary{font-family:'Cairo',serif;letter-spacing:0;}
+.btn-secondary:hover{border-color:var(--gold);background:rgba(201,153,58,.08);}
+
+section{padding:6rem 1.5rem;background:var(--cream);color:var(--ink);}
+.sec-title{text-align:center;margin-bottom:4rem;}
+.sec-eyebrow{display:inline-block;background:rgba(74,4,4,.08);border:1px solid rgba(74,4,4,.15);border-radius:50px;padding:6px 18px;color:var(--burg);font-size:.75rem;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:.8rem;}
+[dir="rtl"] .sec-eyebrow{letter-spacing:0;}
+.sec-title h3{font-size:clamp(1.9rem,5.5vw,2.9rem);color:var(--burg);margin-bottom:.7rem;}
+.sec-title p{font-style:italic;color:var(--muted);font-size:clamp(1rem,2.5vw,1.2rem);}
+
+.products-grid{display:grid;grid-template-columns:1fr;gap:1.5rem;max-width:1200px;margin:0 auto;}
+@media(min-width:480px){.products-grid{grid-template-columns:repeat(2,1fr);}}
+@media(min-width:860px){.products-grid{grid-template-columns:repeat(3,1fr);}}
+@media(min-width:1100px){.products-grid{grid-template-columns:repeat(4,1fr);}}
+.product-card{background:#fff;border-radius:20px;overflow:hidden;border:1px solid rgba(201,153,58,.18);box-shadow:0 2px 12px rgba(0,0,0,.06);cursor:pointer;transition:transform .35s var(--r),box-shadow .35s;display:flex;flex-direction:column;position:relative;}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 20px 48px rgba(74,4,4,.14);}
+.pc-badge{position:absolute;top:12px;left:12px;z-index:5;padding:4px 12px;border-radius:50px;font-weight:900;font-size:.68rem;letter-spacing:1.5px;text-transform:uppercase;}
+[dir="rtl"] .pc-badge{left:auto;right:12px;letter-spacing:0;}
+.badge-new{background:rgba(201,153,58,.95);color:#1a0a00;}
+.badge-promo{background:rgba(192,57,43,.92);color:#fff;}
+.badge-prestige{background:rgba(74,4,4,.88);color:var(--gold2);border:1px solid rgba(201,153,58,.4);}
+.pc-img-wrap{width:100%;height:220px;overflow:hidden;position:relative;background:var(--parchment);}
+.pc-img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease;}
+.product-card:hover .pc-img{transform:scale(1.08);}
+.pc-img-overlay{position:absolute;bottom:0;left:0;right:0;height:50%;background:linear-gradient(to top,rgba(30,14,0,.45),transparent);opacity:0;transition:opacity .35s;}
+.product-card:hover .pc-img-overlay{opacity:1;}
+.pc-quick-view{position:absolute;bottom:12px;left:50%;transform:translateX(-50%) translateY(8px);background:rgba(201,153,58,.95);color:var(--dark);padding:8px 20px;border-radius:50px;font-weight:800;font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;opacity:0;transition:all .3s;}
+[dir="rtl"] .pc-quick-view{letter-spacing:0;}
+.product-card:hover .pc-quick-view{opacity:1;transform:translateX(-50%) translateY(0);}
+.pc-info{padding:1.4rem 1.3rem 1.5rem;flex:1;display:flex;flex-direction:column;gap:.5rem;}
+.pc-name{font-size:1.1rem;color:var(--burg);font-weight:700;font-family:'Playfair Display',serif;line-height:1.3;}
+[dir="rtl"] .pc-name{font-family:'Cairo',serif;}
+.pc-variants-label{font-size:.75rem;color:var(--muted);background:rgba(74,4,4,.06);display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:50px;width:fit-content;}
+.pc-price-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:1rem;border-top:1px solid #f0ebe0;margin-top:auto;}
+.pc-price{font-family:'Josefin Sans',sans-serif;color:var(--gold);font-weight:700;font-size:1.3rem;}
+.pc-price-badge{background:#c0392b;color:#fff;font-size:.68rem;font-weight:900;padding:3px 9px;border-radius:5px;text-transform:uppercase;}
+.pc-pills{display:flex;gap:5px;flex-wrap:wrap;margin-top:.4rem;}
+.pc-pill{background:var(--parchment);border:1.5px solid rgba(201,153,58,.25);color:var(--burg);padding:4px 11px;border-radius:50px;font-size:.7rem;font-weight:700;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.pc-pill:hover,.pc-pill.active{background:var(--burg);color:var(--gold2);border-color:var(--burg);}
+.choco-promo-card{background:linear-gradient(150deg,#3b1a08,#1a0a00);border:2px solid rgba(201,153,58,.4);border-radius:20px;overflow:hidden;cursor:pointer;transition:transform .35s,border-color .3s;display:flex;flex-direction:column;position:relative;}
+.choco-promo-card:hover{transform:translateY(-6px);border-color:var(--gold);}
+.choco-promo-img{width:100%;height:220px;overflow:hidden;}
+.choco-promo-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s;}
+.choco-promo-card:hover .choco-promo-img img{transform:scale(1.08);}
+.choco-promo-new{position:absolute;top:12px;left:12px;background:var(--gold);color:#1a0a00;font-weight:900;font-size:.68rem;padding:4px 12px;border-radius:50px;text-transform:uppercase;}
+[dir="rtl"] .choco-promo-new{left:auto;right:12px;}
+.choco-promo-info{padding:1.4rem 1.3rem 1.5rem;flex:1;display:flex;flex-direction:column;}
+.choco-promo-info h4{color:var(--gold2);font-size:1.1rem;font-family:'Playfair Display',serif;margin-bottom:.4rem;}
+[dir="rtl"] .choco-promo-info h4{font-family:'Cairo',serif;}
+.choco-promo-info p{color:rgba(245,234,214,.65);font-size:.88rem;font-style:italic;margin-bottom:1rem;}
+.choco-promo-cta{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;background:var(--gold);color:#1a0a00;border-radius:10px;font-weight:900;font-size:.95rem;text-transform:uppercase;letter-spacing:1px;margin-top:auto;transition:background .25s;}
+[dir="rtl"] .choco-promo-cta{letter-spacing:0;}
+.choco-promo-card:hover .choco-promo-cta{background:var(--gold2);}
+
+.quality-section{background:linear-gradient(160deg,var(--dark) 0%,#1a0101 100%);color:#fff;}
+.quality-grid{display:grid;grid-template-columns:1fr;gap:1.3rem;max-width:1050px;margin:0 auto;}
+@media(min-width:640px){.quality-grid{grid-template-columns:repeat(3,1fr);}}
+.quality-card{background:rgba(255,255,255,.03);padding:3rem 2rem;text-align:center;border:1px solid rgba(201,153,58,.2);border-radius:22px;transition:all .4s;}
+.quality-card:hover{border-color:rgba(201,153,58,.5);background:rgba(255,255,255,.06);transform:translateY(-4px);}
+.q-icon{font-size:3rem;display:block;margin-bottom:1.3rem;}
+.q-name{font-family:'Playfair Display',serif;font-size:1.65rem;color:var(--gold2);margin-bottom:.9rem;}
+[dir="rtl"] .q-name{font-family:'Cairo',serif;}
+.q-desc{font-size:1rem;color:rgba(245,234,214,.78);line-height:1.8;}
+
+/* ══ ORDER SECTION — NO PAYMENT ══ */
+.order-section{background:var(--parchment);padding:6rem 1.5rem 8rem;}
+.order-container{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:2rem;}
+.summary-card{background:var(--burg);color:#fff;padding:2.5rem 2rem;border-radius:22px;border:1px solid rgba(201,153,58,.35);}
+.summary-title{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--gold2);display:block;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid rgba(201,153,58,.2);}
+[dir="rtl"] .summary-title{font-family:'Cairo',serif;}
+.summary-empty{opacity:.6;font-style:italic;font-size:1rem;}
+.summary-item{display:flex;justify-content:space-between;padding:.75rem 0;font-size:1rem;align-items:center;border-bottom:1px solid rgba(255,255,255,.06);}
+.summary-total-box{margin-top:1.8rem;border-top:1px solid rgba(201,153,58,.3);padding-top:1.4rem;}
+.total-row{display:flex;justify-content:space-between;align-items:baseline;margin-top:1.2rem;}
+.total-label{color:var(--gold2);text-transform:uppercase;font-size:.88rem;font-weight:700;letter-spacing:1.5px;}
+[dir="rtl"] .total-label{letter-spacing:0;}
+.total-val{font-family:'Josefin Sans',sans-serif;font-size:2.2rem;font-weight:700;}
+.order-form-card{background:#fff;border-radius:22px;border:1px solid rgba(201,153,58,.18);box-shadow:0 4px 20px rgba(0,0,0,.06);overflow:hidden;}
+.order-form-header{background:var(--burg);padding:1.5rem 2rem;display:flex;align-items:center;gap:12px;}
+.order-form-header-icon{font-size:1.6rem;}
+.order-form-header-title{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--gold2);font-weight:700;}
+[dir="rtl"] .order-form-header-title{font-family:'Cairo',serif;}
+.order-form-body{padding:2rem;}
+@media(max-width:600px){.order-form-body{padding:1.5rem 1.2rem;}}
+.delivery-toggle{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid #e8dfd0;border-radius:16px;overflow:hidden;margin-bottom:1.8rem;}
+.del-opt{padding:16px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;transition:all .25s;background:#fff;border:none;}
+.del-opt:first-child{border-right:1px solid #e8dfd0;}
+.del-opt.selected{background:var(--burg);color:#fff;}
+.del-opt .do-icon{font-size:1.8rem;}
+.del-opt .do-title{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;color:var(--burg);}
+[dir="rtl"] .del-opt .do-title{font-family:'Cairo',serif;}
+.del-opt.selected .do-title{color:var(--gold2);}
+.del-opt .do-sub{font-size:.74rem;color:var(--muted);text-align:center;}
+.del-opt.selected .do-sub{color:rgba(245,234,214,.65);}
+.pickup-info{background:linear-gradient(135deg,#fdf8f0,#f5ead6);border:1.5px solid rgba(201,153,58,.3);border-radius:14px;padding:1.3rem 1.5rem;margin-bottom:1.5rem;}
+.pickup-info h4{font-family:'Playfair Display',serif;color:var(--burg);font-size:1rem;margin-bottom:.6rem;}
+[dir="rtl"] .pickup-info h4{font-family:'Cairo',serif;}
+.pickup-row{display:flex;align-items:flex-start;gap:8px;font-size:.9rem;color:var(--ink);margin-bottom:.4rem;}
+.retrait-note{display:flex;align-items:flex-start;gap:12px;background:linear-gradient(135deg,rgba(39,174,96,.1),rgba(30,140,76,.05));border:1.5px solid rgba(39,174,96,.3);border-radius:14px;padding:1.2rem 1.5rem;margin-bottom:1.5rem;}
+.retrait-note .rn-icon{font-size:2rem;flex-shrink:0;}
+.rn-title{font-family:'Playfair Display',serif;color:#1e8449;font-size:1rem;font-weight:700;margin-bottom:4px;}
+[dir="rtl"] .rn-title{font-family:'Cairo',serif;}
+.rn-sub{font-size:.88rem;color:var(--muted);line-height:1.6;}
+.form-section-title{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--burg);font-weight:700;margin-bottom:1.2rem;padding-bottom:.8rem;border-bottom:1px solid rgba(201,153,58,.2);}
+[dir="rtl"] .form-section-title{font-family:'Cairo',serif;}
+.form-row{display:grid;grid-template-columns:1fr;gap:1.2rem;margin-bottom:1.2rem;}
+@media(min-width:560px){.form-row.double{grid-template-columns:1fr 1fr;}}
+.form-group{display:flex;flex-direction:column;gap:.5rem;}
+.form-group label{font-family:'Lora',serif;font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:1px;color:var(--burg);}
+[dir="rtl"] .form-group label{font-family:'Cairo',serif;letter-spacing:0;}
+input,select,textarea{padding:14px 18px;border:2px solid #e5d8c8;border-radius:10px;font-family:'Lora',serif;font-size:1rem;background:#fff!important;color:#1e0e00!important;width:100%;transition:border-color .25s;-webkit-appearance:none;min-height:52px;}
+[dir="rtl"] input,[dir="rtl"] select,[dir="rtl"] textarea{font-family:'Cairo',serif;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,153,58,.12);}
+textarea{resize:vertical;min-height:100px;line-height:1.7;}
+.submit-btn{width:100%;padding:20px;background:var(--gold);color:var(--dark);border:none;border-radius:12px;font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:900;text-transform:uppercase;letter-spacing:2px;cursor:pointer;margin-top:1.5rem;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .3s;min-height:62px;}
+[dir="rtl"] .submit-btn{font-family:'Cairo',serif;letter-spacing:0;}
+.submit-btn:hover{background:var(--gold2);transform:translateY(-2px);}
+.submit-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.spinner{width:22px;height:22px;border:3px solid rgba(30,14,0,.2);border-radius:50%;border-top-color:var(--dark);animation:spin 1s linear infinite;display:none;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* whatsapp order note */
+.wa-order-note{background:linear-gradient(135deg,rgba(37,211,102,.12),rgba(30,140,76,.06));border:1.5px solid rgba(37,211,102,.35);border-radius:14px;padding:1.3rem 1.5rem;margin-top:1.5rem;display:flex;align-items:flex-start;gap:12px;}
+.wa-order-note .wa-icon{font-size:2rem;flex-shrink:0;}
+.wa-note-title{font-family:'Playfair Display',serif;color:#1e8449;font-size:1rem;font-weight:700;margin-bottom:4px;}
+[dir="rtl"] .wa-note-title{font-family:'Cairo',serif;}
+.wa-note-sub{font-size:.88rem;color:var(--muted);line-height:1.6;}
+
+.cart-bar{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(180%);width:calc(100% - 28px);max-width:500px;background:linear-gradient(135deg,var(--dark),#2d0202);border:1.5px solid rgba(201,153,58,.4);color:#fff;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;border-radius:60px;z-index:900;box-shadow:0 14px 44px rgba(0,0,0,.5);transition:transform .5s var(--r);}
+.cart-bar.active{transform:translateX(-50%) translateY(0);}
+.cart-bar-info{font-size:1rem;font-weight:600;}
+.cart-bar-info strong{color:var(--gold2);font-family:'Josefin Sans',sans-serif;}
+.cart-bar-btn{background:var(--gold);color:var(--dark);padding:11px 22px;border-radius:50px;font-weight:900;font-size:.9rem;cursor:pointer;border:none;white-space:nowrap;min-height:44px;transition:background .2s;}
+.cart-bar-btn:hover{background:var(--gold2);}
+
+.notif{position:fixed;top:22px;right:22px;background:linear-gradient(135deg,var(--gold),#b8841a);color:var(--dark);padding:14px 26px;border-radius:12px;transform:translateX(220%);transition:transform .4s var(--r);z-index:3000;font-weight:800;font-size:1rem;box-shadow:0 10px 32px rgba(0,0,0,.3);}
+.notif.show{transform:translateX(0);}
+[dir="rtl"] .notif{right:auto;left:22px;transform:translateX(-220%);}
+[dir="rtl"] .notif.show{transform:translateX(0);}
+
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:flex-end;justify-content:center;z-index:2000;opacity:0;transition:opacity .3s;}
+.modal{background:#fff;width:100%;max-width:680px;border-radius:26px 26px 0 0;overflow:hidden;position:relative;transform:translateY(100%);transition:transform .45s var(--r);max-height:95vh;overflow-y:auto;}
+@media(min-width:640px){.modal-bg{align-items:center;}.modal{border-radius:22px;transform:scale(.9);max-height:90vh;}}
+.modal-img{height:300px;position:relative;overflow:hidden;}
+.modal-img img{width:100%;height:100%;object-fit:cover;}
+.modal-img-overlay{position:absolute;bottom:0;left:0;right:0;padding:2rem 2rem 1.5rem;background:linear-gradient(to top,rgba(0,0,0,.8) 0%,transparent 100%);color:#fff;}
+.modal-img-overlay h3{font-size:clamp(1.7rem,5vw,2.4rem);}
+.modal-close-btn{position:absolute;top:14px;right:14px;background:rgba(0,0,0,.6);color:#fff;border:none;width:46px;height:46px;border-radius:50%;cursor:pointer;font-size:1.1rem;z-index:10;display:flex;align-items:center;justify-content:center;}
+[dir="rtl"] .modal-close-btn{right:auto;left:14px;}
+.modal-body{padding:2rem;color:var(--ink);}
+.variant-nav{display:flex;align-items:center;gap:0;margin-bottom:1.5rem;border:2px solid #f0e8de;border-radius:14px;overflow:hidden;}
+.variant-nav-arrow{width:46px;min-width:46px;height:52px;background:#fdf8f0;border:none;cursor:pointer;color:var(--burg);font-size:1.2rem;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.variant-nav-arrow:hover{background:var(--burg);color:var(--gold2);}
+.variant-nav-arrow:disabled{opacity:.2;cursor:default;}
+.variant-tabs-scroll{display:flex;gap:0;flex:1;overflow-x:auto;scrollbar-width:none;}
+.variant-tabs-scroll::-webkit-scrollbar{display:none;}
+.variant-tab{flex-shrink:0;padding:12px 20px;border:none;border-right:1.5px solid #f0e8de;background:#fff;color:#999;font-family:'Lora',serif;font-size:.9rem;font-weight:600;cursor:pointer;white-space:nowrap;transition:all .22s;min-height:52px;}
+[dir="rtl"] .variant-tab{font-family:'Cairo',serif;border-right:none;border-left:1.5px solid #f0e8de;}
+.variant-tab.active{background:var(--burg);color:var(--gold2);font-weight:900;}
+.modal-price-block{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:.8rem;}
+.modal-price-curr{font-family:'Josefin Sans',sans-serif;font-size:2.2rem;font-weight:700;color:var(--burg);}
+.modal-price-orig{font-family:'Josefin Sans',sans-serif;font-size:1.15rem;color:#bbb;text-decoration:line-through;}
+.modal-price-badge{background:#c0392b;color:#fff;font-size:.78rem;font-weight:900;padding:4px 11px;border-radius:6px;text-transform:uppercase;}
+.modal-divider{height:1px;background:#f0ebe0;margin:1.3rem 0;}
+.ing-label{font-size:.76rem;font-weight:900;text-transform:uppercase;letter-spacing:1.5px;color:#bbb;margin-bottom:9px;display:block;}
+[dir="rtl"] .ing-label{letter-spacing:0;}
+.ingredients-list{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:1.5rem;}
+.ing-chip{background:#fdf8f0;border:1px solid rgba(201,153,58,.3);color:var(--ink);padding:7px 14px;border-radius:50px;font-size:.9rem;}
+.nutrition-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:1.8rem;}
+.nutri-cell{background:linear-gradient(160deg,#faf7f2,#f5ede0);border:1px solid rgba(201,153,58,.18);border-radius:12px;padding:12px 10px;text-align:center;}
+.nutri-val{font-family:'Josefin Sans',sans-serif;font-size:1.05rem;font-weight:700;color:var(--burg);display:block;margin-bottom:2px;}
+.nutri-key{font-size:.68rem;color:#bbb;text-transform:uppercase;letter-spacing:.8px;}
+[dir="rtl"] .nutri-key{letter-spacing:0;}
+.qty-section{border-top:2px solid #f0ebe0;padding-top:1.8rem;}
+.qty-label{font-size:.76rem;font-weight:900;text-transform:uppercase;letter-spacing:1.5px;color:#bbb;margin-bottom:12px;display:block;}
+[dir="rtl"] .qty-label{letter-spacing:0;}
+.qty-control{display:flex;align-items:center;gap:10px;margin-bottom:1.3rem;}
+.qty-control button{width:56px;height:56px;border:2px solid #e0d0c0;border-radius:12px;background:#fff;color:#000;font-size:1.6rem;font-weight:700;cursor:pointer;transition:border-color .2s;}
+.qty-control button:hover{border-color:var(--gold);}
+.qty-control input{width:80px;text-align:center;font-size:1.3rem;font-weight:700;}
+.cart-total-preview{background:linear-gradient(135deg,#fdf8f0,#f5ead6);border:2px solid rgba(201,153,58,.35);border-radius:12px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;margin-bottom:1.3rem;}
+.cart-total-preview span:first-child{font-size:.84rem;color:#aaa;text-transform:uppercase;letter-spacing:1px;font-weight:700;}
+[dir="rtl"] .cart-total-preview span:first-child{letter-spacing:0;}
+.cart-total-preview span:last-child{font-family:'Josefin Sans',sans-serif;font-size:1.65rem;font-weight:700;color:var(--burg);}
+.add-cart-btn{width:100%;padding:18px;background:var(--burg);color:var(--gold2);border:none;border-radius:14px;font-family:'Playfair Display',serif;font-weight:900;font-size:1.15rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:background .25s;min-height:62px;}
+[dir="rtl"] .add-cart-btn{font-family:'Cairo',serif;}
+.add-cart-btn:hover{background:var(--dark);}
+
+#page_choco{background:var(--choco-deep);min-height:100vh;}
+.choco-site-header{position:sticky;top:0;z-index:100;background:rgba(20,6,0,.97);backdrop-filter:blur(24px);border-bottom:1.5px solid rgba(201,153,58,.2);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.choco-back-btn{display:flex;align-items:center;gap:8px;color:var(--gold2);font-weight:700;font-size:.9rem;text-transform:uppercase;letter-spacing:1px;cursor:pointer;background:none;border:none;min-height:44px;}
+[dir="rtl"] .choco-back-btn{letter-spacing:0;}
+.choco-header-logo-wrap{display:flex;align-items:center;gap:10px;}
+.choco-header-logo-img{height:30px;width:auto;display:block;}
+.choco-header-brand{display:none;}
+.c-stepper{display:flex;align-items:center;justify-content:center;padding:0 18px;background:rgba(20,6,0,.95);border-bottom:1px solid rgba(201,153,58,.12);}
+.c-stepper-inner{display:flex;align-items:center;width:100%;max-width:460px;padding:11px 0;}
+.c-step-item{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1;cursor:pointer;}
+.c-step-circle{width:40px;height:40px;border-radius:50%;border:2px solid rgba(201,153,58,.2);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.88rem;color:rgba(201,153,58,.3);background:rgba(20,6,0,.9);transition:all .35s;}
+.c-step-item.active .c-step-circle{border-color:var(--gold);color:var(--gold);box-shadow:0 0 16px rgba(201,153,58,.3);}
+.c-step-item.done .c-step-circle{border-color:var(--gold);background:var(--gold);color:var(--choco-deep);}
+.c-step-label{font-size:.65rem;text-transform:uppercase;letter-spacing:1.5px;color:rgba(201,153,58,.3);font-weight:700;text-align:center;transition:color .35s;white-space:nowrap;}
+[dir="rtl"] .c-step-label{letter-spacing:0;}
+.c-step-item.active .c-step-label,.c-step-item.done .c-step-label{color:var(--gold2);}
+.c-step-connector{flex:1;height:2px;background:rgba(201,153,58,.12);position:relative;top:-12px;transition:background .4s;margin:0 -2px;}
+.c-step-connector.done{background:var(--gold);}
+.choco-hero-strip{text-align:center;padding:2rem 1.5rem 1.2rem;background:radial-gradient(ellipse at top,rgba(90,42,16,.4) 0%,transparent 65%);}
+.choco-eyebrow{display:inline-block;background:rgba(201,153,58,.1);border:1px solid rgba(201,153,58,.35);border-radius:50px;padding:6px 16px;color:var(--gold2);font-size:.78rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;margin-bottom:.8rem;}
+[dir="rtl"] .choco-eyebrow{letter-spacing:0;}
+.choco-hero-strip h1{font-size:clamp(1.5rem,5vw,2.8rem);color:#fff;margin-bottom:.6rem;}
+[dir="rtl"] .choco-hero-strip h1{font-family:'Cairo',serif;}
+.choco-hero-strip h1 em{font-style:italic;color:var(--gold2);}
+.choco-hero-strip p{color:rgba(245,234,214,.75);font-size:.93rem;max-width:440px;margin:0 auto;}
+.c-panels-wrap{max-width:1060px;margin:0 auto;padding:0 1rem 8rem;}
+.c-panel{display:none;animation:panelIn .4s ease;}
+.c-panel.active{display:block;}
+@keyframes panelIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+.c-panel-title{text-align:center;margin:1.8rem 0 1.3rem;}
+.c-panel-title h2{font-size:clamp(1.45rem,4vw,2.2rem);color:var(--gold2);margin-bottom:.3rem;}
+[dir="rtl"] .c-panel-title h2{font-family:'Cairo',serif;}
+.c-panel-title p{color:rgba(245,234,214,.65);font-size:.92rem;font-style:italic;}
+.box-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;max-width:740px;margin:0 auto 2rem;}
+@media(min-width:480px){.box-grid{grid-template-columns:repeat(4,1fr);}}
+.box-card{background:linear-gradient(160deg,rgba(59,26,8,.65),rgba(20,8,0,.9));border:2px solid rgba(201,153,58,.18);border-radius:20px;padding:2rem 1rem 1.8rem;cursor:pointer;transition:all .3s;text-align:center;position:relative;overflow:hidden;min-height:155px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;}
+.box-card:hover{border-color:rgba(201,153,58,.55);transform:translateY(-4px);}
+.box-card.selected{border-color:var(--gold);box-shadow:0 0 28px rgba(201,153,58,.3);}
+.box-check{position:absolute;top:10px;right:12px;color:var(--gold);font-size:.95rem;font-weight:900;opacity:0;transition:opacity .2s;}
+[dir="rtl"] .box-check{right:auto;left:12px;}
+.box-card.selected .box-check{opacity:1;}
+.box-badge{position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--choco-deep);font-size:.65rem;font-weight:900;padding:4px 12px;border-radius:0 0 9px 9px;text-transform:uppercase;white-space:nowrap;}
+.box-num{font-family:'Josefin Sans',sans-serif;font-size:3.8rem;font-weight:700;color:var(--gold2);line-height:1;}
+@media(min-width:480px){.box-num{font-size:4.5rem;}}
+.box-label{font-size:.8rem;text-transform:uppercase;letter-spacing:2px;color:rgba(245,234,214,.65);font-weight:700;}
+[dir="rtl"] .box-label{letter-spacing:0;}
+.box-discount-pill{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#27ae60,#1e8449);color:#fff;font-size:.78rem;font-weight:900;padding:4px 12px;border-radius:50px;margin-top:3px;}
+.step1-cta{text-align:center;padding:1.2rem 0 1.8rem;}
+.step1-next-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 40px;background:var(--gold);color:var(--choco-deep);border:none;border-radius:50px;font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:900;text-transform:uppercase;cursor:pointer;transition:all .25s;min-height:58px;}
+[dir="rtl"] .step1-next-btn{font-family:'Cairo',serif;}
+.step1-next-btn:hover{background:var(--gold2);}
+.step1-next-btn:disabled{opacity:.3;cursor:not-allowed;}
+.c-err-msg{color:#e74c3c;font-weight:700;font-size:.9rem;text-align:center;margin:.7rem auto;display:none;background:rgba(231,76,60,.08);border:1px solid rgba(231,76,60,.25);border-radius:10px;padding:10px;max-width:380px;}
+.choco-grid{display:grid;grid-template-columns:1fr;gap:1.1rem;margin-bottom:1rem;}
+@media(min-width:360px){.choco-grid{grid-template-columns:repeat(2,1fr);}}
+@media(min-width:680px){.choco-grid{grid-template-columns:repeat(3,1fr);}}
+@media(min-width:960px){.choco-grid{grid-template-columns:repeat(4,1fr);}}
+.cc-card{background:linear-gradient(175deg,rgba(59,26,8,.82),rgba(20,8,0,.95));border:2px solid rgba(201,153,58,.13);border-radius:18px;overflow:hidden;position:relative;cursor:pointer;transition:all .25s;display:flex;flex-direction:column;user-select:none;}
+.cc-card.selected{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,153,58,.25);}
+.cc-card:hover{border-color:rgba(201,153,58,.45);transform:translateY(-3px);}
+.cc-img-wrap{position:relative;overflow:hidden;height:170px;}
+.cc-img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.cc-card:hover .cc-img,.cc-card.selected .cc-img{transform:scale(1.07);}
+.cc-tick{position:absolute;top:0;right:0;background:var(--gold);color:var(--choco-deep);width:40px;height:40px;border-radius:0 0 0 14px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:900;opacity:0;transform:scale(0);transition:all .3s cubic-bezier(.34,1.56,.64,1);}
+[dir="rtl"] .cc-tick{right:auto;left:0;border-radius:0 0 14px 0;}
+.cc-card.selected .cc-tick{opacity:1;transform:scale(1);}
+.cc-body{padding:.9rem 1rem 0;flex:1;}
+.cc-name{font-family:'Playfair Display',serif;font-size:1rem;color:var(--parchment);font-weight:700;line-height:1.3;margin-bottom:.3rem;}
+[dir="rtl"] .cc-name{font-family:'Cairo',serif;}
+.cc-desc{font-size:.78rem;color:rgba(245,234,214,.72);font-style:italic;line-height:1.5;}
+.cc-price{font-family:'Josefin Sans',sans-serif;font-size:.85rem;color:var(--gold);font-weight:700;margin-top:3px;}
+.cc-qty{display:flex;align-items:center;justify-content:space-between;background:rgba(0,0,0,.5);border-top:1.5px solid rgba(201,153,58,.18);padding:10px 11px;margin-top:9px;gap:6px;}
+.cc-btn{width:50px;height:50px;min-width:50px;border-radius:10px;border:2px solid rgba(201,153,58,.28);background:rgba(201,153,58,.1);color:var(--gold2);font-size:1.7rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .18s;}
+.cc-btn:hover{background:rgba(201,153,58,.25);}
+.cc-btn:disabled{opacity:.2;cursor:default;}
+.cc-num{font-family:'Josefin Sans',sans-serif;font-size:1.7rem;font-weight:700;color:#fff;min-width:32px;text-align:center;transition:transform .15s,color .15s;}
+.cc-num.bump{transform:scale(1.45);color:var(--gold2);}
+.c-counter{position:sticky;bottom:0;z-index:50;background:rgba(8,3,0,.97);backdrop-filter:blur(20px);border-top:2px solid rgba(201,153,58,.25);padding:13px 15px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;}
+.c-cnt-left{display:flex;flex-direction:column;gap:5px;}
+.c-cnt-nums{display:flex;align-items:baseline;gap:7px;}
+.c-cnt-big{font-family:'Josefin Sans',sans-serif;font-size:2rem;font-weight:700;color:var(--gold2);line-height:1;transition:color .25s;}
+.c-cnt-big.over-limit{color:#e74c3c;}.c-cnt-big.exact{color:#5dde87;}
+.c-cnt-of{font-size:.84rem;color:rgba(245,234,214,.4);}
+.c-cnt-bar-wrap{position:relative;height:6px;background:rgba(255,255,255,.08);border-radius:8px;overflow:hidden;}
+.c-cnt-fill{height:100%;border-radius:8px;transition:width .3s,background .25s;background:var(--gold);}
+.c-cnt-fill.over{background:#e74c3c;}.c-cnt-fill.done{background:#27ae60;}
+.c-cnt-msg{font-size:.78rem;color:rgba(245,234,214,.7);font-weight:600;margin-top:2px;}
+.c-cnt-right{display:flex;gap:8px;align-items:center;}
+.c-cnt-back{padding:12px 14px;border-radius:50px;background:transparent;border:2px solid rgba(201,153,58,.28);color:var(--gold2);font-weight:900;font-size:.78rem;cursor:pointer;text-transform:uppercase;letter-spacing:1px;white-space:nowrap;transition:all .22s;min-height:50px;}
+[dir="rtl"] .c-cnt-back{letter-spacing:0;}
+.c-cnt-next{padding:12px 20px;border-radius:50px;background:var(--gold);color:var(--choco-deep);font-weight:900;font-size:.84rem;cursor:pointer;border:none;text-transform:uppercase;letter-spacing:1px;white-space:nowrap;transition:all .22s;min-height:50px;}
+[dir="rtl"] .c-cnt-next{letter-spacing:0;}
+.c-cnt-next:disabled{opacity:.28;cursor:not-allowed;}
+.recap-box{background:linear-gradient(150deg,rgba(59,26,8,.72),rgba(20,8,0,.95));border:2px solid rgba(201,153,58,.28);border-radius:22px;padding:2rem 1.5rem;max-width:620px;margin:0 auto;}
+.recap-box h3{font-size:1.65rem;color:var(--gold2);margin-bottom:.3rem;}
+[dir="rtl"] .recap-box h3{font-family:'Cairo',serif;}
+.recap-sub{color:rgba(245,234,214,.7);font-size:.9rem;font-style:italic;margin-bottom:1.3rem;}
+.recap-item{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid rgba(201,153,58,.08);}
+.recap-thumb{width:55px;height:55px;border-radius:10px;object-fit:cover;border:2px solid rgba(201,153,58,.22);flex-shrink:0;}
+.recap-info{flex:1;}
+.recap-name{font-size:.93rem;font-weight:700;color:var(--parchment);}
+.recap-qty{font-family:'Josefin Sans',sans-serif;font-size:.8rem;color:var(--gold);opacity:.8;margin-top:2px;}
+.recap-sub-total{font-family:'Josefin Sans',sans-serif;font-weight:700;color:var(--gold2);font-size:1.05rem;}
+.recap-total-block{background:rgba(201,153,58,.08);border:1.5px solid rgba(201,153,58,.22);border-radius:12px;padding:1.1rem 1.3rem;margin:1.3rem 0;}
+.recap-total-row{display:flex;justify-content:space-between;align-items:center;}
+.recap-total-lbl{font-size:.8rem;text-transform:uppercase;letter-spacing:1.5px;color:rgba(245,234,214,.75);font-weight:700;}
+[dir="rtl"] .recap-total-lbl{letter-spacing:0;}
+.recap-total-price{font-family:'Josefin Sans',sans-serif;font-size:1.9rem;font-weight:700;color:var(--gold2);}
+.recap-orig-price{font-family:'Josefin Sans',sans-serif;font-size:.95rem;color:rgba(201,153,58,.35);text-decoration:line-through;}
+.recap-disc-row{display:flex;justify-content:space-between;align-items:center;margin-top:9px;padding-top:9px;border-top:1px solid rgba(201,153,58,.12);}
+.recap-disc-lbl{font-size:.78rem;color:#5dde87;font-weight:700;}
+.recap-disc-amt{font-family:'Josefin Sans',sans-serif;font-size:.95rem;font-weight:700;color:#5dde87;}
+.recap-actions{display:flex;flex-direction:column;gap:10px;margin-top:.9rem;}
+.recap-validate-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:18px;background:linear-gradient(135deg,var(--gold),#b8841a);color:var(--choco-deep);border:none;border-radius:12px;font-family:'Playfair Display',serif;font-weight:900;font-size:1.1rem;cursor:pointer;transition:all .25s;min-height:62px;}
+[dir="rtl"] .recap-validate-btn{font-family:'Cairo',serif;}
+.recap-validate-btn:hover{transform:scale(1.01);}
+.recap-edit-btn{padding:14px;background:transparent;border:2px solid rgba(201,153,58,.28);color:var(--gold2);border-radius:12px;font-weight:900;font-size:.93rem;cursor:pointer;text-transform:uppercase;letter-spacing:1px;min-height:52px;}
+[dir="rtl"] .recap-edit-btn{letter-spacing:0;}
+.choco-toast{position:fixed;top:84px;left:50%;transform:translateX(-50%) translateY(-12px);background:var(--choco-deep);border:2px solid var(--gold);color:var(--gold2);padding:12px 24px;border-radius:50px;font-weight:800;font-size:.88rem;opacity:0;z-index:9999;transition:all .3s;pointer-events:none;white-space:nowrap;box-shadow:0 8px 28px rgba(0,0,0,.5);}
+.choco-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.choco-toast.error{background:#c0392b;border-color:#e74c3c;color:#fff;}
+@keyframes floatUp{0%{opacity:1;transform:translateY(0) scale(1);}100%{opacity:0;transform:translateY(-60px) scale(1.5);}}
+.float-particle{position:fixed;pointer-events:none;z-index:9999;font-size:1.7rem;animation:floatUp .7s ease forwards;}
+
+footer{padding:5rem 1.5rem 3.5rem;text-align:center;background:#fff;border-top:2px solid rgba(74,4,4,.1);color:var(--ink);}
+.footer-top{display:grid;grid-template-columns:1fr;gap:2.5rem;max-width:880px;margin:0 auto 3.5rem;}
+@media(min-width:640px){.footer-top{grid-template-columns:1fr 1fr 1fr;}}
+.footer-logo{width:min(70vw,260px);height:auto;margin:0 auto 1.5rem;display:block;}
+.footer-brand{display:none;}
+.footer-col-title{font-family:'Playfair Display',serif;color:var(--burg);font-size:1.1rem;font-weight:700;margin-bottom:1rem;padding-bottom:.7rem;border-bottom:1px solid rgba(74,4,4,.1);}
+[dir="rtl"] .footer-col-title{font-family:'Cairo',serif;}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:.5rem;}
+.footer-links li{font-size:.95rem;color:var(--muted);cursor:pointer;transition:color .2s;}
+.footer-links li:hover{color:var(--burg);}
+.footer-contact-item{display:flex;align-items:flex-start;gap:8px;margin-bottom:.7rem;font-size:.95rem;color:var(--muted);}
+.footer-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(74,4,4,.15),transparent);margin:0 auto 1.8rem;max-width:560px;}
+.footer-bottom{font-size:.85rem;color:rgba(120,80,40,.5);}
+#choco_transfer_banner{display:none;background:linear-gradient(135deg,#3b1a08,#1a0a00);border:1.5px solid rgba(201,153,58,.4);border-radius:16px;padding:1.5rem 1.75rem;margin-bottom:2rem;color:var(--parchment);position:relative;}
+#choco_transfer_banner .banner-title{font-size:1.05rem;font-weight:900;color:var(--gold2);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:.6rem;display:flex;align-items:center;gap:8px;}
+[dir="rtl"] #choco_transfer_banner .banner-title{letter-spacing:0;}
+#choco_transfer_banner .banner-detail{font-size:.93rem;opacity:.82;line-height:1.7;}
+#choco_transfer_banner .close-banner{position:absolute;top:12px;right:14px;background:rgba(201,153,58,.12);border:none;color:var(--gold2);cursor:pointer;width:34px;height:34px;border-radius:50%;font-size:1rem;display:flex;align-items:center;justify-content:center;}
+[dir="rtl"] #choco_transfer_banner .close-banner{right:auto;left:14px;}
+</style>
+<!-- Meta Pixel / Dataset base code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '3381119602086135');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=3381119602086135&ev=PageView&noscript=1"/></noscript>
+<script>
+/* ViewContent - fires once when the page loads */
+fbq('track', 'ViewContent', {
+  value: 0.01,
+  currency: 'USD',
+});
+/* Contact - WhatsApp / phone / email links */
+document.addEventListener('click', function(e){
+  var a = e.target.closest && e.target.closest('a[href*="wa.me"], a[href^="tel:"], a[href^="mailto:"]');
+  if(a){ fbq('track', 'Contact'); }
+});
+</script>
+<!-- End Meta Pixel -->
+</head>
+<body>
+
+<div class="page active" id="page_main">
+
+<a id="wa_float" href="https://wa.me/213793005712" target="_blank" rel="noopener" title="WhatsApp">💬</a>
+<button id="scroll_top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Haut">↑</button>
+
+<div class="lang-switch">
+  <button class="lang-btn" id="lang_btn" onclick="toggleLang()">العربية</button>
+</div>
+
+<header>
+  <div class="logo-wrap">
+    <div class="logo-glow"></div>
+    <img id="logo_header_img" src="assets/logo-header.png" alt="MyZina" class="logo-img">
+  </div>
+  <div class="divider-line"><span></span><span></span></div>
+  <nav>
+    <a onclick="scrollToAnchor('promo_slider_section')" data-key="nav0">Nouveautés</a>
+    <a onclick="scrollToAnchor('produits')" data-key="nav1">Nos Créations</a>
+    <a onclick="scrollToAnchor('qualite')" data-key="nav2">Nos Gammes</a>
+    <a onclick="scrollToAnchor('commande')" data-key="nav3">Commander</a>
+    <a onclick="openChocoPage()" class="choco-nav-link" data-key="nav_choco">🍫 Coffrets Chocolats</a>
+  </nav>
+</header>
+
+<div class="trust-bar">
+  <div class="trust-scroll" id="trust_scroll"></div>
+</div>
+
+<div id="promo_slider_section" class="promo-slider">
+  <div class="promo-track" id="promo_track">
+  </div>
+  <button class="promo-arrow prev" onclick="sliderMove(-1)">‹</button>
+  <button class="promo-arrow next" onclick="sliderMove(1)">›</button>
+  <div class="promo-dots" id="promo_dots"></div>
+</div>
+
+<div class="hero">
+  <div class="hero-badge reveal" data-key="hero_badge">🌸 Spécialités Traditionnelles Algériennes</div>
+  <h2 class="reveal s1" data-key="hero_h2">L'Art des Gâteaux<br>Traditionnels Algériens</h2>
+  <div class="ornament reveal s2">✦ ✦ ✦</div>
+  <p class="reveal s3" data-key="hero_p">Chaque douceur est façonnée à la main avec amour, en suivant les recettes ancestrales transmises de génération en génération.</p>
+  <div class="hero-cta-row reveal s4">
+    <button class="btn-primary" onclick="scrollToAnchor('produits')" data-key="hero_cta1">✦ Voir nos créations</button>
+    <button class="btn-secondary" onclick="openChocoPage()" data-key="hero_cta2">🍫 Coffrets chocolats</button>
+  </div>
+</div>
+
+<section id="produits">
+  <div class="sec-title">
+    <div class="sec-eyebrow reveal" data-key="prod_eyebrow">Nos Créations</div>
+    <h3 class="reveal s1" data-key="prod_h3">Nos Spécialités</h3>
+    <p class="reveal s2" data-key="prod_sub">Sélectionnez vos douceurs pour composer votre coffret</p>
+  </div>
+  <div class="products-grid" id="product_grid"></div>
+</section>
+
+<section id="qualite" class="quality-section">
+  <div class="sec-title">
+    <div class="sec-eyebrow reveal" style="background:rgba(201,153,58,.1);border-color:rgba(201,153,58,.3);color:var(--gold2);" data-key="qual_eyebrow">Excellence</div>
+    <h3 class="reveal s1" style="color:var(--gold2);" data-key="qual_h3">Nos Standards d'Excellence</h3>
+    <p class="reveal s2" style="color:rgba(245,234,214,.65);" data-key="qual_sub">Deux expériences adaptées à vos exigences</p>
+  </div>
+  <div class="quality-grid">
+    <div class="quality-card reveal"><span class="q-icon">🌸</span><div class="q-name" data-key="q1_name">Classique</div><div class="q-desc" data-key="q1_desc">L'authenticité pure. Recettes familiales transmises et saveurs équilibrées.</div></div>
+    <div class="quality-card reveal s1" style="border-color:rgba(201,153,58,.4);"><span class="q-icon">👑</span><div class="q-name" data-key="q2_name">Prestige</div><div class="q-desc" data-key="q2_desc">Une douceur artisanale pleine de finesse.</div></div>
+    <div class="quality-card reveal s2"><span class="q-icon">🍫</span><div class="q-name" data-key="q3_name">Coffrets Chocolats</div><div class="q-desc" data-key="q3_desc">Composez votre box de 6, 12, 20 ou 30 chocolats artisanaux.</div></div>
+  </div>
+</section>
+
+<!-- ORDER SECTION — DELIVERY ONLY, NO PAYMENT -->
+<div class="order-section" id="commande">
+  <div class="sec-title" style="color:var(--ink);">
+    <div class="sec-eyebrow reveal" data-key="order_eyebrow">Commander</div>
+    <h3 class="reveal s1" style="color:var(--burg);" data-key="order_h3">Finaliser la Commande</h3>
+    <p class="reveal s2" style="color:var(--muted);" data-key="order_sub">Récapitulatif et mode de livraison</p>
+  </div>
+  <div class="order-container">
+
+    <div id="choco_transfer_banner">
+      <button class="close-banner" onclick="document.getElementById('choco_transfer_banner').style.display='none'">✕</button>
+      <div class="banner-title">🍫 <span id="banner_title_txt"></span></div>
+      <div class="banner-detail" id="banner_detail_txt"></div>
+    </div>
+
+    <div class="summary-card reveal">
+      <span class="summary-title" data-key="sum_title">Récapitulatif de votre Panier</span>
+      <div id="summary_items_list"><p class="summary-empty" data-key="cart_empty">Aucun produit sélectionné...</p></div>
+      <div class="summary-total-box">
+        <div class="summary-item"><span data-key="sum_subtotal_lbl">Sous-total</span><span id="sum_subtotal" style="font-family:'Josefin Sans',sans-serif;">0 DA</span></div>
+        <div class="summary-item" id="sum_discount_row" style="display:none;color:var(--gold2);font-weight:700;"><span data-key="sum_discount_lbl">Remise</span><span id="sum_discount" style="font-family:'Josefin Sans',sans-serif;">-0 DA</span></div>
+        <div class="summary-item"><span data-key="sum_shipping_lbl">Frais de Livraison</span><span id="sum_shipping" style="font-family:'Josefin Sans',sans-serif;">0 DA</span></div>
+        <div class="total-row">
+          <span class="total-label" data-key="sum_total_lbl">Total Général</span>
+          <span class="total-val" id="sum_total_final">0 DA</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="order-form-card reveal s1">
+      <div class="order-form-header">
+        <span class="order-form-header-icon">📋</span>
+        <span class="order-form-header-title" data-key="form_header">Informations de Commande</span>
+      </div>
+      <div class="order-form-body">
+
+        <div class="form-section-title" data-key="delivery_title">1. Mode de réception</div>
+        <div class="delivery-toggle">
+          <button class="del-opt selected" id="opt_delivery" onclick="selectDelivery('livraison')">
+            <span class="do-icon">🚚</span>
+            <span class="do-title" data-key="del_home">Livraison</span>
+            <span class="do-sub" data-key="del_home_sub">À domicile</span>
+          </button>
+          <button class="del-opt" id="opt_pickup" onclick="selectDelivery('retrait')">
+            <span class="do-icon">🏪</span>
+            <span class="do-title" data-key="del_store">Retrait</span>
+            <span class="do-sub" data-key="del_store_sub">En boutique</span>
+          </button>
+        </div>
+
+        <div id="section_livraison">
+          <div class="form-row double">
+            <div class="form-group">
+              <label data-key="lbl_wilaya">Wilaya *</label>
+              <select id="f_wilaya" required onchange="updateCartUI()">
+                <option value="" data-key="sel_wilaya_ph">-- Sélectionner --</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label data-key="lbl_address">Adresse *</label>
+              <input type="text" id="f_address" placeholder="Rue, Quartier, N°...">
+            </div>
+          </div>
+          <div style="background:rgba(74,4,4,.06);border-left:3px solid var(--gold);padding:12px 16px;border-radius:0 10px 10px 0;font-size:.88rem;color:var(--ink);line-height:1.7;" data-key="shipping_info">
+            🚚 <strong>Alger :</strong> 800 DA · <strong>Gratuit dès 5 000 DA</strong>
+          </div>
+        </div>
+
+        <div id="section_retrait" style="display:none;">
+          <div class="retrait-note">
+            <span class="rn-icon">🏪</span>
+            <div>
+              <div class="rn-title" data-key="retrait_title">Retrait Boutique — El Mouradia, Alger</div>
+              <div class="rn-sub" data-key="retrait_sub">Confirmation WhatsApp sous 2h. Délai de préparation : 24h–48h. Règlement sur place à la récupération (espèces, Dahabia, CIB).</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WhatsApp note — replaces payment section -->
+        <div class="wa-order-note" style="margin-top:1.5rem;">
+          <span class="wa-icon">💬</span>
+          <div>
+            <div class="wa-note-title" data-key="wa_note_title">Paiement à la livraison / récupération</div>
+            <div class="wa-note-sub" data-key="wa_note_sub">Après confirmation de votre commande, notre équipe vous contactera via <strong>WhatsApp au +213 793 00 57 12</strong> pour valider votre commande. Le règlement s'effectue à la livraison ou à la récupération en boutique.</div>
+          </div>
+        </div>
+
+        <div style="margin-top:1.5rem;">
+          <div class="form-section-title" data-key="info_title">2. Vos Informations</div>
+          <form id="order_form" onsubmit="handleOrder(event)">
+            <input type="hidden" name="_subject" value="Nouvelle Commande - MyZina">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="Mode_Livraison" id="h_delivery_mode" value="Livraison">
+            <input type="hidden" name="Contenu_Commande" id="hidden_cart_data">
+            <input type="hidden" name="Total_Final" id="hidden_total_val">
+
+            <div class="form-row double">
+              <div class="form-group">
+                <label for="f_name" data-key="lbl_name">Nom & Prénom *</label>
+                <input type="text" id="f_name" name="Nom" required placeholder="Ex: Amina Benali">
+              </div>
+              <div class="form-group">
+                <label for="f_phone" data-key="lbl_phone">Téléphone *</label>
+                <input type="tel" id="f_phone" name="Telephone" required placeholder="0550 00 00 00">
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:1.2rem;">
+              <label for="f_occasion" data-key="lbl_occasion">Occasion</label>
+              <select id="f_occasion" name="Occasion">
+                <option value="" data-key="occ_ph">-- Choisir une occasion --</option>
+                <option value="Mariage" data-key="occ_mariage">Mariage / Fiançailles</option>
+                <option value="Naissance" data-key="occ_naissance">Naissance / Circoncision</option>
+                <option value="Aid" data-key="occ_aid">Aïd El Fitr / El Adha</option>
+                <option value="Cadeau" data-key="occ_cadeau">Cadeau Prestige</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:1.2rem;">
+              <label for="f_message" data-key="lbl_message">Demandes Spécifiques</label>
+              <textarea id="f_message" name="Message" placeholder="Personnalisation, souhaits particuliers..."></textarea>
+            </div>
+            <button type="submit" class="submit-btn" id="submit_btn">
+              <span class="spinner" id="form_spinner"></span>
+              <span id="btn_text" data-key="btn_confirm">Confirmer ma Commande ✦</span>
+            </button>
+            <div id="form_msg" style="margin-top:16px;text-align:center;font-weight:800;font-size:1rem;"></div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <img id="logo_footer_img" src="assets/logo-footer.png" alt="MyZina" class="footer-logo">
+    </div>
+    <div>
+      <div class="footer-col-title" data-key="foot_col1">Nos Créations</div>
+      <ul class="footer-links">
+        <li onclick="scrollToAnchor('produits')" data-key="foot_sable">Sablés Artisanaux</li>
+        <li onclick="scrollToAnchor('produits')" data-key="foot_makrout">Makrout & Baklawa</li>
+        <li onclick="scrollToAnchor('produits')" data-key="foot_tcherek">Tcherek & Ghribia</li>
+        <li onclick="openChocoPage()">🍫 Coffrets Chocolats</li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title" data-key="foot_col2">Contact</div>
+      <div class="footer-contact-item">📍 <span id="ft_address">El Mouradia, Alger, Algérie</span></div>
+      <div class="footer-contact-item">📞 <span dir="ltr" id="ft_phone">+213 793 00 57 12</span></div>
+      <div class="footer-contact-item">📧 <span id="ft_email">gateauxmyzina@gmail.com</span></div>
+      <div class="footer-contact-item">💬 WhatsApp</div>
+      <div style="margin-top:.7rem;display:flex;gap:7px;flex-wrap:wrap;">
+        <span style="background:rgba(74,4,4,.08);border:1px solid rgba(74,4,4,.15);padding:4px 11px;border-radius:50px;font-size:.72rem;font-weight:700;color:var(--burg);">🚚 Livraison Alger</span>
+        <span style="background:rgba(74,4,4,.08);border:1px solid rgba(74,4,4,.15);padding:4px 11px;border-radius:50px;font-size:.72rem;font-weight:700;color:var(--burg);">🏪 Retrait Boutique</span>
+        <span style="background:rgba(74,4,4,.08);border:1px solid rgba(74,4,4,.15);padding:4px 11px;border-radius:50px;font-size:.72rem;font-weight:700;color:var(--burg);">💳 Paiement à réception</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-divider"></div>
+  <div class="footer-bottom" data-key="footer_copy">© 2026 MyZina · Tous droits réservés · Pâtisserie Artisanale Algérienne</div>
+</footer>
+
+<div class="cart-bar" id="cart_bar">
+  <div class="cart-bar-info">🛒 <span id="cart_count">0</span> <span data-key="cart_articles">article(s)</span> &nbsp;·&nbsp; <strong id="cart_total">0</strong> DA</div>
+  <button class="cart-bar-btn" onclick="scrollToAnchor('commande')" data-key="cart_order_btn">Commander →</button>
+</div>
+</div><!-- /page_main -->
+
+<div class="notif" id="notif"></div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal_bg" onclick="handleModalBgClick(event)">
+  <div class="modal" id="modal">
+    <div class="modal-img" id="modal_img_wrap">
+      <img id="m_img" src="" alt="">
+      <div class="modal-img-overlay">
+        <h3 id="m_name"></h3>
+        <span id="m_variant_label" style="opacity:.8;font-size:.93rem;font-style:italic;"></span>
+      </div>
+      <button class="modal-close-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="variant-nav" id="variant_nav_wrap">
+        <button class="variant-nav-arrow" id="var_prev_btn" onclick="navigateVariant(-1)">‹</button>
+        <div class="variant-tabs-scroll" id="m_variants"></div>
+        <button class="variant-nav-arrow" id="var_next_btn" onclick="navigateVariant(1)">›</button>
+      </div>
+      <div id="variant_details">
+        <div class="modal-price-block" id="m_price_block"></div>
+        <div class="modal-divider"></div>
+        <span class="ing-label" data-key="ing_lbl">Ingrédients</span>
+        <div class="ingredients-list" id="m_ingredients"></div>
+        <span class="ing-label" data-key="nut_lbl">Valeurs Nutritionnelles</span>
+        <div class="nutrition-grid" id="m_nutrition"></div>
+        <div class="modal-divider"></div>
+        <div class="qty-section">
+          <span class="qty-label" data-key="qty_lbl">Quantité (Minimum 5 pièces)</span>
+          <div class="qty-control">
+            <button id="qty_minus" type="button">−</button>
+            <input type="number" id="m_qty_val" value="5" min="5">
+            <button id="qty_plus" type="button">+</button>
+          </div>
+          <div class="cart-total-preview">
+            <span data-key="line_total_lbl">Total ligne</span>
+            <span id="m_line_total_val">0 DA</span>
+          </div>
+          <button class="add-cart-btn" id="add_to_cart_btn" type="button">
+            🛒 <span id="m_add_txt" data-key="add_cart_btn">Ajouter au Panier</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHOCO PAGE -->
+<div class="page" id="page_choco">
+<header class="choco-site-header">
+  <button class="choco-back-btn" onclick="closeChocoPage()" data-key="choco_back">← Retour</button>
+  <div class="choco-header-logo-wrap">
+    <img id="logo_choco_img" src="assets/logo-choco.png" class="choco-header-logo-img" alt="MyZina">
+  </div>
+  <button class="lang-btn" onclick="toggleLang()" id="choco_lang_btn" style="font-size:.82rem;padding:9px 15px;min-height:42px;">العربية</button>
+</header>
+<div class="c-stepper">
+  <div class="c-stepper-inner">
+    <div class="c-step-item active" id="csi1"><div class="c-step-circle" id="csc1">1</div><span class="c-step-label" data-key="cs1_lbl">Format</span></div>
+    <div class="c-step-connector" id="csconn1"></div>
+    <div class="c-step-item" id="csi2"><div class="c-step-circle" id="csc2">2</div><span class="c-step-label" data-key="cs2_lbl">Chocolats</span></div>
+    <div class="c-step-connector" id="csconn2"></div>
+    <div class="c-step-item" id="csi3"><div class="c-step-circle" id="csc3">3</div><span class="c-step-label" data-key="cs3_lbl">Récap</span></div>
+  </div>
+</div>
+<div class="choco-hero-strip">
+  <div class="choco-eyebrow" data-key="choco_eyebrow">Nouvelle Collection</div>
+  <h1 data-key="choco_h1">Composer mon<br><em>Coffret Chocolat</em></h1>
+  <p data-key="choco_hero_p">Sélectionnez votre format, puis choisissez vos chocolats artisanaux préférés.</p>
+</div>
+<div class="c-panels-wrap">
+  <div class="c-panel active" id="cpanel1">
+    <div class="c-panel-title"><h2 data-key="cp1_h2">Choisissez votre format</h2><p data-key="cp1_p">Chaque coffret est une expérience unique !</p></div>
+    <div class="box-grid" id="box_grid_container"></div>
+    <p class="c-err-msg" id="c_err1" data-key="c_err1">Veuillez sélectionner un format pour continuer.</p>
+    <div class="step1-cta"><button class="step1-next-btn" id="step1_next_btn" onclick="chocoGoToStep(2)" data-key="cp1_next">Choisir mes chocolats →</button></div>
+  </div>
+  <div class="c-panel" id="cpanel2">
+    <div class="c-panel-title"><h2 data-key="cp2_h2">Choisissez vos chocolats</h2><p data-key="cp2_p">Appuyez sur + pour ajouter.</p></div>
+    <div class="choco-grid" id="choco_grid"></div>
+    <p class="c-err-msg" id="c_err2"></p>
+  </div>
+  <div class="c-panel" id="cpanel3">
+    <div class="c-panel-title"><h2 data-key="cp3_h2">Votre Coffret</h2><p data-key="cp3_p">Vérifiez votre sélection avant de valider.</p></div>
+    <div class="recap-box">
+      <h3 id="recap_title">🍫 Coffret</h3>
+      <p class="recap-sub" data-key="recap_sub">Composition de votre box artisanale</p>
+      <div id="recap_list"></div>
+      <div class="recap-total-block">
+        <div class="recap-total-row">
+          <span class="recap-total-lbl" data-key="recap_total_lbl">Total Coffret</span>
+          <div style="text-align:right;">
+            <div id="recap_orig_wrap" style="display:none;"><span class="recap-orig-price" id="recap_orig_val">0 DA</span></div>
+            <span class="recap-total-price" id="recap_total_val">0 DA</span>
+          </div>
+        </div>
+        <div class="recap-disc-row" id="recap_disc_row" style="display:none;">
+          <span class="recap-disc-lbl" id="recap_disc_lbl">🎉 Réduction</span>
+          <span class="recap-disc-amt" id="recap_disc_amt">-0 DA</span>
+        </div>
+      </div>
+      <div class="recap-actions">
+        <button class="recap-validate-btn" onclick="validateCoffret()" data-key="recap_validate">🛒 Valider & Commander</button>
+        <button class="recap-edit-btn" onclick="chocoGoToStep(2)" data-key="recap_edit">← Modifier ma sélection</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="c-counter" id="c_counter" style="display:none;">
+  <div class="c-cnt-left">
+    <div class="c-cnt-nums">
+      <span class="c-cnt-big" id="cnt_big">0</span>
+      <span class="c-cnt-of" id="cnt_of">/ 0</span>
+    </div>
+    <div class="c-cnt-bar-wrap"><div class="c-cnt-fill" id="cnt_fill" style="width:0%"></div></div>
+    <div class="c-cnt-msg" id="cnt_msg">Sélectionnez vos chocolats</div>
+  </div>
+  <div class="c-cnt-right">
+    <button class="c-cnt-back" onclick="chocoGoToStep(1)" data-key="cnt_back">← Format</button>
+    <button class="c-cnt-next" id="cnt_next_btn" onclick="chocoGoToStep(3)" disabled data-key="cnt_next">Récap →</button>
+  </div>
+</div>
+</div><!-- /page_choco -->
+
+<div class="choco-toast" id="choco_toast"></div>
+
+<script>
+/* DATA — loaded from /data/*.json at start-up (edit them via the CMS, not here) */
+let TRANS={}, WILAYAS=[], CATALOG=[], CHOCO_DATA={fr:{},ar:{}}, SETTINGS={}, SLIDES=[], TRUST={fr:[],ar:[]};
+const DATA_FILES=['settings','texts','trust','slides','products','chocolates'];
+function fmtNum(n,lang){const s=String(n);return lang==='ar'?s:s.replace(/\B(?=(\d{3})+(?!\d))/g,' ');}
+function fillTpl(str,lang){
+  return String(str).replace(/\{(\w+)\}/g,(m,k)=>{
+    switch(k){
+      case 'phone':return SETTINGS.phone_display;
+      case 'store_area':return SETTINGS['store_area_'+lang]||SETTINGS.store_area_fr||'';
+      case 'delivery_fee_alger':return fmtNum(SETTINGS.delivery_fee_alger,lang);
+      case 'delivery_fee_other':return fmtNum(SETTINGS.delivery_fee_other,lang);
+      case 'free_delivery_threshold':return fmtNum(SETTINGS.free_delivery_threshold,lang);
+      default:return m;
+    }
+  });
+}
+async function loadData(){
+  const res=await Promise.all(DATA_FILES.map(f=>fetch('data/'+f+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(f+'.json: HTTP '+r.status);return r.json();})));
+  const d={};DATA_FILES.forEach((f,i)=>d[f]=res[i]);
+  SETTINGS=d.settings;WILAYAS=SETTINGS.wilayas||[];
+  TRANS={};
+  ['fr','ar'].forEach(l=>{TRANS[l]={};Object.entries(d.texts[l]).forEach(([k,v])=>{TRANS[l][k]=typeof v==='string'?fillTpl(v,l):v;});});
+  TRUST=d.trust;SLIDES=d.slides.slides;CATALOG=d.products.products;
+  ['fr','ar'].forEach(l=>{
+    CHOCO_DATA[l]={
+      chocolates:d.chocolates.chocolates.map(c=>({id:c.id,name:c['name_'+l]||c.name_fr,desc:c['desc_'+l]||c.desc_fr,img:c.img,price_per:c.price})),
+      box_sizes:d.chocolates.box_sizes.map(b=>({size:b.size,label:b['label_'+l]||b.label_fr,badge:b['badge_'+l]??b.badge_fr??'',discount:(b.discount_percent||0)/100}))
+    };
+  });
+}
+function applySettings(){
+  const S=SETTINGS,l=currentLang;
+  if(S.site_title)document.title=S.site_title;
+  const md=document.querySelector('meta[name="description"]');if(md&&S.meta_description)md.setAttribute('content',S.meta_description);
+  const wa=document.getElementById('wa_float');if(wa)wa.href='https://wa.me/'+S.whatsapp_number;
+  const set=(id,v)=>{const e=document.getElementById(id);if(e&&v!==undefined)e.textContent=v;};
+  set('ft_address',S['address_'+l]||S.address_fr);set('ft_phone',S.phone_display);set('ft_email',S.email);
+  [['logo_header_img','logo_header'],['logo_footer_img','logo_footer'],['logo_choco_img','logo_choco']].forEach(([id,k])=>{const e=document.getElementById(id);if(e&&S[k])e.setAttribute('src',S[k]);});
+  document.querySelectorAll('a[href^="mailto:"]').forEach(a=>a.href='mailto:'+S.email);
+}
+function renderSlider(){
+  const track=document.getElementById('promo_track'),dots=document.getElementById('promo_dots');
+  track.innerHTML=SLIDES.map((s,i)=>{
+    const act=s.button_action==='chocolates'?"openChocoPage()":`scrollToAnchor('${s.button_action==='quality'?'qualite':'produits'}')`;
+    return `<div class="promo-slide${i===0?' active':''}" id="pslide_${i}"><div class="promo-slide-inner"><div class="promo-img-side"><img src="${s.image}" alt="${s.alt||''}" onerror="this.style.display='none'"><div class="promo-img-overlay"></div></div><div class="promo-content-side"><div class="promo-eyebrow" data-s="eyebrow"></div><div class="promo-title" data-s="title"></div><p class="promo-desc" data-s="desc"></p><button class="promo-badge" onclick="${act}" data-s="btn"></button></div></div></div>`;
+  }).join('');
+  dots.innerHTML=SLIDES.map((s,i)=>`<div class="promo-dot${i===0?' active':''}" onclick="sliderGo(${i})"></div>`).join('');
+}
+
+/* STATE */
+let currentLang='fr', cart=[], currentSel={product:null,variantIndex:0,qty:5};
+let chocoStep=1, selectedBoxSize=null, chocoQuantities={};
+let sliderIndex=0, sliderTimer=null;
+let deliveryMode='livraison';
+let lastTotalFinal=0;
+
+/* INIT */
+function startApp(){
+  populateWilayas();
+  renderSlider();
+  renderProducts();
+  setupEvents();
+  renderBoxSizes();
+  renderChocoCards();
+  renderTrustBar();
+  updateSliderText();
+  applyTranslations();
+  if(SLIDES.length>1)startSlider();
+  initReveal();
+  initScrollTop();
+  updateCartUI();
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  loadData().then(startApp).catch(err=>{
+    console.error('MyZina data load failed',err);
+    const g=document.getElementById('product_grid');
+    if(g)g.innerHTML='<p style="grid-column:1/-1;text-align:center;padding:2rem;font-weight:700;">Le catalogue est momentanément indisponible. Veuillez actualiser la page ou nous contacter sur WhatsApp. / تعذر تحميل الكتالوج، أعد تحميل الصفحة.</p>';
+  });
+});
+
+function initReveal(){
+  const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target);}});},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+}
+function initScrollTop(){
+  const btn=document.getElementById('scroll_top');
+  window.addEventListener('scroll',()=>btn.classList.toggle('show',scrollY>500),{passive:true});
+}
+function renderTrustBar(){
+  const t=TRANS[currentLang];
+  const tr=TRUST[currentLang]||TRUST.fr;const items=[...tr,...tr];
+  document.getElementById('trust_scroll').innerHTML=items.map(i=>`<div class="trust-item">${i}</div>`).join('');
+}
+function sliderGo(idx){
+  const N=SLIDES.length||1;sliderIndex=(idx+N)%N;
+  document.getElementById('promo_track').style.transform=`translateX(-${sliderIndex*100}%)`;
+  document.querySelectorAll('.promo-dot').forEach((d,i)=>d.classList.toggle('active',i===sliderIndex));
+  document.querySelectorAll('.promo-slide').forEach((s,i)=>s.classList.toggle('active',i===sliderIndex));
+  clearInterval(sliderTimer);sliderTimer=setInterval(()=>sliderGo(sliderIndex+1),5500);
+}
+function sliderMove(dir){sliderGo(sliderIndex+dir);}
+function startSlider(){sliderTimer=setInterval(()=>sliderGo(sliderIndex+1),5500);}
+
+function applyTranslations(){
+  const t=TRANS[currentLang];
+  document.querySelectorAll('[data-key]').forEach(el=>{
+    const k=el.getAttribute('data-key');
+    if(t[k]!==undefined) el.innerHTML=t[k];
+  });
+  document.querySelectorAll('nav a[data-key]').forEach(el=>{
+    const k=el.getAttribute('data-key');
+    if(t[k]) el.textContent=t[k];
+  });
+  applySettings();
+}
+function updateSliderText(){
+  SLIDES.forEach((s,i)=>{
+    const sl=document.getElementById('pslide_'+i);if(!sl)return;
+    const tx=s[currentLang]||s.fr||{};
+    sl.querySelectorAll('[data-s]').forEach(el=>{el.innerHTML=tx[el.getAttribute('data-s')]||'';});
+  });
+}
+function toggleLang(){
+  currentLang=currentLang==='fr'?'ar':'fr';
+  const isAr=currentLang==='ar';
+  document.documentElement.lang=currentLang;
+  document.documentElement.dir=isAr?'rtl':'ltr';
+  const lbl=isAr?'Français':'العربية';
+  document.getElementById('lang_btn').textContent=lbl;
+  document.getElementById('choco_lang_btn').textContent=lbl;
+  renderProducts();renderBoxSizes();renderChocoCards();renderTrustBar();
+  applyTranslations();updateSliderText();updateCartUI();
+  if(chocoStep===3)renderRecap();
+}
+function openChocoPage(){
+  document.getElementById('page_main').classList.remove('active');
+  document.getElementById('page_choco').classList.add('active');
+  chocoStep=1;selectedBoxSize=null;chocoQuantities={};
+  renderBoxSizes();renderChocoCards();chocoGoToStep(1);
+  window.scrollTo(0,0);
+}
+function closeChocoPage(){
+  document.getElementById('page_choco').classList.remove('active');
+  document.getElementById('page_main').classList.add('active');
+  window.scrollTo(0,0);
+}
+function scrollToAnchor(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});}
+function populateWilayas(){
+  const sel=document.getElementById('f_wilaya');if(!sel)return;
+  WILAYAS.forEach(w=>{const o=document.createElement('option');o.value=w;o.textContent=w;sel.appendChild(o);});
+}
+
+/* PRODUCTS */
+function renderProducts(){
+  const t=TRANS[currentLang];
+  const grid=document.getElementById('product_grid');
+  let html=CATALOG.map((p,idx)=>{
+    const hasPromo=p.variants.some(v=>v.prix_promo);
+    const hasPrestige=!!p.prestige||p.variants.some(v=>v.key==='prestige'||v.key==='prestige_or'||v.key==='amandine_prestige');
+    const minPrice=Math.min(...p.variants.map(v=>v.prix_promo||v.prix));
+    const maxPrice=Math.max(...p.variants.map(v=>v.prix));
+    const priceHtml=hasPromo?`<span class="pc-price">${minPrice} DA</span><span class="pc-price-badge">Promo</span>`:p.variants.length>1?`<span class="pc-price">${minPrice} – ${maxPrice} DA</span>`:`<span class="pc-price">${p.variants[0].prix} DA</span>`;
+    const isNew=!!p.is_new;
+    let badge='';
+    if(isNew)badge=`<div class="pc-badge badge-new">✨ ${currentLang==='fr'?'Nouveau':'جديد'}</div>`;
+    else if(hasPromo)badge=`<div class="pc-badge badge-promo">Promo</div>`;
+    else if(hasPrestige)badge=`<div class="pc-badge badge-prestige">👑 Prestige</div>`;
+    const variantPills=p.variants.length>1?`<div class="pc-pills">${p.variants.map((v,i)=>`<span class="pc-pill${i===0?' active':''}" onclick="openProductVariant(event,'${p.id}',${i})">${v[currentLang]||v.fr}${v.prix_promo?' ★':''}</span>`).join('')}</div>`:'';
+    const variantsLabel=p.variants.length>1?`<div class="pc-variants-label">⚡ ${p.variants.length} ${t.variants_lbl}</div>`:'';
+    const delay=(idx%4)*0.07;
+    return `<div class="product-card reveal" style="transition-delay:${delay}s" onclick="openProduct('${p.id}')">
+      ${badge}
+      <div class="pc-img-wrap">
+        <img src="${p.variants[0].img}" class="pc-img" alt="${p[currentLang]||p.fr}" onerror="this.src='https://via.placeholder.com/600x400/4a0404/c9993a?text=MyZina'">
+        <div class="pc-img-overlay"></div>
+        <div class="pc-quick-view">${t.quick_view}</div>
+      </div>
+      <div class="pc-info">
+        <div class="pc-name">${p[currentLang]||p.fr}</div>
+        ${variantsLabel}
+        <div class="pc-price-row">${priceHtml}</div>
+        ${variantPills}
+      </div>
+    </div>`;
+  }).join('');
+  html+=`<div class="choco-promo-card reveal" onclick="openChocoPage()">
+    <span class="choco-promo-new">${t.choco_promo_new}</span>
+    <div class="choco-promo-img"><img src="https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Firefly_Gemini%20Flash_generer%20photo%20affiche%20bniwen%20sans%20ecritures%20230901.png" alt="Chocolats" onerror="this.src='https://via.placeholder.com/600x400/1a0a00/c9993a?text=Chocolats'"></div>
+    <div class="choco-promo-info"><h4>${t.choco_promo_title}</h4><p>${t.choco_promo_sub}</p><div class="choco-promo-cta">${t.choco_promo_cta}</div></div>
+  </div>`;
+  grid.innerHTML=html;
+  const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target);}});},{threshold:.08});
+  grid.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+}
+
+window.openProductVariant=function(e,id,vi){e.stopPropagation();const p=CATALOG.find(x=>x.id===id);if(!p)return;currentSel={product:p,variantIndex:vi,qty:5};openModal(p,vi);};
+window.openProduct=function(id){const p=CATALOG.find(x=>x.id===id);if(!p)return;currentSel={product:p,variantIndex:0,qty:5};openModal(p,0);};
+
+function openModal(p,si){
+  document.getElementById('m_name').textContent=p[currentLang]||p.fr;
+  document.getElementById('m_qty_val').value=5;
+  buildVariantNav(p,si);
+  renderVariantDetails(si,false,0);
+  const bg=document.getElementById('modal_bg'),m=document.getElementById('modal');
+  bg.style.display='flex';
+  setTimeout(()=>{bg.style.opacity='1';m.style.transform=innerWidth<640?'translateY(0)':'scale(1)';},10);
+  document.body.style.overflow='hidden';
+}
+function buildVariantNav(p,ai){
+  document.getElementById('m_variants').innerHTML=p.variants.map((v,i)=>`<button type="button" class="variant-tab${i===ai?' active':''}" onclick="selectVariant(${i})">${v[currentLang]||v.fr}${v.prix_promo?' ★':''}</button>`).join('');
+  updateNavArrows(p,ai);
+}
+function updateNavArrows(p,idx){
+  const n=p.variants.length;
+  document.getElementById('var_prev_btn').disabled=(idx===0);
+  document.getElementById('var_next_btn').disabled=(idx===n-1);
+  document.getElementById('variant_nav_wrap').style.display=n<=1?'none':'flex';
+}
+window.navigateVariant=function(dir){const p=currentSel.product;if(!p)return;const ni=currentSel.variantIndex+dir;if(ni<0||ni>=p.variants.length)return;selectVariant(ni);};
+window.selectVariant=function(index){
+  const p=currentSel.product;if(!p||index===currentSel.variantIndex)return;
+  currentSel.variantIndex=index;
+  document.querySelectorAll('.variant-tab').forEach((t,i)=>t.classList.toggle('active',i===index));
+  updateNavArrows(p,index);renderVariantDetails(index,true,0);
+};
+function renderVariantDetails(index){
+  const p=currentSel.product,v=p.variants[index];
+  document.getElementById('m_img').src=v.img||p.img;
+  document.getElementById('m_variant_label').textContent=v[currentLang]||v.fr;
+  const priceEl=document.getElementById('m_price_block');
+  priceEl.innerHTML=v.prix_promo?`<span class="modal-price-curr">${v.prix_promo} DA</span><span class="modal-price-orig">${v.prix} DA</span><span class="modal-price-badge">Promo</span>`:`<span class="modal-price-curr">${v.prix} DA</span><small style="font-size:.78rem;color:#bbb;"> / ${currentLang==='fr'?'pièce':'قطعة'}</small>`;
+  const ings=(v.ingredients&&(v.ingredients[currentLang]||v.ingredients.fr))||[];
+  document.getElementById('m_ingredients').innerHTML=ings.map(i=>`<span class="ing-chip">${i}</span>`).join('');
+  const n=v.nutrition||{};
+  document.getElementById('m_nutrition').innerHTML=
+    `<div class="nutri-cell"><span style="font-size:.95rem;display:block;margin-bottom:3px;">🔥</span><span class="nutri-val">${n.calories||'—'}</span><span class="nutri-key">${currentLang==='fr'?'Calories':'سعرات'}</span></div>`+
+    `<div class="nutri-cell"><span style="font-size:.95rem;display:block;margin-bottom:3px;">🌾</span><span class="nutri-val">${n.glucides||'—'}</span><span class="nutri-key">${currentLang==='fr'?'Glucides':'كربوهيدرات'}</span></div>`+
+    `<div class="nutri-cell"><span style="font-size:.95rem;display:block;margin-bottom:3px;">🧈</span><span class="nutri-val">${n.lipides||'—'}</span><span class="nutri-key">${currentLang==='fr'?'Lipides':'دهون'}</span></div>`;
+  updateLineTotalPreview();
+}
+function updateLineTotalPreview(){
+  const v=currentSel.product.variants[currentSel.variantIndex];
+  document.getElementById('m_line_total_val').textContent=`${Math.round((v.prix_promo||v.prix)*currentSel.qty).toLocaleString()} DA`;
+}
+window.closeModal=function(){
+  const bg=document.getElementById('modal_bg'),m=document.getElementById('modal');
+  m.style.transform=innerWidth<640?'translateY(100%)':'scale(0.9)';bg.style.opacity='0';
+  setTimeout(()=>{bg.style.display='none';document.body.style.overflow='';},300);
+};
+window.handleModalBgClick=function(e){if(e.target===document.getElementById('modal_bg'))closeModal();};
+
+function setupEvents(){
+  document.getElementById('qty_plus').addEventListener('click',()=>{currentSel.qty++;document.getElementById('m_qty_val').value=currentSel.qty;updateLineTotalPreview();});
+  document.getElementById('qty_minus').addEventListener('click',()=>{if(currentSel.qty>5){currentSel.qty--;document.getElementById('m_qty_val').value=currentSel.qty;updateLineTotalPreview();}});
+  document.getElementById('m_qty_val').addEventListener('change',e=>{let v=parseInt(e.target.value);if(isNaN(v)||v<5)v=5;currentSel.qty=v;e.target.value=v;updateLineTotalPreview();});
+  document.getElementById('add_to_cart_btn').addEventListener('click',addToCart);
+  document.getElementById('f_wilaya').addEventListener('change',updateCartUI);
+  const sl=document.getElementById('promo_slider_section');
+  let tx=0;
+  sl.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+  sl.addEventListener('touchend',e=>{const dx=tx-e.changedTouches[0].clientX;if(Math.abs(dx)>50)sliderMove(dx>0?1:-1);},{passive:true});
+  document.addEventListener('keydown',e=>{
+    if(document.getElementById('modal_bg').style.display==='flex'){
+      if(e.key==='ArrowRight')navigateVariant(1);
+      if(e.key==='ArrowLeft')navigateVariant(-1);
+      if(e.key==='Escape')closeModal();
+    }
+  });
+}
+
+function addToCart(){
+  if(!currentSel.product)return;
+  const p=currentSel.product,v=p.variants[currentSel.variantIndex];
+  const up=v.prix_promo||v.prix,vk=`${p.id}_${v.key}`;
+  const ex=cart.find(x=>x.variantKey===vk);
+  if(ex)ex.qty+=currentSel.qty;
+  else cart.push({id:Date.now(),variantKey:vk,productId:p.id,name:p[currentLang]||p.fr,variantName:v[currentLang]||v.fr,variant:v.key,qty:currentSel.qty,price:up,originalPrice:v.prix_promo?v.prix:null});
+  fbq('track', 'AddToCart', {
+    value: 0.01,
+    currency: 'USD',
+    contents: [
+      { id: p.id }
+    ],
+  });
+  confetti({particleCount:80,spread:90,origin:{y:.75},colors:['#c9993a','#e8c86d','#fff','#4a0404']});
+  closeModal();updateCartUI();showNotif(currentLang==='fr'?'✓ Ajouté !':'✓ تمت الإضافة!');
+}
+window.removeItem=function(id){cart=cart.filter(x=>x.id!==id);updateCartUI();};
+
+/* CART */
+function updateCartUI(){
+  const t=TRANS[currentLang];
+  const list=document.getElementById('summary_items_list');
+  let subtotal=0,pieces=0,cartText='';
+  if(cart.length===0){
+    list.innerHTML=`<p class="summary-empty">${t.cart_empty}</p>`;
+    document.getElementById('cart_bar').classList.remove('active');
+  }else{
+    document.getElementById('cart_bar').classList.add('active');
+    list.innerHTML=cart.map(item=>{
+      const base=item.price*item.qty;subtotal+=base;pieces+=item.qty;
+      cartText+=`${item.qty}x ${item.name} (${item.variantName}) - ${base} DA\n`;
+      return `<div class="summary-item"><span style="flex:1;">${item.qty}× ${item.name}<br><small style="opacity:.55;font-size:.82em;">${item.variantName}</small></span><span style="white-space:nowrap;font-family:'Josefin Sans',sans-serif;">${base.toLocaleString()} DA <button type="button" onclick="removeItem(${item.id})" style="color:#e74c3c;font-weight:bold;margin-${currentLang==='ar'?'right':'left'}:7px;cursor:pointer;font-size:1.1rem;background:none;border:none;vertical-align:middle;">✕</button></span></div>`;
+    }).join('');
+  }
+  const wilaya=document.getElementById('f_wilaya').value;
+  let shipping=0;
+  if(deliveryMode==='livraison'&&subtotal>0){
+    if(subtotal>=SETTINGS.free_delivery_threshold)shipping=0;
+    else shipping=wilaya.includes('16 Alger')?SETTINGS.delivery_fee_alger:SETTINGS.delivery_fee_other;
+  }
+  const total=Math.round(subtotal+shipping);
+  setTxt('cart_count',pieces);
+  setTxt('cart_total',Math.round(subtotal).toLocaleString());
+  setTxt('sum_subtotal',`${Math.round(subtotal).toLocaleString()} DA`);
+  document.getElementById('sum_discount_row').style.display='none';
+  setTxt('sum_shipping',deliveryMode==='retrait'?'0 DA':`${shipping} DA`);
+  setTxt('sum_total_final',`${total.toLocaleString()} DA`);
+  document.getElementById('hidden_cart_data').value=cartText;
+  document.getElementById('hidden_total_val').value=`${total} DA`;
+  lastTotalFinal=total;
+}
+
+function selectDelivery(mode){
+  deliveryMode=mode;
+  document.getElementById('opt_delivery').classList.toggle('selected',mode==='livraison');
+  document.getElementById('opt_pickup').classList.toggle('selected',mode==='retrait');
+  document.getElementById('section_livraison').style.display=mode==='livraison'?'block':'none';
+  document.getElementById('section_retrait').style.display=mode==='retrait'?'block':'none';
+  document.getElementById('h_delivery_mode').value=mode==='livraison'?'Livraison à domicile':'Retrait en boutique';
+  updateCartUI();
+}
+
+function setTxt(id,val){const el=document.getElementById(id);if(el)el.textContent=val;}
+
+function showNotif(msg){
+  const n=document.getElementById('notif');n.textContent=msg;n.classList.add('show');
+  clearTimeout(n._t);n._t=setTimeout(()=>n.classList.remove('show'),3200);
+}
+
+/* ORDER SUBMIT */
+async function handleOrder(e){
+  e.preventDefault();
+  const t=TRANS[currentLang];
+  if(cart.length===0){alert(t.cart_empty_alert);return;}
+  const btn=document.getElementById('submit_btn'),btxt=document.getElementById('btn_text'),spin=document.getElementById('form_spinner'),msg=document.getElementById('form_msg');
+  btn.disabled=true;btxt.textContent=t.btn_processing;spin.style.display='block';msg.innerHTML='';
+  try{
+    const fd=new FormData(e.target);
+    fd.set('Mode_Livraison',deliveryMode==='livraison'?'Livraison à domicile':'Retrait en boutique');
+    const r=await fetch('https://formspree.io/f/xdaywjej',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(Object.fromEntries(fd.entries()))});
+    if(r.ok){
+      fbq('track', 'Lead', {
+        value: 0.1,
+        currency: 'USD',
+      });
+      confetti({particleCount:180,spread:130,origin:{y:.5},colors:['#c9993a','#e8c86d','#fff','#4a0404','#27ae60']});
+      msg.innerHTML=`<span style="color:var(--burg);">${t.msg_ok}</span>`;
+      cart=[];updateCartUI();e.target.reset();
+      document.getElementById('choco_transfer_banner').style.display='none';
+      setTimeout(()=>{msg.innerHTML='';},9000);
+    }else throw new Error('fail');
+  }catch{
+    msg.innerHTML=`<span style="color:#c0392b;">${t.msg_err}</span>`;
+  }finally{
+    btn.disabled=false;btxt.textContent=TRANS[currentLang].btn_confirm;spin.style.display='none';
+  }
+}
+
+/* CHOCO */
+function chocoGoToStep(step){
+  const t=TRANS[currentLang];
+  if(step>1&&!selectedBoxSize){document.getElementById('c_err1').style.display='block';return;}
+  document.getElementById('c_err1').style.display='none';
+  if(step>2){
+    const total=getChocoTotal();
+    if(total!==selectedBoxSize){
+      const e=document.getElementById('c_err2');
+      e.textContent=currentLang==='fr'?`Le total doit être exactement de ${selectedBoxSize} pièces.`:`يجب أن يكون الإجمالي ${selectedBoxSize} قطعة بالضبط.`;
+      e.style.display='block';return;
+    }
+    document.getElementById('c_err2').style.display='none';renderRecap();
+  }
+  chocoStep=step;
+  ['cpanel1','cpanel2','cpanel3'].forEach((id,i)=>document.getElementById(id).classList.toggle('active',i+1===step));
+  [1,2,3].forEach(i=>{
+    document.getElementById('csi'+i).classList.toggle('active',i===step);
+    document.getElementById('csi'+i).classList.toggle('done',i<step);
+    document.getElementById('csc'+i).textContent=i<step?'✓':i;
+  });
+  [1,2].forEach(i=>document.getElementById('csconn'+i)?.classList.toggle('done',i<step));
+  document.getElementById('c_counter').style.display=step===2?'grid':'none';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderBoxSizes(){
+  const data=CHOCO_DATA[currentLang];
+  document.getElementById('box_grid_container').innerHTML=data.box_sizes.map(b=>`<div class="box-card${selectedBoxSize===b.size?' selected':''}" onclick="selectBox(${b.size})">${b.badge?`<span class="box-badge">${b.badge}</span>`:''}<span class="box-check">✓</span><div class="box-num">${b.size}</div><div class="box-label">${b.label}</div>${b.discount>0?`<div class="box-discount-pill">-${Math.round(b.discount*100)}%</div>`:''}</div>`).join('');
+}
+function selectBox(size){
+  selectedBoxSize=size;chocoQuantities={};
+  renderBoxSizes();renderChocoCards();updateCounter();
+  const data=CHOCO_DATA[currentLang];const box=data.box_sizes.find(b=>b.size===size);
+  showChocoToast(`${TRANS[currentLang].recap_box_lbl} ${size} ${box.label}!`,false);
+}
+function renderChocoCards(){
+  const data=CHOCO_DATA[currentLang];
+  document.getElementById('choco_grid').innerHTML=data.chocolates.map(c=>{
+    const qty=chocoQuantities[c.id]||0;
+    return `<div class="cc-card${qty>0?' selected':''}" id="cccard_${c.id}">
+      <div class="cc-img-wrap"><img class="cc-img" src="${c.img}" alt="${c.name}" onerror="this.src='https://via.placeholder.com/400x300/3b1a08/c9993a?text=🍫'"><div class="cc-tick">✓</div></div>
+      <div class="cc-body"><div class="cc-name">${c.name}</div><div class="cc-desc">${c.desc}</div><div class="cc-price">${c.price_per} DA / ${currentLang==='fr'?'pièce':'قطعة'}</div></div>
+      <div class="cc-qty">
+        <button class="cc-btn" id="ccminus_${c.id}" onclick="ccChange('${c.id}',-1)"${qty===0?' disabled':''}>−</button>
+        <span class="cc-num" id="ccnum_${c.id}">${qty}</span>
+        <button class="cc-btn" onclick="ccChange('${c.id}',1)">+</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function ccChange(id,delta){
+  const total=getChocoTotal(),cur=chocoQuantities[id]||0,nq=cur+delta;
+  if(nq<0)return;
+  if(delta>0){if(!selectedBoxSize){showChocoToast(TRANS[currentLang].choco_select_format,true);return;}if(total>=selectedBoxSize){showChocoToast(TRANS[currentLang].choco_capacity_exceeded,true);return;}}
+  chocoQuantities[id]=nq;
+  const num=document.getElementById('ccnum_'+id);
+  if(num){num.textContent=nq;num.classList.remove('bump');void num.offsetWidth;num.classList.add('bump');setTimeout(()=>num.classList.remove('bump'),200);}
+  document.getElementById('cccard_'+id)?.classList.toggle('selected',nq>0);
+  document.getElementById('ccminus_'+id).disabled=(nq===0);
+  if(delta>0)spawnParticle(id);
+  updateCounter();
+}
+function getChocoTotal(){return Object.values(chocoQuantities).reduce((a,b)=>a+b,0);}
+function getBoxDiscount(){if(!selectedBoxSize)return 0;return CHOCO_DATA[currentLang].box_sizes.find(b=>b.size===selectedBoxSize)?.discount||0;}
+function updateCounter(){
+  const total=getChocoTotal(),cap=selectedBoxSize||0,pct=cap>0?Math.min(100,(total/cap)*100):0;
+  const big=document.getElementById('cnt_big');
+  big.textContent=total;big.classList.toggle('over-limit',total>cap&&cap>0);big.classList.toggle('exact',total===cap&&cap>0);
+  const data=CHOCO_DATA[currentLang];const box=selectedBoxSize?data.box_sizes.find(b=>b.size===selectedBoxSize):null;
+  document.getElementById('cnt_of').textContent=`/ ${cap} ${box?box.label:''}`;
+  const fill=document.getElementById('cnt_fill');fill.style.width=pct+'%';fill.classList.toggle('over',total>cap&&cap>0);fill.classList.toggle('done',total===cap&&cap>0);
+  const remaining=cap-total;const t=TRANS[currentLang];
+  let msg=t.choco_select_msg;
+  if(cap>0&&total<cap)msg=`${remaining}${t.choco_exact_msg}`;
+  if(total===cap&&cap>0)msg=t.choco_full;
+  if(total>cap&&cap>0)msg=t.choco_over;
+  document.getElementById('cnt_msg').textContent=msg;
+  document.getElementById('cnt_next_btn').disabled=(total!==cap||cap===0);
+}
+function renderRecap(){
+  const data=CHOCO_DATA[currentLang];const t=TRANS[currentLang];
+  const items=data.chocolates.filter(c=>(chocoQuantities[c.id]||0)>0);
+  let baseTotal=0;
+  const box=selectedBoxSize?data.box_sizes.find(b=>b.size===selectedBoxSize):null;
+  document.getElementById('recap_title').textContent=`🍫 ${t.recap_box_lbl} ${selectedBoxSize} ${box?box.label:''}`;
+  document.getElementById('recap_list').innerHTML=items.map(c=>{const qty=chocoQuantities[c.id],sub=qty*c.price_per;baseTotal+=sub;return`<div class="recap-item"><img class="recap-thumb" src="${c.img}" alt="${c.name}" onerror="this.src='https://via.placeholder.com/50x50/3b1a08/c9993a?text=M'"><div class="recap-info"><div class="recap-name">${c.name}</div><div class="recap-qty">${qty} × ${c.price_per} DA</div></div><div class="recap-sub-total">${(qty*c.price_per).toLocaleString()} DA</div></div>`;}).join('');
+  const discount=getBoxDiscount(),savings=Math.round(baseTotal*discount),final=baseTotal-savings;
+  document.getElementById('recap_orig_wrap').style.display=discount>0?'block':'none';
+  if(discount>0){document.getElementById('recap_orig_val').textContent=`${baseTotal.toLocaleString()} DA`;document.getElementById('recap_disc_row').style.display='flex';document.getElementById('recap_disc_lbl').textContent=`🎉 -${Math.round(discount*100)}%`;document.getElementById('recap_disc_amt').textContent=`-${savings.toLocaleString()} DA`;}
+  else document.getElementById('recap_disc_row').style.display='none';
+  document.getElementById('recap_total_val').textContent=`${final.toLocaleString()} DA`;
+}
+function validateCoffret(){
+  const data=CHOCO_DATA[currentLang];const t=TRANS[currentLang];
+  const items=data.chocolates.filter(c=>(chocoQuantities[c.id]||0)>0);
+  const baseTotal=items.reduce((s,c)=>s+(chocoQuantities[c.id]*c.price_per),0);
+  const discount=getBoxDiscount(),savings=Math.round(baseTotal*discount),priceTotal=baseTotal-savings;
+  const itemsStr=items.map(c=>`${chocoQuantities[c.id]}x ${c.name}`).join(', ');
+  const box=selectedBoxSize?data.box_sizes.find(b=>b.size===selectedBoxSize):null;
+  const boxLabel=`${t.recap_box_lbl} ${selectedBoxSize} ${box?box.label:''}`;
+  const discInfo=discount>0?` (-${Math.round(discount*100)}%)`:'';
+  cart.push({id:Date.now(),variantKey:`choco_box_${selectedBoxSize}_${Date.now()}`,productId:'choco_box',name:`🍫 ${boxLabel}${discInfo}`,variantName:itemsStr.length>80?itemsStr.slice(0,80)+'…':itemsStr,variant:`box_${selectedBoxSize}`,qty:1,price:priceTotal,originalPrice:discount>0?baseTotal:null,isChocoBox:true});
+  fbq('track', 'AddToCart', {
+    value: 0.01,
+    currency: 'USD',
+    contents: [
+      { id: 'choco_box' }
+    ],
+  });
+  const banner=document.getElementById('choco_transfer_banner');
+  banner.style.display='block';
+  document.getElementById('banner_title_txt').textContent=t.banner_title_choco;
+  document.getElementById('banner_detail_txt').innerHTML=`${t.banner_detail_choco}<br><strong style="color:var(--gold2);">${boxLabel} — ${priceTotal.toLocaleString()} DA</strong><br><small style="opacity:.6;">${itemsStr}</small>`;
+  const ta=document.getElementById('f_message');
+  ta.value=`🍫 ${boxLabel}\n${itemsStr}\nTotal: ${priceTotal.toLocaleString()} DA\n\n`+ta.value;
+  confetti({particleCount:160,spread:130,origin:{y:.6},colors:['#c9993a','#e8c86d','#1a0a00','#27ae60']});
+  showChocoToast(t.choco_added,false);
+  setTimeout(()=>{closeChocoPage();updateCartUI();setTimeout(()=>document.getElementById('commande').scrollIntoView({behavior:'smooth'}),400);},1500);
+}
+function spawnParticle(id){
+  const card=document.getElementById('cccard_'+id);if(!card)return;
+  const rect=card.getBoundingClientRect();
+  const el=document.createElement('div');el.className='float-particle';el.textContent='🍫';
+  el.style.left=(rect.left+rect.width/2-14)+'px';el.style.top=(rect.top+scrollY+20)+'px';
+  document.body.appendChild(el);setTimeout(()=>el.remove(),800);
+}
+function showChocoToast(msg,isError=false){
+  const t=document.getElementById('choco_toast');t.textContent=msg;t.classList.toggle('error',isError);t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),3000);
+}
+document.addEventListener('error',e=>{if(e.target.tagName==='IMG'){e.target.onerror=null;e.target.src='https://via.placeholder.com/600x400/4a0404/c9993a?text=MyZina';}},true);
+</script>
+</body>
+</html>

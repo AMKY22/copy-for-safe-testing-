@@ -1,0 +1,20 @@
+{
+  "site_title": "MyZina – Gâteaux Traditionnels Algériens",
+  "meta_description": "Pâtisserie traditionnelle algérienne artisanale. Makrout, Baklawa, Tcherek, Sablés, Coffrets Chocolats.",
+  "phone_display": "+213 793 00 57 12",
+  "whatsapp_number": "213793005712",
+  "email": "gateauxmyzina@gmail.com",
+  "address_fr": "El Mouradia, Alger, Algérie",
+  "address_ar": "المرادية، الجزائر",
+  "store_area_fr": "El Mouradia, Alger",
+  "store_area_ar": "المرادية، الجزائر",
+  "delivery_fee_alger": 450,
+  "delivery_fee_other": 800,
+  "free_delivery_threshold": 5000,
+  "wilayas": [
+    "16 Alger"
+  ],
+  "logo_header": "assets/logo-header.png",
+  "logo_footer": "assets/logo-footer.png",
+  "logo_choco": "assets/logo-choco.png"
+}

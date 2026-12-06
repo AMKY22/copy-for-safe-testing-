@@ -1,0 +1,119 @@
+{
+  "chocolates": [
+    {
+      "id": "bniwen_amande",
+      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/BNIWEN1.png",
+      "price": 85,
+      "name_fr": "Bniwen aux Amandes",
+      "desc_fr": "Cœur fondant d'amandes premium.",
+      "name_ar": "بنيوان باللوز",
+      "desc_ar": "قلب فاتن من اللوز الممتاز."
+    },
+    {
+      "id": "ferrero_style",
+      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/BNIWEN2.png",
+      "price": 85,
+      "name_fr": "Perle Dorée",
+      "desc_fr": "Noisette enrobée de chocolat croustillant.",
+      "name_ar": "اللؤلؤة الذهبية",
+      "desc_ar": "بندق مكسو بشوكولاتة مقرمشة."
+    },
+    {
+      "id": "praline",
+      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/BNIWEN3.png",
+      "price": 85,
+      "name_fr": "Chocolat Praliné",
+      "desc_fr": "Praliné maison aux éclats d'amandes.",
+      "name_ar": "شوكولاتة برالين",
+      "desc_ar": "برالين بيتي بفتات لوز."
+    },
+    {
+      "id": "menthe",
+      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/BNIWEN4.png",
+      "price": 85,
+      "name_fr": "Menthe Fraîche Noir",
+      "desc_fr": "Chocolat noir avec menthe fraîche.",
+      "name_ar": "شوكولاتة النعناع",
+      "desc_ar": "شوكولاتة داكنة بنعناع طازج."
+    },
+    {
+      "id": "caramel_sale",
+      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/BNIWEN5.png",
+      "price": 85,
+      "name_fr": "Caramel Fleur de Sel",
+      "desc_fr": "Ganache caramel et fleur de sel.",
+      "name_ar": "كراميل بملح البحر",
+      "desc_ar": "غاناش كراميل مع ملح بحر."
+    },
+    {
+      "id": "pistache_rose",
+      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/BNIWEN8.png",
+      "price": 85,
+      "name_fr": "Pistache & Rose",
+      "desc_fr": "Pâte de pistache et rose naturelle.",
+      "name_ar": "فستق وورد",
+      "desc_ar": "عجينة فستق مع ورد طبيعي."
+    },
+    {
+      "id": "blanc_framboise",
+      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/BNIWEN9.png",
+      "price": 85,
+      "name_fr": "Blanc Framboise",
+      "desc_fr": "Chocolat blanc et coulis framboise.",
+      "name_ar": "شوكولاتة بيضاء بالتوت",
+      "desc_ar": "شوكولاتة بيضاء مع مربى توت."
+    },
+    {
+      "id": "noir_orange",
+      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/bniwen7.png",
+      "price": 85,
+      "name_fr": "Noir & Orange",
+      "desc_fr": "Chocolat noir et zeste d'orange.",
+      "name_ar": "داكنة بالبرتقال",
+      "desc_ar": "شوكولاتة داكنة مع قشر برتقال."
+    },
+    {
+      "id": "speculoos",
+      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Firefly_remouve%20fork%20%20860115.png",
+      "price": 85,
+      "name_fr": "Spéculoos Caramel",
+      "desc_fr": "Biscuit spéculoos et chocolat caramel.",
+      "name_ar": "كراميل مقرمش",
+      "desc_ar": "بسكويت مقرمش بشوكولاتة كراميل."
+    }
+  ],
+  "box_sizes": [
+    {
+      "size": 6,
+      "discount_percent": 0,
+      "label_fr": "pièces",
+      "badge_fr": "",
+      "label_ar": "قطع",
+      "badge_ar": ""
+    },
+    {
+      "size": 12,
+      "discount_percent": 0,
+      "label_fr": "pièces",
+      "badge_fr": "Populaire",
+      "label_ar": "قطعة",
+      "badge_ar": "الأكثر طلباً"
+    },
+    {
+      "size": 20,
+      "discount_percent": 5,
+      "label_fr": "pièces",
+      "badge_fr": "-5%",
+      "label_ar": "قطعة",
+      "badge_ar": "-5%"
+    },
+    {
+      "size": 30,
+      "discount_percent": 10,
+      "label_fr": "pièces",
+      "badge_fr": "Meilleur Prix",
+      "label_ar": "قطعة",
+      "badge_ar": "أفضل سعر"
+    }
+  ]
+}

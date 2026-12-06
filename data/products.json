@@ -1,0 +1,957 @@
+{
+  "products": [
+    {
+      "id": "sable",
+      "fr": "Sablé Artisanal",
+      "ar": "سابلِي فاخر",
+      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Firefly_Gemini%20Flash_generate%20photo%201%20piece%20bracelet%20chocolat%20algerienne%20presentable%20pour%20presente%C3%A9%20bracel%20818302.png",
+      "is_new": true,
+      "prestige": false,
+      "variants": [
+        {
+          "key": "Sablé Bracelet",
+          "fr": "Sablé Bracelet",
+          "ar": "سابلي بريسيلي",
+          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Firefly_Gemini%20Flash_generate%20photo%201%20piece%20bracelet%20chocolat%20algerienne%20presentable%20pour%20presente%C3%A9%20bracel%20818302.png",
+          "prix": 80,
+          "ingredients": {
+            "fr": [
+              "Farine T55",
+              "Beurre doux 82%",
+              "Sucre glace",
+              "Vanille naturelle",
+              "Œuf"
+            ],
+            "ar": [
+              "دقيق فاخر",
+              "زبدة 82%",
+              "سكر ناعم",
+              "فانيليا طبيعية",
+              "بيض"
+            ]
+          },
+          "nutrition": {
+            "calories": "398 kcal",
+            "glucides": "48 g",
+            "lipides": "21 g",
+            "bars": {
+              "cal": 66,
+              "glu": 80,
+              "lip": 70
+            }
+          }
+        },
+        {
+          "key": "Sablé Pistache",
+          "fr": "Sablé Pistache",
+          "ar": "سابلي بالفستق",
+          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/sablepistache.png",
+          "prix": 85,
+          "ingredients": {
+            "fr": [
+              "Farine",
+              "Beurre doux",
+              "Chocolat noir 70%",
+              "Cacao",
+              "Sucre"
+            ],
+            "ar": [
+              "دقيق",
+              "زبدة",
+              "شوكولاتة داكنة",
+              "كاكاو",
+              "سكر"
+            ]
+          },
+          "nutrition": {
+            "calories": "432 kcal",
+            "glucides": "50 g",
+            "lipides": "24 g",
+            "bars": {
+              "cal": 72,
+              "glu": 83,
+              "lip": 80
+            }
+          }
+        },
+        {
+          "key": "Sablé Blanc",
+          "fr": "Sablé Blanc",
+          "ar": "شوكولاتة بيضاء",
+          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/sablebyed.png",
+          "prix": 90,
+          "prix_promo": 80,
+          "ingredients": {
+            "fr": [
+              "Farine d'amandes",
+              "Pistaches torréfiées",
+              "Beurre",
+              "Sucre glace",
+              "Fleur d'oranger"
+            ],
+            "ar": [
+              "دقيق لوز",
+              "فستق محمص",
+              "زبدة",
+              "سكر ناعم",
+              "ماء زهر"
+            ]
+          },
+          "nutrition": {
+            "calories": "448 kcal",
+            "glucides": "42 g",
+            "lipides": "28 g",
+            "bars": {
+              "cal": 75,
+              "glu": 70,
+              "lip": 93
+            }
+          }
+        },
+        {
+          "key": "Sablé helal",
+          "fr": "Sablé helal",
+          "ar": "سابلي هلال",
+          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/sablehlal.png",
+          "prix": 80,
+          "ingredients": {
+            "fr": [
+              "Farine",
+              "Beurre",
+              "Zeste citron",
+              "Graines pavot",
+              "Sucre glace"
+            ],
+            "ar": [
+              "دقيق",
+              "زبدة",
+              "قشر ليمون",
+              "بذور خشخاش",
+              "سكر ناعم"
+            ]
+          },
+          "nutrition": {
+            "calories": "382 kcal",
+            "glucides": "46 g",
+            "lipides": "19 g",
+            "bars": {
+              "cal": 64,
+              "glu": 77,
+              "lip": 63
+            }
+          }
+        },
+        {
+          "key": "Sablé Triangle",
+          "fr": "Sablé Triangle",
+          "ar": "سابلي مثلث",
+          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/sable%C3%A9triange.png",
+          "prix": 80,
+          "ingredients": {
+            "fr": [
+              "Farine",
+              "Beurre",
+              "Caramel",
+              "Noix",
+              "Fleur de sel"
+            ],
+            "ar": [
+              "دقيق",
+              "زبدة",
+              "كراميل",
+              "جوز",
+              "ملح البحر"
+            ]
+          },
+          "nutrition": {
+            "calories": "445 kcal",
+            "glucides": "52 g",
+            "lipides": "23 g",
+            "bars": {
+              "cal": 74,
+              "glu": 87,
+              "lip": 77
+            }
+          }
+        },
+        {
+          "key": "Sablé couer",
+          "fr": "Sablé Cœur",
+          "ar": "سابلي قلب",
+          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Firefly_rendre%20la%20photo%204-3%20%20376745.png",
+          "prix": 80,
+          "ingredients": {
+            "fr": [
+              "Farine T45",
+              "Beurre clarifié",
+              "Amandes",
+              "Miel Sidr",
+              "Feuille d'or"
+            ],
+            "ar": [
+              "دقيق فاخر",
+              "سمن مذاب",
+              "لوز كاليفورني",
+              "عسل سدر",
+              "ورق ذهب 23 قيراط"
+            ]
+          },
+          "nutrition": {
+            "calories": "488 kcal",
+            "glucides": "46 g",
+            "lipides": "31 g",
+            "bars": {
+              "cal": 81,
+              "glu": 77,
+              "lip": 100
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "amandine",
+      "fr": "Amandine",
+      "ar": "أماندين",
+      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Firefly_Gemini%20Flash_remouve%20fork%20%20735969.png",
+      "is_new": true,
+      "prestige": false,
+      "variants": [
+        {
+          "key": "amandine_classic",
+          "fr": "Classique",
+          "ar": "كلاسيكي",
+          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Firefly_Gemini%20Flash_remouve%20fork%20%20735969.png",
+          "prix": 120,
+          "ingredients": {
+            "fr": [
+              "Pâte d'amandes 65%",
+              "Blancs d'œufs",
+              "Sucre glace",
+              "Extrait d'amande",
+              "Amandes entières"
+            ],
+            "ar": [
+              "عجينة لوز 65%",
+              "بياض بيض",
+              "سكر ناعم",
+              "خلاصة لوز",
+              "لوز كامل"
+            ]
+          },
+          "nutrition": {
+            "calories": "462 kcal",
+            "glucides": "52 g",
+            "lipides": "26 g",
+            "bars": {
+              "cal": 77,
+              "glu": 87,
+              "lip": 87
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "Makrout_amande",
+      "fr": "Makrout Pâte Amande",
+      "ar": "مقروط بعجينة اللوز",
+      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/makroutprestigo.png",
+      "is_new": false,
+      "prestige": false,
+      "variants": [
+        {
+          "key": "Makrout_amande",
+          "fr": "Classique",
+          "ar": "كلاسيكي",
+          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/makroutprestigo.png",
+          "prix": 180,
+          "ingredients": {
+            "fr": [
+              "Semoule fine",
+              "Pâte amandes",
+              "Miel",
+              "Huile",
+              "Cannelle"
+            ],
+            "ar": [
+              "سميدة",
+              "عجينة لوز",
+              "عسل",
+              "زيت",
+              "قرفة"
+            ]
+          },
+          "nutrition": {
+            "calories": "480 kcal",
+            "glucides": "62 g",
+            "lipides": "22 g",
+            "bars": {
+              "cal": 80,
+              "glu": 100,
+              "lip": 73
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "Dziriya",
+      "fr": "Dziriya",
+      "ar": "دزيرية",
+      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/dziriya.png",
+      "is_new": false,
+      "prestige": false,
+      "variants": [
+        {
+          "key": "amandes",
+          "fr": "Amandes",
+          "ar": "باللوز",
+          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/dziriya.png",
+          "prix": 180,
+          "ingredients": {
+            "fr": [
+              "Farine",
+              "Beurre doux",
+              "Sucre glace",
+              "Vanille",
+              "Amandes"
+            ],
+            "ar": [
+              "دقيق",
+              "زبدة",
+              "سكر ناعم",
+              "فانيليا",
+              "لوز"
+            ]
+          },
+          "nutrition": {
+            "calories": "415 kcal",
+            "glucides": "44 g",
+            "lipides": "24 g",
+            "bars": {
+              "cal": 69,
+              "glu": 73,
+              "lip": 80
+            }
+          }
+        },
+        {
+          "key": "cacahuete",
+          "fr": "Cacahuète",
+          "ar": "بالكاوكاو",
+          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/dziriyakawa.png",
+          "prix": 140,
+          "prix_promo": 135,
+          "ingredients": {
+            "fr": [
+              "Farine",
+              "Beurre de cacahuète",
+              "Sucre",
+              "Beurre",
+              "Fleur d'oranger"
+            ],
+            "ar": [
+              "دقيق",
+              "زبدة كاوكاو",
+              "سكر",
+              "زبدة",
+              "ماء زهر"
+            ]
+          },
+          "nutrition": {
+            "calories": "438 kcal",
+            "glucides": "40 g",
+            "lipides": "27 g",
+            "bars": {
+              "cal": 73,
+              "glu": 67,
+              "lip": 90
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "Nekache",
+      "fr": "Nekache",
+      "ar": "نقاش",
+      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/nekash.png",
+      "is_new": false,
+      "prestige": false,
+      "variants": [
+        {
+          "key": "Nekache",
+          "fr": "Classique",
+          "ar": "كلاسيكي",
+          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/nekash.png",
+          "prix": 80,
+          "ingredients": {
+            "fr": [
+              "Semoule",
+              "Pâte",
+              "Huile",
+              "Cannelle"
+            ],
+            "ar": [
+              "سميدة",
+              "عجينة",
+              "زيت",
+              "قرفة"
+            ]
+          },
+          "nutrition": {
+            "calories": "468 kcal",
+            "glucides": "60 g",
+            "lipides": "21 g",
+            "bars": {
+              "cal": 78,
+              "glu": 100,
+              "lip": 70
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "Mshekla",
+      "fr": "Mshekla",
+      "ar": "مشكلة",
+      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/mchekla.png",
+      "is_new": false,
+      "prestige": false,
+      "variants": [
+        {
+          "key": "classique",
+          "fr": "Mshekla",
+          "ar": "مشكلة",
+          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/mchekla.png",
+          "prix": 180,
+          "ingredients": {
+            "fr": [
+              "Farine",
+              "Beurre",
+              "Sucre glace",
+              "Vanille",
+              "Jaunes œufs"
+            ],
+            "ar": [
+              "دقيق",
+              "زبدة",
+              "سكر ناعم",
+              "فانيليا",
+              "صفار بيض"
+            ]
+          },
+          "nutrition": {
+            "calories": "422 kcal",
+            "glucides": "46 g",
+            "lipides": "23 g",
+            "bars": {
+              "cal": 70,
+              "glu": 77,
+              "lip": 77
+            }
+          }
+        },
+        {
+          "key": "louziya",
+          "fr": "Louziya",
+          "ar": "لوزية",
+          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/LOUZIYA.png",
+          "prix": 180,
+          "ingredients": {
+            "fr": [
+              "Pâte d'amandes 70%",
+              "Sucre",
+              "Fleur d'oranger",
+              "Beurre"
+            ],
+            "ar": [
+              "عجينة لوز 70%",
+              "سكر",
+              "ماء زهر",
+              "زبدة"
+            ]
+          },
+          "nutrition": {
+            "calories": "468 kcal",
+            "glucides": "50 g",
+            "lipides": "28 g",
+            "bars": {
+              "cal": 78,
+              "glu": 83,
+              "lip": 93
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "baklava",
+      "fr": "Baklawa",
+      "ar": "بقلاوة",
+      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Firefly_Gemini%20Flash_photo%20presentatif%20de%20baklawa%20royal%20algerienne%20sans%20ecriture%20une%20seule%20piece%20570230.png",
+      "is_new": false,
+      "prestige": false,
+      "variants": [
+        {
+          "key": "classique",
+          "fr": "Classique",
+          "ar": "كلاسيكية",
+          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Firefly_Gemini%20Flash_photo%20presentatif%20de%20baklawa%20royal%20algerienne%20sans%20ecriture%20une%20seule%20piece%20570230.png",
+          "prix": 180,
+          "ingredients": {
+            "fr": [
+              "Pâte filo",
+              "Amandes",
+              "Miel",
+              "Beurre"
+            ],
+            "ar": [
+              "عجينة فيلو",
+              "لوز",
+              "عسل",
+              "سمن",
+              "قرفة"
+            ]
+          },
+          "nutrition": {
+            "calories": "496 kcal",
+            "glucides": "58 g",
+            "lipides": "28 g",
+            "bars": {
+              "cal": 83,
+              "glu": 97,
+              "lip": 93
+            }
+          }
+        },
+        {
+          "key": "pistache",
+          "fr": "Pistache Prestige",
+          "ar": "بالفستق بريستيج",
+          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Firefly_Gemini%20Flash_rendre%20la%20photo%20variante%20baklawa%20prestige%20avec%20pistache%20%20766352.png",
+          "prix": 180,
+          "ingredients": {
+            "fr": [
+              "Pâte filo",
+              "Pistaches",
+              "Miel",
+              "Beurre",
+              "Eau de fleur"
+            ],
+            "ar": [
+              "عجينة فيلو",
+              "فستق ممتاز",
+              "عسل",
+              "سمن",
+              "ماء زهر"
+            ]
+          },
+          "nutrition": {
+            "calories": "522 kcal",
+            "glucides": "56 g",
+            "lipides": "32 g",
+            "bars": {
+              "cal": 87,
+              "glu": 93,
+              "lip": 100
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tcherek",
+      "fr": "Tcherek El Aryan",
+      "ar": "تشاراك العريان",
+      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/tcherkek.png",
+      "is_new": false,
+      "prestige": false,
+      "variants": [
+        {
+          "key": "classique",
+          "fr": "Classique",
+          "ar": "كلاسيكي",
+          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/tcherkek.png",
+          "prix": 150,
+          "ingredients": {
+            "fr": [
+              "Semoule",
+              "Beurre clarifié",
+              "Sucre",
+              "Fleur d'oranger",
+              "Sel"
+            ],
+            "ar": [
+              "سميدة",
+              "سمن",
+              "سكر ناعم",
+              "ماء زهر",
+              "ملح"
+            ]
+          },
+          "nutrition": {
+            "calories": "456 kcal",
+            "glucides": "58 g",
+            "lipides": "22 g",
+            "bars": {
+              "cal": 76,
+              "glu": 97,
+              "lip": 73
+            }
+          }
+        },
+        {
+          "key": "prestige",
+          "fr": "mseker Amande",
+          "ar": " باللوز",
+          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Firefly_Gemini%20Flash_image%20presentatif%20de%20tcherek%20mseker%20une%20seule%20piece%20526878.png",
+          "prix": 150,
+          "ingredients": {
+            "fr": [
+              "Semoule",
+              "Pâte d'amandes",
+              "Beurre clarifié",
+              "Sucre",
+              "Fleur d'oranger"
+            ],
+            "ar": [
+              "سميدة",
+              "عجينة لوز",
+              "سمن",
+              "سكر ناعم",
+              "ماء زهر"
+            ]
+          },
+          "nutrition": {
+            "calories": "498 kcal",
+            "glucides": "58 g",
+            "lipides": "27 g",
+            "bars": {
+              "cal": 83,
+              "glu": 97,
+              "lip": 90
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "makrout",
+      "fr": "Makrout",
+      "ar": "مقروط",
+      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/makrout.png",
+      "is_new": false,
+      "prestige": false,
+      "variants": [
+        {
+          "key": "dattes",
+          "fr": "Aux Dattes",
+          "ar": "بالتمر",
+          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/makrout.png",
+          "prix": 160,
+          "ingredients": {
+            "fr": [
+              "Semoule",
+              "Dattes",
+              "Huile olive",
+              "Miel",
+              "Anis"
+            ],
+            "ar": [
+              "سميدة",
+              "تمر",
+              "زيت زيتون",
+              "عسل",
+              "يانسون"
+            ]
+          },
+          "nutrition": {
+            "calories": "472 kcal",
+            "glucides": "76 g",
+            "lipides": "16 g",
+            "bars": {
+              "cal": 79,
+              "glu": 100,
+              "lip": 53
+            }
+          }
+        },
+        {
+          "key": "amandes",
+          "fr": "Aux Amandes",
+          "ar": "باللوز",
+          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/makrout.png",
+          "prix": 180,
+          "ingredients": {
+            "fr": [
+              "Semoule",
+              "Amandes",
+              "Huile",
+              "Miel",
+              "Cannelle"
+            ],
+            "ar": [
+              "سميدة",
+              "لوز",
+              "زيت",
+              "عسل",
+              "قرفة"
+            ]
+          },
+          "nutrition": {
+            "calories": "502 kcal",
+            "glucides": "64 g",
+            "lipides": "24 g",
+            "bars": {
+              "cal": 84,
+              "glu": 100,
+              "lip": 80
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ghribia",
+      "fr": "Ghribia",
+      "ar": "غريبية",
+      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Ghribiya.png",
+      "is_new": false,
+      "prestige": false,
+      "variants": [
+        {
+          "key": "nature",
+          "fr": "Nature",
+          "ar": "طبيعية",
+          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Ghribiya.png",
+          "prix": 50,
+          "ingredients": {
+            "fr": [
+              "Farine pois chiches",
+              "Beurre",
+              "Sucre glace",
+              "Vanille",
+              "Sel"
+            ],
+            "ar": [
+              "دقيق حمص",
+              "زبدة",
+              "سكر ناعم",
+              "فانيليا",
+              "ملح"
+            ]
+          },
+          "nutrition": {
+            "calories": "408 kcal",
+            "glucides": "48 g",
+            "lipides": "22 g",
+            "bars": {
+              "cal": 68,
+              "glu": 80,
+              "lip": 73
+            }
+          }
+        },
+        {
+          "key": "amandes",
+          "fr": "Amandes",
+          "ar": "باللوز",
+          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Ghribiya.png",
+          "prix": 90,
+          "prix_promo": 80,
+          "ingredients": {
+            "fr": [
+              "Farine d'amandes",
+              "Beurre",
+              "Sucre",
+              "Fleur d'oranger",
+              "Farine blé"
+            ],
+            "ar": [
+              "دقيق لوز",
+              "زبدة",
+              "سكر",
+              "ماء زهر",
+              "دقيق قمح"
+            ]
+          },
+          "nutrition": {
+            "calories": "452 kcal",
+            "glucides": "44 g",
+            "lipides": "29 g",
+            "bars": {
+              "cal": 75,
+              "glu": 73,
+              "lip": 97
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mchawek",
+      "fr": "Mchawek",
+      "ar": "مشوك باللوز",
+      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/mshewek.png",
+      "is_new": false,
+      "prestige": false,
+      "variants": [
+        {
+          "key": "classique",
+          "fr": "Classique",
+          "ar": "كلاسيكي",
+          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/mshewek.png",
+          "prix": 180,
+          "ingredients": {
+            "fr": [
+              "Pâte d'amandes",
+              "Blancs d'œufs",
+              "Sucre",
+              "Colorants",
+              "Amandes effilées"
+            ],
+            "ar": [
+              "عجينة لوز",
+              "بياض بيض",
+              "سكر",
+              "أصباغ طبيعية",
+              "لوز مقشر"
+            ]
+          },
+          "nutrition": {
+            "calories": "385 kcal",
+            "glucides": "44 g",
+            "lipides": "20 g",
+            "bars": {
+              "cal": 64,
+              "glu": 73,
+              "lip": 67
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "petit_four",
+      "fr": "Petit Four",
+      "ar": "بيتي فور",
+      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Firefly_Gemini%20Flash_PHOTO%20PETIT%20FOUR%20SANS%20CHOCOLAT%20presentable%20simple%20sans%20topping%20214844.png",
+      "is_new": false,
+      "prestige": false,
+      "variants": [
+        {
+          "key": "assortis",
+          "fr": "Assortis",
+          "ar": "متنوع",
+          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Firefly_Gemini%20Flash_generate%20photo%201%20piece%20petit%20four%20algerienne%20presentable%20pour%20presente%C3%A9%20petit%20four%20da%20818302.png",
+          "prix": 35,
+          "ingredients": {
+            "fr": [
+              "Pâte sablée",
+              "Ganache",
+              "Confiture",
+              "Amandes",
+              "Sucre glace"
+            ],
+            "ar": [
+              "عجينة",
+              "غاناش",
+              "مربى",
+              "لوز",
+              "سكر ناعم"
+            ]
+          },
+          "nutrition": {
+            "calories": "362 kcal",
+            "glucides": "42 g",
+            "lipides": "19 g",
+            "bars": {
+              "cal": 60,
+              "glu": 70,
+              "lip": 63
+            }
+          }
+        },
+        {
+          "key": "prestige",
+          "fr": "Prestige",
+          "ar": "بريستيج",
+          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Firefly_Gemini%20Flash_generate%20photo%201%20piece%20petit%20four%20algerienne%20presentable%20pour%20presente%C3%A9%20petit%20four%20da%20818302.png",
+          "prix": 45,
+          "ingredients": {
+            "fr": [
+              "Pâte feuilletée",
+              "Ganache Valrhona",
+              "Gelée",
+              "Pistaches",
+              "Feuille or"
+            ],
+            "ar": [
+              "عجينة",
+              "غاناش فالرونا",
+              "هلام",
+              "فستق",
+              "ورق ذهب"
+            ]
+          },
+          "nutrition": {
+            "calories": "398 kcal",
+            "glucides": "44 g",
+            "lipides": "23 g",
+            "bars": {
+              "cal": 66,
+              "glu": 73,
+              "lip": 77
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "araysh",
+      "fr": "Arayech",
+      "ar": "عرايش",
+      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Arayesh.png",
+      "is_new": false,
+      "prestige": false,
+      "variants": [
+        {
+          "key": "classique",
+          "fr": "Nature",
+          "ar": "طبيعية",
+          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Arayesh.png",
+          "prix": 180,
+          "ingredients": {
+            "fr": [
+              "Semoule",
+              "Pâte d'amandes",
+              "Miel",
+              "Sésame",
+              "Beurre"
+            ],
+            "ar": [
+              "سميدة",
+              "عجينة لوز",
+              "عسل",
+              "سمسم",
+              "زبدة"
+            ]
+          },
+          "nutrition": {
+            "calories": "512 kcal",
+            "glucides": "64 g",
+            "lipides": "26 g",
+            "bars": {
+              "cal": 85,
+              "glu": 100,
+              "lip": 87
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
