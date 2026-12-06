@@ -14,7 +14,7 @@
   "wilayas": [
     "16 Alger"
   ],
-  "logo_header": "assets/logo-header.png",
-  "logo_footer": "assets/logo-footer.png",
-  "logo_choco": "assets/logo-choco.png"
+  "logo_header": "images/logo-header.png",
+  "logo_footer": "images/logo-footer.png",
+  "logo_choco": "images/logo-choco.png"
 }

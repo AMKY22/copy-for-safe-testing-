@@ -4,7 +4,7 @@
       "id": "sable",
       "fr": "Sablé Artisanal",
       "ar": "سابلِي فاخر",
-      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Firefly_Gemini%20Flash_generate%20photo%201%20piece%20bracelet%20chocolat%20algerienne%20presentable%20pour%20presente%C3%A9%20bracel%20818302.png",
+      "img": "images/Firefly_Gemini Flash_generate photo 1 piece bracelet chocolat algerienne presentable pour presenteé bracel 818302.webp",
       "is_new": true,
       "prestige": false,
       "variants": [
@@ -12,7 +12,7 @@
           "key": "Sablé Bracelet",
           "fr": "Sablé Bracelet",
           "ar": "سابلي بريسيلي",
-          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Firefly_Gemini%20Flash_generate%20photo%201%20piece%20bracelet%20chocolat%20algerienne%20presentable%20pour%20presente%C3%A9%20bracel%20818302.png",
+          "img": "images/Firefly_Gemini Flash_generate photo 1 piece bracelet chocolat algerienne presentable pour presenteé bracel 818302.webp",
           "prix": 80,
           "ingredients": {
             "fr": [
@@ -45,7 +45,7 @@
           "key": "Sablé Pistache",
           "fr": "Sablé Pistache",
           "ar": "سابلي بالفستق",
-          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/sablepistache.png",
+          "img": "images/sablepistache.webp",
           "prix": 85,
           "ingredients": {
             "fr": [
@@ -78,7 +78,7 @@
           "key": "Sablé Blanc",
           "fr": "Sablé Blanc",
           "ar": "شوكولاتة بيضاء",
-          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/sablebyed.png",
+          "img": "images/sablebyed.webp",
           "prix": 90,
           "prix_promo": 80,
           "ingredients": {
@@ -112,7 +112,7 @@
           "key": "Sablé helal",
           "fr": "Sablé helal",
           "ar": "سابلي هلال",
-          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/sablehlal.png",
+          "img": "images/sablehlal.webp",
           "prix": 80,
           "ingredients": {
             "fr": [
@@ -145,7 +145,7 @@
           "key": "Sablé Triangle",
           "fr": "Sablé Triangle",
           "ar": "سابلي مثلث",
-          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/sable%C3%A9triange.png",
+          "img": "images/sableétriange.webp",
           "prix": 80,
           "ingredients": {
             "fr": [
@@ -178,7 +178,7 @@
           "key": "Sablé couer",
           "fr": "Sablé Cœur",
           "ar": "سابلي قلب",
-          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Firefly_rendre%20la%20photo%204-3%20%20376745.png",
+          "img": "images/Firefly_rendre la photo 4-3  376745.webp",
           "prix": 80,
           "ingredients": {
             "fr": [
@@ -213,7 +213,7 @@
       "id": "amandine",
       "fr": "Amandine",
       "ar": "أماندين",
-      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Firefly_Gemini%20Flash_remouve%20fork%20%20735969.png",
+      "img": "images/Firefly_Gemini Flash_remouve fork  735969.webp",
       "is_new": true,
       "prestige": false,
       "variants": [
@@ -221,7 +221,7 @@
           "key": "amandine_classic",
           "fr": "Classique",
           "ar": "كلاسيكي",
-          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Firefly_Gemini%20Flash_remouve%20fork%20%20735969.png",
+          "img": "images/Firefly_Gemini Flash_remouve fork  735969.webp",
           "prix": 120,
           "ingredients": {
             "fr": [
@@ -256,7 +256,7 @@
       "id": "Makrout_amande",
       "fr": "Makrout Pâte Amande",
       "ar": "مقروط بعجينة اللوز",
-      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/makroutprestigo.png",
+      "img": "images/makroutprestigo.webp",
       "is_new": false,
       "prestige": false,
       "variants": [
@@ -264,7 +264,7 @@
           "key": "Makrout_amande",
           "fr": "Classique",
           "ar": "كلاسيكي",
-          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/makroutprestigo.png",
+          "img": "images/makroutprestigo.webp",
           "prix": 180,
           "ingredients": {
             "fr": [
@@ -299,7 +299,7 @@
       "id": "Dziriya",
       "fr": "Dziriya",
       "ar": "دزيرية",
-      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/dziriya.png",
+      "img": "images/dziriya.webp",
       "is_new": false,
       "prestige": false,
       "variants": [
@@ -307,7 +307,7 @@
           "key": "amandes",
           "fr": "Amandes",
           "ar": "باللوز",
-          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/dziriya.png",
+          "img": "images/dziriya.webp",
           "prix": 180,
           "ingredients": {
             "fr": [
@@ -340,7 +340,7 @@
           "key": "cacahuete",
           "fr": "Cacahuète",
           "ar": "بالكاوكاو",
-          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/dziriyakawa.png",
+          "img": "images/dziriyakawa.webp",
           "prix": 140,
           "prix_promo": 135,
           "ingredients": {
@@ -376,7 +376,7 @@
       "id": "Nekache",
       "fr": "Nekache",
       "ar": "نقاش",
-      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/nekash.png",
+      "img": "images/nekash.webp",
       "is_new": false,
       "prestige": false,
       "variants": [
@@ -384,7 +384,7 @@
           "key": "Nekache",
           "fr": "Classique",
           "ar": "كلاسيكي",
-          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/nekash.png",
+          "img": "images/nekash.webp",
           "prix": 80,
           "ingredients": {
             "fr": [
@@ -417,7 +417,7 @@
       "id": "Mshekla",
       "fr": "Mshekla",
       "ar": "مشكلة",
-      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/mchekla.png",
+      "img": "images/mchekla.webp",
       "is_new": false,
       "prestige": false,
       "variants": [
@@ -425,7 +425,7 @@
           "key": "classique",
           "fr": "Mshekla",
           "ar": "مشكلة",
-          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/mchekla.png",
+          "img": "images/mchekla.webp",
           "prix": 180,
           "ingredients": {
             "fr": [
@@ -458,7 +458,7 @@
           "key": "louziya",
           "fr": "Louziya",
           "ar": "لوزية",
-          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/LOUZIYA.png",
+          "img": "images/LOUZIYA.webp",
           "prix": 180,
           "ingredients": {
             "fr": [
@@ -491,7 +491,7 @@
       "id": "baklava",
       "fr": "Baklawa",
       "ar": "بقلاوة",
-      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Firefly_Gemini%20Flash_photo%20presentatif%20de%20baklawa%20royal%20algerienne%20sans%20ecriture%20une%20seule%20piece%20570230.png",
+      "img": "images/Firefly_Gemini Flash_photo presentatif de baklawa royal algerienne sans ecriture une seule piece 570230.webp",
       "is_new": false,
       "prestige": false,
       "variants": [
@@ -499,7 +499,7 @@
           "key": "classique",
           "fr": "Classique",
           "ar": "كلاسيكية",
-          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Firefly_Gemini%20Flash_photo%20presentatif%20de%20baklawa%20royal%20algerienne%20sans%20ecriture%20une%20seule%20piece%20570230.png",
+          "img": "images/Firefly_Gemini Flash_photo presentatif de baklawa royal algerienne sans ecriture une seule piece 570230.webp",
           "prix": 180,
           "ingredients": {
             "fr": [
@@ -531,7 +531,7 @@
           "key": "pistache",
           "fr": "Pistache Prestige",
           "ar": "بالفستق بريستيج",
-          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Firefly_Gemini%20Flash_rendre%20la%20photo%20variante%20baklawa%20prestige%20avec%20pistache%20%20766352.png",
+          "img": "images/Firefly_Gemini Flash_rendre la photo variante baklawa prestige avec pistache  766352.webp",
           "prix": 180,
           "ingredients": {
             "fr": [
@@ -566,7 +566,7 @@
       "id": "tcherek",
       "fr": "Tcherek El Aryan",
       "ar": "تشاراك العريان",
-      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/tcherkek.png",
+      "img": "images/tcherkek.webp",
       "is_new": false,
       "prestige": false,
       "variants": [
@@ -574,7 +574,7 @@
           "key": "classique",
           "fr": "Classique",
           "ar": "كلاسيكي",
-          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/tcherkek.png",
+          "img": "images/tcherkek.webp",
           "prix": 150,
           "ingredients": {
             "fr": [
@@ -607,7 +607,7 @@
           "key": "prestige",
           "fr": "mseker Amande",
           "ar": " باللوز",
-          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Firefly_Gemini%20Flash_image%20presentatif%20de%20tcherek%20mseker%20une%20seule%20piece%20526878.png",
+          "img": "images/Firefly_Gemini Flash_image presentatif de tcherek mseker une seule piece 526878.webp",
           "prix": 150,
           "ingredients": {
             "fr": [
@@ -642,7 +642,7 @@
       "id": "makrout",
       "fr": "Makrout",
       "ar": "مقروط",
-      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/makrout.png",
+      "img": "images/makrout.webp",
       "is_new": false,
       "prestige": false,
       "variants": [
@@ -650,7 +650,7 @@
           "key": "dattes",
           "fr": "Aux Dattes",
           "ar": "بالتمر",
-          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/makrout.png",
+          "img": "images/makrout.webp",
           "prix": 160,
           "ingredients": {
             "fr": [
@@ -683,7 +683,7 @@
           "key": "amandes",
           "fr": "Aux Amandes",
           "ar": "باللوز",
-          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/makrout.png",
+          "img": "images/makrout.webp",
           "prix": 180,
           "ingredients": {
             "fr": [
@@ -718,7 +718,7 @@
       "id": "ghribia",
       "fr": "Ghribia",
       "ar": "غريبية",
-      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Ghribiya.png",
+      "img": "images/Ghribiya.webp",
       "is_new": false,
       "prestige": false,
       "variants": [
@@ -726,7 +726,7 @@
           "key": "nature",
           "fr": "Nature",
           "ar": "طبيعية",
-          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Ghribiya.png",
+          "img": "images/Ghribiya.webp",
           "prix": 50,
           "ingredients": {
             "fr": [
@@ -759,7 +759,7 @@
           "key": "amandes",
           "fr": "Amandes",
           "ar": "باللوز",
-          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Ghribiya.png",
+          "img": "images/Ghribiya.webp",
           "prix": 90,
           "prix_promo": 80,
           "ingredients": {
@@ -795,7 +795,7 @@
       "id": "mchawek",
       "fr": "Mchawek",
       "ar": "مشوك باللوز",
-      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/mshewek.png",
+      "img": "images/mshewek.webp",
       "is_new": false,
       "prestige": false,
       "variants": [
@@ -803,7 +803,7 @@
           "key": "classique",
           "fr": "Classique",
           "ar": "كلاسيكي",
-          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/mshewek.png",
+          "img": "images/mshewek.webp",
           "prix": 180,
           "ingredients": {
             "fr": [
@@ -838,7 +838,7 @@
       "id": "petit_four",
       "fr": "Petit Four",
       "ar": "بيتي فور",
-      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Firefly_Gemini%20Flash_PHOTO%20PETIT%20FOUR%20SANS%20CHOCOLAT%20presentable%20simple%20sans%20topping%20214844.png",
+      "img": "images/Firefly_Gemini Flash_PHOTO PETIT FOUR SANS CHOCOLAT presentable simple sans topping 214844.webp",
       "is_new": false,
       "prestige": false,
       "variants": [
@@ -846,7 +846,7 @@
           "key": "assortis",
           "fr": "Assortis",
           "ar": "متنوع",
-          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Firefly_Gemini%20Flash_generate%20photo%201%20piece%20petit%20four%20algerienne%20presentable%20pour%20presente%C3%A9%20petit%20four%20da%20818302.png",
+          "img": "images/Firefly_Gemini Flash_generate photo 1 piece petit four algerienne presentable pour presenteé petit four da 818302.webp",
           "prix": 35,
           "ingredients": {
             "fr": [
@@ -879,7 +879,7 @@
           "key": "prestige",
           "fr": "Prestige",
           "ar": "بريستيج",
-          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Firefly_Gemini%20Flash_generate%20photo%201%20piece%20petit%20four%20algerienne%20presentable%20pour%20presente%C3%A9%20petit%20four%20da%20818302.png",
+          "img": "images/Firefly_Gemini Flash_generate photo 1 piece petit four algerienne presentable pour presenteé petit four da 818302.webp",
           "prix": 45,
           "ingredients": {
             "fr": [
@@ -914,7 +914,7 @@
       "id": "araysh",
       "fr": "Arayech",
       "ar": "عرايش",
-      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Arayesh.png",
+      "img": "images/Arayesh.webp",
       "is_new": false,
       "prestige": false,
       "variants": [
@@ -922,7 +922,7 @@
           "key": "classique",
           "fr": "Nature",
           "ar": "طبيعية",
-          "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Arayesh.png",
+          "img": "images/Arayesh.webp",
           "prix": 180,
           "ingredients": {
             "fr": [

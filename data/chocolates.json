@@ -2,7 +2,7 @@
   "chocolates": [
     {
       "id": "bniwen_amande",
-      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/BNIWEN1.png",
+      "img": "images/BNIWEN1.webp",
       "price": 85,
       "name_fr": "Bniwen aux Amandes",
       "desc_fr": "Cœur fondant d'amandes premium.",
@@ -11,7 +11,7 @@
     },
     {
       "id": "ferrero_style",
-      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/BNIWEN2.png",
+      "img": "images/BNIWEN2.webp",
       "price": 85,
       "name_fr": "Perle Dorée",
       "desc_fr": "Noisette enrobée de chocolat croustillant.",
@@ -20,7 +20,7 @@
     },
     {
       "id": "praline",
-      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/BNIWEN3.png",
+      "img": "images/BNIWEN3.webp",
       "price": 85,
       "name_fr": "Chocolat Praliné",
       "desc_fr": "Praliné maison aux éclats d'amandes.",
@@ -29,7 +29,7 @@
     },
     {
       "id": "menthe",
-      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/BNIWEN4.png",
+      "img": "images/BNIWEN4.webp",
       "price": 85,
       "name_fr": "Menthe Fraîche Noir",
       "desc_fr": "Chocolat noir avec menthe fraîche.",
@@ -38,7 +38,7 @@
     },
     {
       "id": "caramel_sale",
-      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/BNIWEN5.png",
+      "img": "images/BNIWEN5.webp",
       "price": 85,
       "name_fr": "Caramel Fleur de Sel",
       "desc_fr": "Ganache caramel et fleur de sel.",
@@ -47,7 +47,7 @@
     },
     {
       "id": "pistache_rose",
-      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/BNIWEN8.png",
+      "img": "images/BNIWEN8.webp",
       "price": 85,
       "name_fr": "Pistache & Rose",
       "desc_fr": "Pâte de pistache et rose naturelle.",
@@ -56,7 +56,7 @@
     },
     {
       "id": "blanc_framboise",
-      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/BNIWEN9.png",
+      "img": "images/BNIWEN9.webp",
       "price": 85,
       "name_fr": "Blanc Framboise",
       "desc_fr": "Chocolat blanc et coulis framboise.",
@@ -65,7 +65,7 @@
     },
     {
       "id": "noir_orange",
-      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/bniwen7.png",
+      "img": "images/bniwen7.webp",
       "price": 85,
       "name_fr": "Noir & Orange",
       "desc_fr": "Chocolat noir et zeste d'orange.",
@@ -74,7 +74,7 @@
     },
     {
       "id": "speculoos",
-      "img": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Firefly_remouve%20fork%20%20860115.png",
+      "img": "images/Firefly_remouve fork  860115.webp",
       "price": 85,
       "name_fr": "Spéculoos Caramel",
       "desc_fr": "Biscuit spéculoos et chocolat caramel.",

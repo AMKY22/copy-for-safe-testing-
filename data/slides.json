@@ -1,7 +1,7 @@
 {
   "slides": [
     {
-      "image": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/sablesbzaf.png",
+      "image": "images/sablesbzaf.webp",
       "alt": "Sablés",
       "button_action": "products",
       "fr": {
@@ -18,7 +18,7 @@
       }
     },
     {
-      "image": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Firefly_Gemini%20Flash_generer%20photo%20affiche%20bniwen%20sans%20ecritures%20230901.png",
+      "image": "images/Firefly_Gemini Flash_generer photo affiche bniwen sans ecritures 230901.webp",
       "alt": "Chocolats",
       "button_action": "chocolates",
       "fr": {
@@ -35,7 +35,7 @@
       }
     },
     {
-      "image": "https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/makroutprestigo.png",
+      "image": "images/makroutprestigo.webp",
       "alt": "Prestige",
       "button_action": "quality",
       "fr": {
