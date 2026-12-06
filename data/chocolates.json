@@ -3,7 +3,7 @@
     {
       "id": "bniwen_amande",
       "img": "images/BNIWEN1.webp",
-      "price": 85,
+      "price": 100,
       "name_fr": "Bniwen aux Amandes",
       "desc_fr": "Cœur fondant d'amandes premium.",
       "name_ar": "بنيوان باللوز",
@@ -12,7 +12,7 @@
     {
       "id": "ferrero_style",
       "img": "images/BNIWEN2.webp",
-      "price": 85,
+      "price": 100,
       "name_fr": "Perle Dorée",
       "desc_fr": "Noisette enrobée de chocolat croustillant.",
       "name_ar": "اللؤلؤة الذهبية",
@@ -21,7 +21,7 @@
     {
       "id": "praline",
       "img": "images/BNIWEN3.webp",
-      "price": 85,
+      "price": 100,
       "name_fr": "Chocolat Praliné",
       "desc_fr": "Praliné maison aux éclats d'amandes.",
       "name_ar": "شوكولاتة برالين",
@@ -30,7 +30,7 @@
     {
       "id": "menthe",
       "img": "images/BNIWEN4.webp",
-      "price": 85,
+      "price": 100,
       "name_fr": "Menthe Fraîche Noir",
       "desc_fr": "Chocolat noir avec menthe fraîche.",
       "name_ar": "شوكولاتة النعناع",
@@ -39,7 +39,7 @@
     {
       "id": "caramel_sale",
       "img": "images/BNIWEN5.webp",
-      "price": 85,
+      "price": 100,
       "name_fr": "Caramel Fleur de Sel",
       "desc_fr": "Ganache caramel et fleur de sel.",
       "name_ar": "كراميل بملح البحر",
@@ -48,7 +48,7 @@
     {
       "id": "pistache_rose",
       "img": "images/BNIWEN8.webp",
-      "price": 85,
+      "price": 100,
       "name_fr": "Pistache & Rose",
       "desc_fr": "Pâte de pistache et rose naturelle.",
       "name_ar": "فستق وورد",
@@ -57,7 +57,7 @@
     {
       "id": "blanc_framboise",
       "img": "images/BNIWEN9.webp",
-      "price": 85,
+      "price": 100,
       "name_fr": "Blanc Framboise",
       "desc_fr": "Chocolat blanc et coulis framboise.",
       "name_ar": "شوكولاتة بيضاء بالتوت",
@@ -66,7 +66,7 @@
     {
       "id": "noir_orange",
       "img": "images/bniwen7.webp",
-      "price": 85,
+      "price": 100,
       "name_fr": "Noir & Orange",
       "desc_fr": "Chocolat noir et zeste d'orange.",
       "name_ar": "داكنة بالبرتقال",
@@ -75,7 +75,7 @@
     {
       "id": "speculoos",
       "img": "images/Firefly_remouve fork  860115.webp",
-      "price": 85,
+      "price": 100,
       "name_fr": "Spéculoos Caramel",
       "desc_fr": "Biscuit spéculoos et chocolat caramel.",
       "name_ar": "كراميل مقرمش",
@@ -87,9 +87,7 @@
       "size": 6,
       "discount_percent": 0,
       "label_fr": "pièces",
-      "badge_fr": "",
-      "label_ar": "قطع",
-      "badge_ar": ""
+      "label_ar": "قطع"
     },
     {
       "size": 12,
