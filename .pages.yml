@@ -88,6 +88,14 @@ content:
           - { name: badge_fr, label: Badge FR (vide = aucun), type: string }
           - { name: label_ar, label: Libellé AR, type: string }
           - { name: badge_ar, label: Badge AR, type: string }
+      - name: custom_box
+        label: "Quantité libre (le client choisit son nombre, ex 30+)"
+        type: object
+        fields:
+          - { name: enabled, label: "Activer la quantité libre", type: boolean }
+          - { name: min, label: "Minimum de pièces", type: number }
+          - { name: max, label: "Maximum de pièces", type: number }
+          - { name: discount_percent, label: "Remise (%) — 0 si aucune", type: number }
 
   # ---------------- SETTINGS ----------------
   - name: settings
@@ -736,6 +744,42 @@ content:
             label: "ph_address"
             type: text
             description: "Coller votre localisation ici"
+          - name: cz_lbl
+            label: "cz_lbl"
+            type: text
+            description: "Autre quantité ({min} à {max} pièces)"
+          - name: cz_add
+            label: "cz_add"
+            type: text
+            description: "Ajouter"
+          - name: cz_err
+            label: "cz_err"
+            type: text
+            description: "Entrez un nombre entre {min} et {max}."
+          - name: plan_lbl
+            label: "plan_lbl"
+            type: text
+            description: "Vos coffrets"
+          - name: plan_max
+            label: "plan_max"
+            type: text
+            description: "Maximum 10 coffrets."
+          - name: bx_incomplete
+            label: "bx_incomplete"
+            type: text
+            description: "Coffret {n} incomplet ({c}/{s})."
+          - name: bx_box_err
+            label: "bx_box_err"
+            type: text
+            description: "Coffret {n} : {err}"
+          - name: next_box
+            label: "next_box"
+            type: text
+            description: "Suivant →"
+          - name: recap_boxes_lbl
+            label: "recap_boxes_lbl"
+            type: text
+            description: "coffrets"
       - name: ar
         label: عربي
         type: object
@@ -1252,3 +1296,39 @@ content:
             label: "ph_address"
             type: text
             description: "الصق موقعك هنا"
+          - name: cz_lbl
+            label: "cz_lbl"
+            type: text
+            description: "كمية أخرى (من {min} إلى {max} قطعة)"
+          - name: cz_add
+            label: "cz_add"
+            type: text
+            description: "إضافة"
+          - name: cz_err
+            label: "cz_err"
+            type: text
+            description: "أدخل رقماً بين {min} و{max}."
+          - name: plan_lbl
+            label: "plan_lbl"
+            type: text
+            description: "علبك"
+          - name: plan_max
+            label: "plan_max"
+            type: text
+            description: "الحد الأقصى 10 علب."
+          - name: bx_incomplete
+            label: "bx_incomplete"
+            type: text
+            description: "العلبة {n} غير مكتملة ({c}/{s})."
+          - name: bx_box_err
+            label: "bx_box_err"
+            type: text
+            description: "العلبة {n}: {err}"
+          - name: next_box
+            label: "next_box"
+            type: text
+            description: "التالي ←"
+          - name: recap_boxes_lbl
+            label: "recap_boxes_lbl"
+            type: text
+            description: "علب"
