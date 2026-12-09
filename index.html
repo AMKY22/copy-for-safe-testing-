@@ -1300,7 +1300,11 @@ async function handleOrder(e){
   e.preventDefault();
   const t=TRANS[currentLang];
   if(cart.length===0){alert(t.cart_empty_alert);return;}
-  const zone=getSelectedZone(),address=document.getElementById('f_address').value.trim();
+  if(deliveryMode==='livraison'&&getZones().length&&!zone){
+    document.getElementById('form_msg').innerHTML=`<span style="color:#c0392b;">${currentLang==='fr'?'Veuillez choisir votre zone de livraison.':'يرجى اختيار منطقة التوصيل.'}</span>`;
+    document.getElementById('f_wilaya').focus();
+    return;
+  }
   updateCartUI();
   const btn=document.getElementById('submit_btn'),btxt=document.getElementById('btn_text'),spin=document.getElementById('form_spinner'),msg=document.getElementById('form_msg');
   btn.disabled=true;btxt.textContent=t.btn_processing;spin.style.display='block';msg.innerHTML='';
