@@ -15,15 +15,18 @@
           "name_fr": "Bordeaux",
           "name_ar": "خمري",
           "swatch": "#4a0404",
-          "photo": ""
+          "photo": "",
+          "custom_photo": ""
         },
         {
           "name_fr": "Doré",
           "name_ar": "ذهبي",
           "swatch": "#c9993a",
-          "photo": ""
+          "photo": "",
+          "custom_photo": ""
         }
-      ]
+      ],
+      "custom_photo": ""
     },
     {
       "name_fr": "Boîte B",
@@ -39,15 +42,18 @@
           "name_fr": "Blanc",
           "name_ar": "أبيض",
           "swatch": "#ffffff",
-          "photo": ""
+          "photo": "",
+          "custom_photo": ""
         },
         {
           "name_fr": "Noir",
           "name_ar": "أسود",
           "swatch": "#111111",
-          "photo": ""
+          "photo": "",
+          "custom_photo": ""
         }
-      ]
+      ],
+      "custom_photo": ""
     }
   ]
 }

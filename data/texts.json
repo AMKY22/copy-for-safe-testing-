@@ -33,7 +33,7 @@
     "del_store_sub": "En boutique",
     "lbl_wilaya": "Wilaya *",
     "sel_wilaya_ph": "-- Sélectionner --",
-    "lbl_address": "Adresse *",
+    "lbl_address": "Localisation GPS *",
     "retrait_title": "Retrait Boutique — {store_area}",
     "retrait_sub": "Confirmation WhatsApp sous 2h. Délai de préparation : 24h–48h. Règlement sur place à la récupération.",
     "wa_note_title": "Paiement à la livraison / récupération",
@@ -41,8 +41,8 @@
     "info_title": "2. Vos Informations",
     "lbl_name": "Nom & Prénom *",
     "lbl_phone": "Téléphone *",
-    "lbl_occasion": "Occasion",
-    "lbl_message": "Demandes Spécifiques",
+    "lbl_occasion": "Occasion *",
+    "lbl_message": "Demandes Spécifiques *",
     "occ_ph": "-- Choisir une occasion --",
     "occ_mariage": "Mariage / Fiançailles",
     "occ_naissance": "Naissance / Circoncision",
@@ -126,7 +126,8 @@
     "bx_back": "← Chocolats",
     "bx_next": "Récap →",
     "bx_recap_box": "Boîte",
-    "bx_recap_text": "Texte personnalisé"
+    "bx_recap_text": "Texte personnalisé",
+    "ph_address": "Coller votre localisation ici"
   },
   "ar": {
     "nav0": "الجديد",
@@ -162,7 +163,7 @@
     "del_store_sub": "من المحل",
     "lbl_wilaya": "الولاية *",
     "sel_wilaya_ph": "-- اختر الولاية --",
-    "lbl_address": "العنوان *",
+    "lbl_address": "الموقع (GPS) *",
     "retrait_title": "الاستلام من المحل — {store_area}",
     "retrait_sub": "تأكيد واتساب خلال ساعتين. مدة التحضير: 24 إلى 48 ساعة. الدفع عند الاستلام في المحل.",
     "wa_note_title": "الدفع عند الاستلام",
@@ -170,8 +171,8 @@
     "info_title": "2. معلوماتك الشخصية",
     "lbl_name": "الاسم واللقب *",
     "lbl_phone": "رقم الهاتف *",
-    "lbl_occasion": "المناسبة",
-    "lbl_message": "طلبات خاصة",
+    "lbl_occasion": "المناسبة *",
+    "lbl_message": "طلبات خاصة *",
     "occ_ph": "-- اختر المناسبة --",
     "occ_mariage": "زفاف / خطوبة",
     "occ_naissance": "مولود / ختان",
@@ -255,6 +256,7 @@
     "bx_back": "← الشوكولاتة",
     "bx_next": "الملخص ←",
     "bx_recap_box": "العلبة",
-    "bx_recap_text": "نص خاص"
+    "bx_recap_text": "نص خاص",
+    "ph_address": "الصق موقعك هنا"
   }
 }

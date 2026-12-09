@@ -615,8 +615,8 @@ document.addEventListener('click', function(e){
               </select>
             </div>
             <div class="form-group">
-              <label data-key="lbl_address">Localisation GPS *</label>
-              <input type="text" id="f_address" placeholder="GPS localisation">
+              <label data-key="lbl_address">Adresse *</label>
+              <input type="text" id="f_address" data-ph="ph_address" placeholder="Coller votre localisation ici">
             </div>
           </div>
           <div id="shipping_info_box" style="background:rgba(74,4,4,.06);border-left:3px solid var(--gold);padding:12px 16px;border-radius:0 10px 10px 0;font-size:.88rem;color:var(--ink);line-height:1.7;"></div>
@@ -976,6 +976,7 @@ function applyTranslations(){
     const k=el.getAttribute('data-key');
     if(t[k]) el.textContent=t[k];
   });
+  document.querySelectorAll('[data-ph]').forEach(el=>{const v=t[el.getAttribute('data-ph')];if(v!==undefined)el.placeholder=v;});
   applySettings();
 }
 function updateSliderText(){
@@ -1060,6 +1061,12 @@ function boxError(){
   if(c.custom&&!c.text)return t.bx_need_text;
   return '';
 }
+function boxPhoto(c){
+  if(!c)return '';
+  const col=c.color||{},ty=c.type;
+  if(c.custom){const p=col.custom_photo||ty.custom_photo;if(p)return p;}
+  return col.photo||ty.photo||'';
+}
 function photoHtml(src,alt,cls){return src?`<img class="${cls}" src="${esc(src)}" alt="${esc(alt)}">`:'';}
 function renderBoxStep(){
   const t=TRANS[currentLang],types=getBoxTypes();
@@ -1070,7 +1077,8 @@ function renderBoxStep(){
   const opts=document.getElementById('bx_options'),type=boxSel.type===null?null:types[boxSel.type];
   if(!type){opts.style.display='none';opts.innerHTML='';return;}
   const colors=getColors(type),color=boxSel.color===null?null:colors[boxSel.color];
-  let html=photoHtml((color&&color.photo)||type.photo,loc(type),'bx-preview');
+  const cur=getChosenBox();
+  let html=photoHtml(boxPhoto(cur),loc(type),'bx-preview');
   if(colors.length){
     html+=`<span class="bx-label">${t.bx_color_lbl}</span><div class="bx-colors">${colors.map((c,i)=>{
       const hex=/^#[0-9a-f]{3,8}$/i.test(String(c.swatch||'').trim())?String(c.swatch).trim():'';
@@ -1293,10 +1301,6 @@ async function handleOrder(e){
   const t=TRANS[currentLang];
   if(cart.length===0){alert(t.cart_empty_alert);return;}
   const zone=getSelectedZone(),address=document.getElementById('f_address').value.trim();
-  if(deliveryMode==='livraison'&&((getZones().length&&!zone)||!address)){
-    document.getElementById('form_msg').innerHTML=`<span style="color:#c0392b;">${t.zone_required}</span>`;
-    document.getElementById(zone||!getZones().length?'f_address':'f_wilaya').focus();return;
-  }
   updateCartUI();
   const btn=document.getElementById('submit_btn'),btxt=document.getElementById('btn_text'),spin=document.getElementById('form_spinner'),msg=document.getElementById('form_msg');
   btn.disabled=true;btxt.textContent=t.btn_processing;spin.style.display='block';msg.innerHTML='';
@@ -1425,7 +1429,7 @@ function renderRecap(){
   document.getElementById('recap_title').textContent=`🍫 ${t.recap_box_lbl} ${selectedBoxSize} ${box?box.label:''}`;
   let html=items.map(c=>{const qty=chocoQuantities[c.id];return`<div class="recap-item"><img class="recap-thumb" src="${c.img}" alt="${c.name}"><div class="recap-info"><div class="recap-name">${c.name}</div><div class="recap-qty">${qty} × ${c.price_per} DA</div></div><div class="recap-sub-total">${(qty*c.price_per).toLocaleString()} DA</div></div>`;}).join('');
   if(chosen){
-    const photo=(chosen.color&&chosen.color.photo)||chosen.type.photo;
+    const photo=boxPhoto(chosen);
     html+=`<div class="recap-item">${photo?photoHtml(photo,loc(chosen.type),'recap-thumb'):'<span class="recap-thumb" style="display:flex;align-items:center;justify-content:center;">🎁</span>'}<div class="recap-info"><div class="recap-name">${t.bx_recap_box} : ${esc(loc(chosen.type))}</div><div class="recap-qty">${chosen.color?esc(loc(chosen.color)):''}</div></div><div class="recap-sub-total">${chosen.price?`${chosen.price.toLocaleString()} DA`:''}</div></div>`;
     if(chosen.custom)html+=`<div class="recap-item"><span class="recap-thumb" style="display:flex;align-items:center;justify-content:center;">✍️</span><div class="recap-info"><div class="recap-name">${t.bx_recap_text}</div><div class="recap-qty" style="overflow-wrap:anywhere;">“${esc(chosen.text)}”</div></div><div class="recap-sub-total">${chosen.customPrice?`${chosen.customPrice.toLocaleString()} DA`:''}</div></div>`;
   }
