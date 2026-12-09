@@ -456,6 +456,26 @@ footer{padding:5rem 1.5rem 3.5rem;text-align:center;background:#fff;border-top:2
 .bx-check input{-webkit-appearance:auto;appearance:auto;width:22px;height:22px;min-height:0;padding:0;accent-color:var(--gold);flex-shrink:0;}
 .bx-text-wrap{margin-top:.8rem;}
 .bx-actions{display:flex;justify-content:center;gap:10px;margin-top:1.5rem;flex-wrap:wrap;}
+
+/* multi-box */
+.c-cnt-left{min-width:0;}
+@media(max-width:420px){.c-cnt-back{padding:12px 10px;font-size:.72rem;}.c-cnt-next{padding:12px 14px;font-size:.78rem;}}
+.box-tabs{display:none;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:.4rem;scrollbar-width:none;}
+.box-tabs::-webkit-scrollbar{display:none;}
+.box-tab{flex-shrink:0;min-height:44px;padding:8px 16px;border-radius:50px;border:2px solid rgba(201,153,58,.28);background:transparent;color:var(--parchment);font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap;}
+.box-tab.done{border-color:#27ae60;}
+.box-tab.active{background:var(--gold);color:var(--choco-deep);border-color:var(--gold);}
+.plan-list{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:740px;margin:0 auto 1rem;}
+.plan-list .bx-label{width:100%;text-align:center;}
+.plan-chip{display:inline-flex;align-items:center;gap:8px;background:rgba(201,153,58,.15);border:1.5px solid rgba(201,153,58,.4);color:var(--parchment);border-radius:50px;padding:4px 6px 4px 16px;font-weight:700;font-size:.85rem;}
+[dir="rtl"] .plan-chip{padding:4px 16px 4px 6px;}
+.plan-chip button{width:36px;height:36px;border-radius:50%;border:none;background:rgba(0,0,0,.35);color:var(--gold2);cursor:pointer;font-size:.9rem;}
+.box-card.box-custom{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;min-height:0;padding:1rem 1.2rem;cursor:default;gap:.8rem;}
+.box-card.box-custom:hover{transform:none;}
+.box-custom .bx-label{margin:0;}
+.box-custom input{width:120px;text-align:center;font-size:1.2rem;font-weight:700;}
+.cz-add{padding:12px 22px;border-radius:50px;border:none;background:var(--gold);color:var(--choco-deep);font-weight:900;cursor:pointer;min-height:48px;}
+.recap-box-head{color:var(--gold2);font-weight:900;margin:1.1rem 0 .2rem;padding-bottom:.3rem;border-bottom:1px solid rgba(201,153,58,.3);}
 </style>
 <!-- Meta Pixel / Dataset base code -->
 <script>
@@ -801,16 +821,19 @@ document.addEventListener('click', function(e){
   <div class="c-panel active" id="cpanel1">
     <div class="c-panel-title"><h2 data-key="cp1_h2">Choisissez votre format</h2><p data-key="cp1_p">Chaque coffret est une expérience unique !</p></div>
     <div class="box-grid" id="box_grid_container"></div>
+    <div class="plan-list" id="plan_list"></div>
     <p class="c-err-msg" id="c_err1" data-key="c_err1">Veuillez sélectionner un format pour continuer.</p>
     <div class="step1-cta"><button class="step1-next-btn" id="step1_next_btn" onclick="chocoGoToStep(2)" data-key="cp1_next">Choisir mes chocolats →</button></div>
   </div>
   <div class="c-panel" id="cpanel2">
     <div class="c-panel-title"><h2 data-key="cp2_h2">Choisissez vos chocolats</h2><p data-key="cp2_p">Appuyez sur + pour ajouter.</p></div>
+    <div class="box-tabs" id="box_tabs"></div>
     <div class="choco-grid" id="choco_grid"></div>
     <p class="c-err-msg" id="c_err2"></p>
   </div>
   <div class="c-panel" id="cpanel3">
     <div class="c-panel-title"><h2 data-key="bx_h2">Choisissez votre boîte</h2><p data-key="bx_p"></p></div>
+    <div class="box-tabs" id="box_tabs3"></div>
     <div class="bx-grid" id="bx_grid"></div>
     <div class="bx-options" id="bx_options" style="display:none;"></div>
     <p class="c-err-msg" id="c_err3"></p>
@@ -856,7 +879,7 @@ document.addEventListener('click', function(e){
   </div>
   <div class="c-cnt-right">
     <button class="c-cnt-back" onclick="chocoGoToStep(1)" data-key="cnt_back">← Format</button>
-    <button class="c-cnt-next" id="cnt_next_btn" onclick="chocoGoToStep(3)" disabled data-key="cnt_next">Récap →</button>
+    <button class="c-cnt-next" id="cnt_next_btn" onclick="counterNext()" disabled>Suivant →</button>
   </div>
 </div>
 </div><!-- /page_choco -->
@@ -888,7 +911,8 @@ async function loadData(){
   ['fr','ar'].forEach(l=>{
     CHOCO_DATA[l]={
       chocolates:d.chocolates.chocolates.map(c=>({id:c.id,name:c['name_'+l]||c.name_fr,desc:c['desc_'+l]||c.desc_fr,img:c.img,price_per:c.price})),
-      box_sizes:d.chocolates.box_sizes.map(b=>({size:b.size,label:b['label_'+l]||b.label_fr,badge:b['badge_'+l]??b.badge_fr??'',discount:(b.discount_percent||0)/100}))
+      box_sizes:d.chocolates.box_sizes.map(b=>({size:b.size,label:b['label_'+l]||b.label_fr,badge:b['badge_'+l]??b.badge_fr??'',discount:(b.discount_percent||0)/100})),
+      custom:(cb=>({enabled:!!cb.enabled,min:Number(cb.min)||31,max:Number(cb.max)||200,discount:(Number(cb.discount_percent)||0)/100}))(d.chocolates.custom_box||{})
     };
   });
 }
@@ -913,8 +937,7 @@ function renderSlider(){
 
 /* STATE */
 let currentLang='fr', cart=[], currentSel={product:null,variantIndex:0,qty:5};
-let chocoStep=1, selectedBoxSize=null, chocoQuantities={};
-let boxSel={type:null,color:null,custom:false,text:''};
+let chocoStep=1, plan=[], boxes=[], curBox=0;
 let sliderIndex=0, sliderTimer=null;
 let deliveryMode='livraison';
 let lastTotalFinal=0, lastShipping=0;
@@ -1001,7 +1024,7 @@ function toggleLang(){
 function openChocoPage(){
   document.getElementById('page_main').classList.remove('active');
   document.getElementById('page_choco').classList.add('active');
-  chocoStep=1;selectedBoxSize=null;chocoQuantities={};resetBoxSel();
+  chocoStep=1;plan=[];boxes=[];curBox=0;
   renderBoxSizes();renderChocoCards();chocoGoToStep(1);
   window.scrollTo(0,0);
 }
@@ -1036,26 +1059,30 @@ function renderShippingInfo(zone){
 }
 
 /* BOX CHOOSER — edited in data/boxes.json */
-function resetBoxSel(){boxSel={type:null,color:null,custom:false,text:''};}
-function getBoxTypes(){
+function blankBox(size){return {size,q:{},type:null,color:null,custom:false,text:''};}
+function curB(){return boxes[curBox]||null;}
+function boxTotal(bx){return Object.values(bx.q).reduce((a,b)=>a+b,0);}
+function pieceLabel(){const s=CHOCO_DATA[currentLang].box_sizes[0];return s?s.label:'';}
+function getBoxTypes(size){
   return (BOXES.types||[]).filter(b=>{
     if(!b||b.hidden||!loc(b))return false;
     const sizes=(b.sizes||[]).map(Number).filter(Boolean);
-    return !sizes.length||!selectedBoxSize||sizes.includes(selectedBoxSize);
+    return !sizes.length||!size||sizes.includes(size);
   });
 }
 function getColors(b){return ((b&&b.colors)||[]).filter(c=>c&&loc(c));}
-function getChosenBox(){
-  const type=boxSel.type===null?null:getBoxTypes()[boxSel.type]||null;
+function getChosenBox(bx){
+  bx=bx||curB();if(!bx)return null;
+  const type=bx.type===null?null:getBoxTypes(bx.size)[bx.type]||null;
   if(!type)return null;
-  const color=boxSel.color===null?null:getColors(type)[boxSel.color]||null;
-  const custom=!type.no_custom_text&&boxSel.custom;
-  return {type,color,custom,text:custom?boxSel.text.trim():'',price:money(type.price),customPrice:custom?money(type.custom_text_price):0};
+  const color=bx.color===null?null:getColors(type)[bx.color]||null;
+  const custom=!type.no_custom_text&&bx.custom;
+  return {type,color,custom,text:custom?bx.text.trim():'',price:money(type.price),customPrice:custom?money(type.custom_text_price):0};
 }
-function boxError(){
+function boxError(bx){
   const t=TRANS[currentLang];
-  if(!getBoxTypes().length)return '';
-  const c=getChosenBox();
+  if(!getBoxTypes(bx.size).length)return '';
+  const c=getChosenBox(bx);
   if(!c)return t.bx_pick_type;
   if(getColors(c.type).length&&!c.color)return t.bx_pick_color;
   if(c.custom&&!c.text)return t.bx_need_text;
@@ -1068,42 +1095,66 @@ function boxPhoto(c){
   return col.photo||ty.photo||'';
 }
 function photoHtml(src,alt,cls){return src?`<img class="${cls}" src="${esc(src)}" alt="${esc(alt)}">`:'';}
+function renderTabs(){
+  const t=TRANS[currentLang];
+  ['box_tabs','box_tabs3'].forEach((id,k)=>{
+    const el=document.getElementById(id);if(!el)return;
+    el.style.display=boxes.length>1?'flex':'none';
+    el.innerHTML=boxes.map((b,i)=>{
+      const ok=k===0?boxTotal(b)===b.size:!boxError(b);
+      const info=k===0?`${boxTotal(b)}/${b.size}`:`${b.size}`;
+      return `<button type="button" class="box-tab${i===curBox?' active':''}${ok?' done':''}" onclick="switchBox(${i})">${ok?'✓ ':''}${t.recap_box_lbl} ${i+1} · ${info}</button>`;
+    }).join('');
+  });
+}
+function switchBox(i){
+  curBox=i;
+  ['c_err2','c_err3'].forEach(id=>document.getElementById(id).style.display='none');
+  if(chocoStep===3)renderBoxStep();else{renderChocoCards();}
+}
 function renderBoxStep(){
-  const t=TRANS[currentLang],types=getBoxTypes();
-  document.getElementById('bx_grid').innerHTML=types.map((b,i)=>{
+  const t=TRANS[currentLang],bx=curB();
+  renderTabs();
+  const grid=document.getElementById('bx_grid'),opts=document.getElementById('bx_options');
+  if(!bx){grid.innerHTML='';opts.style.display='none';opts.innerHTML='';return;}
+  const types=getBoxTypes(bx.size);
+  grid.innerHTML=types.map((b,i)=>{
     const photo=b.photo||(getColors(b).find(c=>c.photo)||{}).photo;
-    return `<button type="button" class="bx-card${boxSel.type===i?' selected':''}" onclick="pickBoxType(${i})">${photo?photoHtml(photo,loc(b),'bx-photo'):'<span class="bx-photo">🎁</span>'}<span class="bx-name">${esc(loc(b))}</span><span class="bx-price">${money(b.price)?`+${money(b.price)} DA`:''}</span></button>`;
+    return `<button type="button" class="bx-card${bx.type===i?' selected':''}" onclick="pickBoxType(${i})">${photo?photoHtml(photo,loc(b),'bx-photo'):'<span class="bx-photo">🎁</span>'}<span class="bx-name">${esc(loc(b))}</span><span class="bx-price">${money(b.price)?`${money(b.price)} DA`:''}</span></button>`;
   }).join('');
-  const opts=document.getElementById('bx_options'),type=boxSel.type===null?null:types[boxSel.type];
+  const type=bx.type===null?null:types[bx.type];
   if(!type){opts.style.display='none';opts.innerHTML='';return;}
-  const colors=getColors(type),color=boxSel.color===null?null:colors[boxSel.color];
-  const cur=getChosenBox();
-  let html=photoHtml(boxPhoto(cur),loc(type),'bx-preview');
+  const colors=getColors(type);
+  let html=photoHtml(boxPhoto(getChosenBox(bx)),loc(type),'bx-preview');
   if(colors.length){
     html+=`<span class="bx-label">${t.bx_color_lbl}</span><div class="bx-colors">${colors.map((c,i)=>{
       const hex=/^#[0-9a-f]{3,8}$/i.test(String(c.swatch||'').trim())?String(c.swatch).trim():'';
-      return `<button type="button" class="bx-color${boxSel.color===i?' selected':''}" onclick="pickBoxColor(${i})">${hex?`<span class="bx-dot" style="background:${hex}"></span>`:''}${esc(loc(c))}</button>`;
+      return `<button type="button" class="bx-color${bx.color===i?' selected':''}" onclick="pickBoxColor(${i})">${hex?`<span class="bx-dot" style="background:${hex}"></span>`:''}${esc(loc(c))}</button>`;
     }).join('')}</div>`;
   }
   if(!type.no_custom_text){
     const extra=money(type.custom_text_price);
-    html+=`<label class="bx-check"><input type="checkbox" id="bx_custom" ${boxSel.custom?'checked':''} onchange="toggleCustom(this.checked)"><span>${t.bx_custom_lbl}${extra?` (+${extra} DA)`:''}</span></label>`;
-    if(boxSel.custom)html+=`<div class="bx-text-wrap"><label class="bx-label" for="bx_text">${t.bx_text_lbl}</label><input type="text" id="bx_text" maxlength="${money(BOXES.custom_text_max)||40}" placeholder="${esc(t.bx_text_ph)}" value="${esc(boxSel.text)}" oninput="boxSel.text=this.value;document.getElementById('c_err3').style.display='none'"></div>`;
+    html+=`<label class="bx-check"><input type="checkbox" id="bx_custom" ${bx.custom?'checked':''} onchange="toggleCustom(this.checked)"><span>${t.bx_custom_lbl}${extra?` (+${extra} DA)`:''}</span></label>`;
+    if(bx.custom)html+=`<div class="bx-text-wrap"><label class="bx-label" for="bx_text">${t.bx_text_lbl}</label><input type="text" id="bx_text" maxlength="${money(BOXES.custom_text_max)||40}" placeholder="${esc(t.bx_text_ph)}" value="${esc(bx.text)}" oninput="curB().text=this.value;document.getElementById('c_err3').style.display='none'"></div>`;
   }
   opts.innerHTML=html;opts.style.display=html?'block':'none';
 }
 function pickBoxType(i){
-  if(boxSel.type!==i){boxSel.type=i;boxSel.color=getColors(getBoxTypes()[i]).length===1?0:null;}
+  const bx=curB();
+  if(bx.type!==i){bx.type=i;bx.color=getColors(getBoxTypes(bx.size)[i]).length===1?0:null;}
   document.getElementById('c_err3').style.display='none';renderBoxStep();
 }
-function pickBoxColor(i){boxSel.color=i;document.getElementById('c_err3').style.display='none';renderBoxStep();}
-function toggleCustom(on){boxSel.custom=on;document.getElementById('c_err3').style.display='none';renderBoxStep();if(on)document.getElementById('bx_text')?.focus();}
-function getCoffretPricing(){
-  const data=CHOCO_DATA[currentLang];
-  const items=data.chocolates.filter(c=>(chocoQuantities[c.id]||0)>0);
-  const base=items.reduce((s,c)=>s+chocoQuantities[c.id]*c.price_per,0);
-  const discount=getBoxDiscount(),savings=Math.round(base*discount);
-  const chosen=getChosenBox();
+function pickBoxColor(i){curB().color=i;document.getElementById('c_err3').style.display='none';renderBoxStep();}
+function toggleCustom(on){curB().custom=on;document.getElementById('c_err3').style.display='none';renderBoxStep();if(on)document.getElementById('bx_text')?.focus();}
+function sizeDiscount(size){
+  const d=CHOCO_DATA[currentLang],s=d.box_sizes.find(b=>b.size===size);
+  return s?s.discount:(d.custom&&d.custom.enabled?d.custom.discount:0);
+}
+function getPricing(bx){
+  const items=CHOCO_DATA[currentLang].chocolates.filter(c=>(bx.q[c.id]||0)>0);
+  const base=items.reduce((s,c)=>s+bx.q[c.id]*c.price_per,0);
+  const discount=sizeDiscount(bx.size),savings=Math.round(base*discount);
+  const chosen=getChosenBox(bx);
   const extras=chosen?chosen.price+chosen.customPrice:0;
   return {items,base,discount,savings,chosen,extras,final:base-savings+extras};
 }
@@ -1300,11 +1351,7 @@ async function handleOrder(e){
   e.preventDefault();
   const t=TRANS[currentLang];
   if(cart.length===0){alert(t.cart_empty_alert);return;}
-  if(deliveryMode==='livraison'&&getZones().length&&!zone){
-    document.getElementById('form_msg').innerHTML=`<span style="color:#c0392b;">${currentLang==='fr'?'Veuillez choisir votre zone de livraison.':'يرجى اختيار منطقة التوصيل.'}</span>`;
-    document.getElementById('f_wilaya').focus();
-    return;
-  }
+  const zone=getSelectedZone(),address=document.getElementById('f_address').value.trim();
   updateCartUI();
   const btn=document.getElementById('submit_btn'),btxt=document.getElementById('btn_text'),spin=document.getElementById('form_spinner'),msg=document.getElementById('form_msg');
   btn.disabled=true;btxt.textContent=t.btn_processing;spin.style.display='block';msg.innerHTML='';
@@ -1338,27 +1385,53 @@ async function handleOrder(e){
 }
 
 /* CHOCO */
+function syncBoxes(){
+  boxes=plan.map((s,i)=>boxes[i]&&boxes[i].size===s?boxes[i]:blankBox(s));
+  if(curBox>=boxes.length)curBox=0;
+}
+function addPlan(size){
+  const t=TRANS[currentLang];
+  if(plan.length>=10){showChocoToast(t.plan_max,true);return;}
+  plan.push(size);document.getElementById('c_err1').style.display='none';renderBoxSizes();
+  showChocoToast(`${t.recap_box_lbl} ${plan.length} · ${size} ${pieceLabel()}`,false);
+}
+function removePlan(i){plan.splice(i,1);renderBoxSizes();}
+function addCustomPlan(){
+  const c=CHOCO_DATA[currentLang].custom,t=TRANS[currentLang];
+  const v=parseInt(document.getElementById('cz_input').value,10);
+  if(isNaN(v)||v<c.min||v>c.max){showChocoToast(t.cz_err.replace('{min}',c.min).replace('{max}',c.max),true);return;}
+  addPlan(v);
+}
 function chocoGoToStep(step){
   const t=TRANS[currentLang];
-  if(step>1&&!selectedBoxSize){document.getElementById('c_err1').style.display='block';return;}
+  if(step>1&&!plan.length){document.getElementById('c_err1').style.display='block';return;}
   document.getElementById('c_err1').style.display='none';
-  const hasBoxes=getBoxTypes().length>0;
+  if(step>1)syncBoxes();
   if(step>2){
-    const e=document.getElementById('c_err2');
-    if(getChocoTotal()!==selectedBoxSize){
-      e.textContent=currentLang==='fr'?`Le total doit être exactement de ${selectedBoxSize} pièces.`:`يجب أن يكون الإجمالي ${selectedBoxSize} قطعة بالضبط.`;
+    const bad=boxes.findIndex(b=>boxTotal(b)!==b.size);
+    if(bad>=0){
+      curBox=bad;if(chocoStep!==2)chocoGoToStep(2);
+      const e=document.getElementById('c_err2'),b=boxes[bad];
+      e.textContent=t.bx_incomplete.replace('{n}',bad+1).replace('{c}',boxTotal(b)).replace('{s}',b.size);
       e.style.display='block';return;
     }
-    e.style.display='none';
+    document.getElementById('c_err2').style.display='none';
   }
+  const hasBoxes=boxes.some(b=>getBoxTypes(b.size).length>0);
   if(step===3&&!hasBoxes)step=4;
   document.getElementById('c_err3').style.display='none';
-  if(step===3)renderBoxStep();
+  if(step===3){if(chocoStep===2)curBox=0;renderBoxStep();}
   if(step===4){
-    const err=boxError();
-    if(err){const e=document.getElementById('c_err3');e.textContent=err;e.style.display='block';return;}
+    const bad=boxes.findIndex(b=>boxError(b));
+    if(bad>=0){
+      curBox=bad;if(chocoStep!==3)chocoGoToStep(3);
+      const e=document.getElementById('c_err3');
+      e.textContent=t.bx_box_err.replace('{n}',bad+1).replace('{err}',boxError(boxes[bad]));
+      e.style.display='block';return;
+    }
     renderRecap();
   }
+  if(step===2){renderChocoCards();}
   chocoStep=step;
   [1,2,3,4].forEach(i=>{
     document.getElementById('cpanel'+i).classList.toggle('active',i===step);
@@ -1373,19 +1446,18 @@ function chocoGoToStep(step){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function renderBoxSizes(){
-  const data=CHOCO_DATA[currentLang];
-  document.getElementById('box_grid_container').innerHTML=data.box_sizes.map(b=>`<div class="box-card${selectedBoxSize===b.size?' selected':''}" onclick="selectBox(${b.size})">${b.badge?`<span class="box-badge">${b.badge}</span>`:''}<span class="box-check">✓</span><div class="box-num">${b.size}</div><div class="box-label">${b.label}</div>${b.discount>0?`<div class="box-discount-pill">-${Math.round(b.discount*100)}%</div>`:''}</div>`).join('');
-}
-function selectBox(size){
-  selectedBoxSize=size;chocoQuantities={};resetBoxSel();
-  renderBoxSizes();renderChocoCards();updateCounter();
-  const data=CHOCO_DATA[currentLang];const box=data.box_sizes.find(b=>b.size===size);
-  showChocoToast(`${TRANS[currentLang].recap_box_lbl} ${size} ${box.label}!`,false);
+  const data=CHOCO_DATA[currentLang],t=TRANS[currentLang];
+  const count=s=>plan.filter(x=>x===s).length;
+  let html=data.box_sizes.map(b=>`<div class="box-card${count(b.size)?' selected':''}" onclick="addPlan(${b.size})">${b.badge?`<span class="box-badge">${b.badge}</span>`:''}<span class="box-check">×${count(b.size)}</span><div class="box-num">${b.size}</div><div class="box-label">${b.label}</div>${b.discount>0?`<div class="box-discount-pill">-${Math.round(b.discount*100)}%</div>`:''}</div>`).join('');
+  const c=data.custom;
+  if(c&&c.enabled)html+=`<div class="box-card box-custom"><label class="bx-label" for="cz_input">${t.cz_lbl.replace('{min}',c.min).replace('{max}',c.max)}</label>${c.discount>0?`<span class="box-discount-pill">-${Math.round(c.discount*100)}%</span>`:''}<input type="number" id="cz_input" inputmode="numeric" min="${c.min}" max="${c.max}" placeholder="${c.min}+"><button type="button" class="cz-add" onclick="addCustomPlan()">${t.cz_add}</button></div>`;
+  document.getElementById('box_grid_container').innerHTML=html;
+  document.getElementById('plan_list').innerHTML=plan.length?`<span class="bx-label">${t.plan_lbl}</span>`+plan.map((s,i)=>`<span class="plan-chip">${t.recap_box_lbl} ${i+1} · ${s} ${pieceLabel()}<button type="button" onclick="removePlan(${i})" aria-label="✕">✕</button></span>`).join(''):'';
 }
 function renderChocoCards(){
-  const data=CHOCO_DATA[currentLang];
+  const data=CHOCO_DATA[currentLang],bx=curB(),q=bx?bx.q:{};
   document.getElementById('choco_grid').innerHTML=data.chocolates.map(c=>{
-    const qty=chocoQuantities[c.id]||0;
+    const qty=q[c.id]||0;
     return `<div class="cc-card${qty>0?' selected':''}" id="cccard_${c.id}">
       <div class="cc-img-wrap"><img class="cc-img" src="${c.img}" alt="${c.name}"><div class="cc-tick">✓</div></div>
       <div class="cc-body"><div class="cc-name">${c.name}</div><div class="cc-desc">${c.desc}</div><div class="cc-price">${c.price_per} DA / ${currentLang==='fr'?'pièce':'قطعة'}</div></div>
@@ -1396,70 +1468,89 @@ function renderChocoCards(){
       </div>
     </div>`;
   }).join('');
+  if(bx)updateCounter();else renderTabs();
 }
 function ccChange(id,delta){
-  const total=getChocoTotal(),cur=chocoQuantities[id]||0,nq=cur+delta;
+  const bx=curB();if(!bx)return;
+  const total=boxTotal(bx),cur=bx.q[id]||0,nq=cur+delta;
   if(nq<0)return;
-  if(delta>0){if(!selectedBoxSize){showChocoToast(TRANS[currentLang].choco_select_format,true);return;}if(total>=selectedBoxSize){showChocoToast(TRANS[currentLang].choco_capacity_exceeded,true);return;}}
-  chocoQuantities[id]=nq;
+  if(delta>0&&total>=bx.size){showChocoToast(TRANS[currentLang].choco_capacity_exceeded,true);return;}
+  if(nq===0)delete bx.q[id];else bx.q[id]=nq;
   const num=document.getElementById('ccnum_'+id);
   if(num){num.textContent=nq;num.classList.remove('bump');void num.offsetWidth;num.classList.add('bump');setTimeout(()=>num.classList.remove('bump'),200);}
   document.getElementById('cccard_'+id)?.classList.toggle('selected',nq>0);
   document.getElementById('ccminus_'+id).disabled=(nq===0);
   if(delta>0)spawnParticle(id);
+  document.getElementById('c_err2').style.display='none';
   updateCounter();
 }
-function getChocoTotal(){return Object.values(chocoQuantities).reduce((a,b)=>a+b,0);}
-function getBoxDiscount(){if(!selectedBoxSize)return 0;return CHOCO_DATA[currentLang].box_sizes.find(b=>b.size===selectedBoxSize)?.discount||0;}
 function updateCounter(){
-  const total=getChocoTotal(),cap=selectedBoxSize||0,pct=cap>0?Math.min(100,(total/cap)*100):0;
+  const bx=curB();if(!bx)return;
+  const t=TRANS[currentLang],total=boxTotal(bx),cap=bx.size,pct=Math.min(100,(total/cap)*100);
   const big=document.getElementById('cnt_big');
-  big.textContent=total;big.classList.toggle('over-limit',total>cap&&cap>0);big.classList.toggle('exact',total===cap&&cap>0);
-  const data=CHOCO_DATA[currentLang];const box=selectedBoxSize?data.box_sizes.find(b=>b.size===selectedBoxSize):null;
-  document.getElementById('cnt_of').textContent=`/ ${cap} ${box?box.label:''}`;
-  const fill=document.getElementById('cnt_fill');fill.style.width=pct+'%';fill.classList.toggle('over',total>cap&&cap>0);fill.classList.toggle('done',total===cap&&cap>0);
-  const remaining=cap-total;const t=TRANS[currentLang];
+  big.textContent=total;big.classList.toggle('over-limit',total>cap);big.classList.toggle('exact',total===cap);
+  document.getElementById('cnt_of').textContent=`/ ${cap} ${pieceLabel()}`;
+  const fill=document.getElementById('cnt_fill');fill.style.width=pct+'%';fill.classList.toggle('over',total>cap);fill.classList.toggle('done',total===cap);
   let msg=t.choco_select_msg;
-  if(cap>0&&total<cap)msg=`${remaining}${t.choco_exact_msg}`;
-  if(total===cap&&cap>0)msg=t.choco_full;
-  if(total>cap&&cap>0)msg=t.choco_over;
+  if(total<cap)msg=`${cap-total}${t.choco_exact_msg}`;
+  if(total===cap)msg=t.choco_full;
   document.getElementById('cnt_msg').textContent=msg;
-  document.getElementById('cnt_next_btn').disabled=(total!==cap||cap===0);
+  const allFull=boxes.every(b=>boxTotal(b)===b.size),nb=document.getElementById('cnt_next_btn');
+  nb.textContent=allFull?t.cnt_next:(boxes.length>1?t.next_box:t.cnt_next);
+  nb.disabled=!(allFull||(total===cap&&boxes.length>1));
+  renderTabs();
+}
+function counterNext(){
+  if(boxes.every(b=>boxTotal(b)===b.size)){chocoGoToStep(3);return;}
+  const n=boxes.length;
+  for(let k=1;k<=n;k++){const i=(curBox+k)%n;if(boxTotal(boxes[i])!==boxes[i].size){switchBox(i);window.scrollTo({top:0,behavior:'smooth'});return;}}
 }
 function renderRecap(){
-  const data=CHOCO_DATA[currentLang];const t=TRANS[currentLang];
-  const {items,base,discount,savings,chosen,extras,final}=getCoffretPricing();
-  const box=selectedBoxSize?data.box_sizes.find(b=>b.size===selectedBoxSize):null;
-  document.getElementById('recap_title').textContent=`🍫 ${t.recap_box_lbl} ${selectedBoxSize} ${box?box.label:''}`;
-  let html=items.map(c=>{const qty=chocoQuantities[c.id];return`<div class="recap-item"><img class="recap-thumb" src="${c.img}" alt="${c.name}"><div class="recap-info"><div class="recap-name">${c.name}</div><div class="recap-qty">${qty} × ${c.price_per} DA</div></div><div class="recap-sub-total">${(qty*c.price_per).toLocaleString()} DA</div></div>`;}).join('');
-  if(chosen){
-    const photo=boxPhoto(chosen);
-    html+=`<div class="recap-item">${photo?photoHtml(photo,loc(chosen.type),'recap-thumb'):'<span class="recap-thumb" style="display:flex;align-items:center;justify-content:center;">🎁</span>'}<div class="recap-info"><div class="recap-name">${t.bx_recap_box} : ${esc(loc(chosen.type))}</div><div class="recap-qty">${chosen.color?esc(loc(chosen.color)):''}</div></div><div class="recap-sub-total">${chosen.price?`${chosen.price.toLocaleString()} DA`:''}</div></div>`;
-    if(chosen.custom)html+=`<div class="recap-item"><span class="recap-thumb" style="display:flex;align-items:center;justify-content:center;">✍️</span><div class="recap-info"><div class="recap-name">${t.bx_recap_text}</div><div class="recap-qty" style="overflow-wrap:anywhere;">“${esc(chosen.text)}”</div></div><div class="recap-sub-total">${chosen.customPrice?`${chosen.customPrice.toLocaleString()} DA`:''}</div></div>`;
-  }
+  const t=TRANS[currentLang],pl=pieceLabel();
+  let html='',orig=0,sav=0,fin=0;const pcts=new Set();
+  boxes.forEach((bx,i)=>{
+    const p=getPricing(bx);orig+=p.base+p.extras;sav+=p.savings;fin+=p.final;if(p.discount>0)pcts.add(Math.round(p.discount*100));
+    if(boxes.length>1)html+=`<div class="recap-box-head">${t.recap_box_lbl} ${i+1} · ${bx.size} ${pl}${p.discount>0?` (-${Math.round(p.discount*100)}%)`:''}</div>`;
+    html+=p.items.map(c=>{const qty=bx.q[c.id];return `<div class="recap-item"><img class="recap-thumb" src="${c.img}" alt="${c.name}"><div class="recap-info"><div class="recap-name">${c.name}</div><div class="recap-qty">${qty} × ${c.price_per} DA</div></div><div class="recap-sub-total">${(qty*c.price_per).toLocaleString()} DA</div></div>`;}).join('');
+    const chosen=p.chosen;
+    if(chosen){
+      const photo=boxPhoto(chosen);
+      html+=`<div class="recap-item">${photo?photoHtml(photo,loc(chosen.type),'recap-thumb'):'<span class="recap-thumb" style="display:flex;align-items:center;justify-content:center;">🎁</span>'}<div class="recap-info"><div class="recap-name">${t.bx_recap_box} : ${esc(loc(chosen.type))}</div><div class="recap-qty">${chosen.color?esc(loc(chosen.color)):''}</div></div><div class="recap-sub-total">${chosen.price?`${chosen.price.toLocaleString()} DA`:''}</div></div>`;
+      if(chosen.custom)html+=`<div class="recap-item"><span class="recap-thumb" style="display:flex;align-items:center;justify-content:center;">✍️</span><div class="recap-info"><div class="recap-name">${t.bx_recap_text}</div><div class="recap-qty" style="overflow-wrap:anywhere;">“${esc(chosen.text)}”</div></div><div class="recap-sub-total">${chosen.customPrice?`${chosen.customPrice.toLocaleString()} DA`:''}</div></div>`;
+    }
+  });
+  document.getElementById('recap_title').textContent=boxes.length>1?`🍫 ${boxes.length} ${t.recap_boxes_lbl}`:`🍫 ${t.recap_box_lbl} ${boxes[0].size} ${pl}`;
   document.getElementById('recap_list').innerHTML=html;
-  document.getElementById('recap_orig_wrap').style.display=discount>0?'block':'none';
-  if(discount>0){document.getElementById('recap_orig_val').textContent=`${(base+extras).toLocaleString()} DA`;document.getElementById('recap_disc_row').style.display='flex';document.getElementById('recap_disc_lbl').textContent=`🎉 -${Math.round(discount*100)}%`;document.getElementById('recap_disc_amt').textContent=`-${savings.toLocaleString()} DA`;}
-  else document.getElementById('recap_disc_row').style.display='none';
-  document.getElementById('recap_total_val').textContent=`${final.toLocaleString()} DA`;
+  document.getElementById('recap_orig_wrap').style.display=sav>0?'block':'none';
+  if(sav>0){
+    document.getElementById('recap_orig_val').textContent=`${orig.toLocaleString()} DA`;
+    document.getElementById('recap_disc_row').style.display='flex';
+    document.getElementById('recap_disc_lbl').textContent=pcts.size===1?`🎉 -${[...pcts][0]}%`:`🎉 ${t.sum_discount_lbl}`;
+    document.getElementById('recap_disc_amt').textContent=`-${sav.toLocaleString()} DA`;
+  }else document.getElementById('recap_disc_row').style.display='none';
+  document.getElementById('recap_total_val').textContent=`${fin.toLocaleString()} DA`;
 }
 let coffretBusy=false;
 function validateCoffret(){
   if(coffretBusy)return;
-  if(boxError()){chocoGoToStep(3);return;}
-  const data=CHOCO_DATA[currentLang];const t=TRANS[currentLang];
-  const {items,base,discount,chosen,extras,final}=getCoffretPricing();
-  const itemsStr=items.map(c=>`${chocoQuantities[c.id]}x ${c.name}`).join(', ');
-  const box=selectedBoxSize?data.box_sizes.find(b=>b.size===selectedBoxSize):null;
-  const boxLabel=`${t.recap_box_lbl} ${selectedBoxSize} ${box?box.label:''}`;
-  const discInfo=discount>0?` (-${Math.round(discount*100)}%)`:'';
-  const parts=[];
-  if(chosen){
-    parts.push(`${t.bx_recap_box}: ${loc(chosen.type)}${chosen.color?' – '+loc(chosen.color):''}`);
-    if(chosen.custom)parts.push(`${t.bx_recap_text}: “${chosen.text}”`);
-  }
-  const short=itemsStr.length>80?itemsStr.slice(0,80)+'…':itemsStr;
-  cart.push({id:Date.now(),variantKey:`choco_box_${selectedBoxSize}_${Date.now()}`,productId:'choco_box',name:`🍫 ${boxLabel}${discInfo}`,variantName:[...parts,short].join(' · '),details:[...parts,itemsStr].join(' | '),variant:`box_${selectedBoxSize}`,qty:1,price:final,originalPrice:discount>0?base+extras:null,isChocoBox:true});
+  if(boxes.some(b=>boxTotal(b)!==b.size||boxError(b))){chocoGoToStep(4);return;}
+  coffretBusy=true;setTimeout(()=>coffretBusy=false,1600);
+  const t=TRANS[currentLang],pl=pieceLabel();
+  let totalAll=0;const lines=[];
+  boxes.forEach((bx,i)=>{
+    const {items,base,discount,chosen,extras,final}=getPricing(bx);
+    const itemsStr=items.map(c=>`${bx.q[c.id]}x ${c.name}`).join(', ');
+    const boxLabel=`${t.recap_box_lbl} ${bx.size} ${pl}`;
+    const discInfo=discount>0?` (-${Math.round(discount*100)}%)`:'';
+    const parts=[];
+    if(chosen){
+      parts.push(`${t.bx_recap_box}: ${loc(chosen.type)}${chosen.color?' – '+loc(chosen.color):''}`);
+      if(chosen.custom)parts.push(`${t.bx_recap_text}: “${chosen.text}”`);
+    }
+    const short=itemsStr.length>80?itemsStr.slice(0,80)+'…':itemsStr;
+    cart.push({id:Date.now()+i,variantKey:`choco_box_${bx.size}_${Date.now()}_${i}`,productId:'choco_box',name:`🍫 ${boxLabel}${discInfo}`,variantName:[...parts,short].join(' · '),details:[...parts,itemsStr].join(' | '),variant:`box_${bx.size}`,qty:1,price:final,originalPrice:discount>0?base+extras:null,isChocoBox:true});
+    totalAll+=final;lines.push(`${boxLabel} — ${final.toLocaleString()} DA<br><small style="opacity:.6;">${esc([...parts,itemsStr].join(' · '))}</small>`);
+  });
   fbq('track', 'AddToCart', {
     value: 0.01,
     currency: 'USD',
@@ -1467,11 +1558,10 @@ function validateCoffret(){
       { id: 'choco_box' }
     ],
   });
-  coffretBusy=true;setTimeout(()=>coffretBusy=false,1600);
   const banner=document.getElementById('choco_transfer_banner');
   banner.style.display='block';
   document.getElementById('banner_title_txt').textContent=t.banner_title_choco;
-  document.getElementById('banner_detail_txt').innerHTML=`${t.banner_detail_choco}<br><strong style="color:var(--gold2);">${boxLabel} — ${final.toLocaleString()} DA</strong><br><small style="opacity:.6;">${esc([...parts,itemsStr].join(' · '))}</small>`;
+  document.getElementById('banner_detail_txt').innerHTML=`${t.banner_detail_choco}<br><strong style="color:var(--gold2);">${lines.join('<br>')}</strong>`;
   confetti({particleCount:160,spread:130,origin:{y:.6},colors:['#c9993a','#e8c86d','#1a0a00','#27ae60']});
   showChocoToast(t.choco_added,false);
   setTimeout(()=>{closeChocoPage();updateCartUI();setTimeout(()=>document.getElementById('commande').scrollIntoView({behavior:'smooth'}),400);},1500);

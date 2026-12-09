@@ -113,5 +113,11 @@
       "label_ar": "قطعة",
       "badge_ar": "أفضل سعر"
     }
-  ]
+  ],
+  "custom_box": {
+    "enabled": true,
+    "min": 31,
+    "max": 200,
+    "discount_percent": 10
+  }
 }

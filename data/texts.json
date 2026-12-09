@@ -70,7 +70,7 @@
     "choco_h1": "Composer mon<br><em>Coffret Chocolat</em>",
     "choco_hero_p": "Sélectionnez votre format, puis choisissez vos chocolats artisanaux préférés.",
     "cp1_h2": "Choisissez votre format",
-    "cp1_p": "Chaque coffret est une expérience unique !",
+    "cp1_p": "Touchez un format pour ajouter un coffret. Vous pouvez en ajouter plusieurs.",
     "cp1_next": "Choisir mes chocolats →",
     "cp2_h2": "Choisissez vos chocolats",
     "cp2_p": "Appuyez sur + pour ajouter.",
@@ -127,7 +127,16 @@
     "bx_next": "Récap →",
     "bx_recap_box": "Boîte",
     "bx_recap_text": "Texte personnalisé",
-    "ph_address": "Coller votre localisation ici"
+    "ph_address": "Coller votre localisation ici",
+    "cz_lbl": "Autre quantité ({min} à {max} pièces)",
+    "cz_add": "Ajouter",
+    "cz_err": "Entrez un nombre entre {min} et {max}.",
+    "plan_lbl": "Vos coffrets",
+    "plan_max": "Maximum 10 coffrets.",
+    "bx_incomplete": "Coffret {n} incomplet ({c}/{s}).",
+    "bx_box_err": "Coffret {n} : {err}",
+    "next_box": "Suivant →",
+    "recap_boxes_lbl": "coffrets"
   },
   "ar": {
     "nav0": "الجديد",
@@ -200,7 +209,7 @@
     "choco_h1": "صمّم<br><em>علبة الشوكولاتة</em>",
     "choco_hero_p": "اختر حجم علبتك ثم اختر شوكولاتتك المفضلة.",
     "cp1_h2": "اختر حجم العلبة",
-    "cp1_p": "كل علبة تجربة فريدة!",
+    "cp1_p": "المس حجماً لإضافة علبة. يمكنك إضافة عدة علب.",
     "cp1_next": "اختر الشوكولاتة ←",
     "cp2_h2": "اختر شوكولاتتك",
     "cp2_p": "اضغط + لإضافة قطعة.",
@@ -257,6 +266,15 @@
     "bx_next": "الملخص ←",
     "bx_recap_box": "العلبة",
     "bx_recap_text": "نص خاص",
-    "ph_address": "الصق موقعك هنا"
+    "ph_address": "الصق موقعك هنا",
+    "cz_lbl": "كمية أخرى (من {min} إلى {max} قطعة)",
+    "cz_add": "إضافة",
+    "cz_err": "أدخل رقماً بين {min} و{max}.",
+    "plan_lbl": "علبك",
+    "plan_max": "الحد الأقصى 10 علب.",
+    "bx_incomplete": "العلبة {n} غير مكتملة ({c}/{s}).",
+    "bx_box_err": "العلبة {n}: {err}",
+    "next_box": "التالي ←",
+    "recap_boxes_lbl": "علب"
   }
 }
