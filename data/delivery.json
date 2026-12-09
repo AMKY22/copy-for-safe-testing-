@@ -4,6 +4,12 @@
     {
       "name_fr": "16 Alger",
       "name_ar": "16 الجزائر",
+      "price": 800,
+      "never_free": false,
+      "hidden": false
+    },
+    {
+      "name_fr": "Garidi 1 et 2 ",
       "price": 450,
       "never_free": false,
       "hidden": false
