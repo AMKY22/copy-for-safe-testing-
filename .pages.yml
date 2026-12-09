@@ -150,7 +150,8 @@ content:
           - { name: name_fr, label: Nom (Français), type: string, required: true }
           - { name: name_ar, label: الاسم (عربي), type: string }
           - { name: photo, label: Photo de la boîte, type: image }
-          - { name: price, label: "Supplément pour cette boîte (DA) — 0 = inclus", type: number }
+          - { name: price, label: "Prix de cette boîte (DA)", type: number }
+          - { name: custom_photo, label: "Photo exemple version personnalisée", type: image }
           - { name: sizes, label: "Tailles compatibles (6, 12...) — vide = toutes", type: number, list: true }
           - { name: no_custom_text, label: "Désactiver le texte personnalisé pour ce modèle", type: boolean }
           - { name: custom_text_price, label: "Supplément texte personnalisé (DA) — 0 = gratuit", type: number }
@@ -167,6 +168,7 @@ content:
               - { name: name_ar, label: اللون (عربي), type: string }
               - { name: swatch, label: "Code couleur pour la pastille (ex #4a0404)", type: string }
               - { name: photo, label: Photo de la boîte dans cette couleur, type: image }
+              - { name: custom_photo, label: "Photo personnalisée dans cette couleur (facultatif, sinon photo du modèle)", type: image }
 
   # ---------------- SLIDER ----------------
   - name: slides
@@ -730,6 +732,10 @@ content:
             label: "bx_recap_text"
             type: text
             description: "Texte personnalisé"
+          - name: ph_address
+            label: "ph_address"
+            type: text
+            description: "Coller votre localisation ici"
       - name: ar
         label: عربي
         type: object
@@ -1242,3 +1248,7 @@ content:
             label: "bx_recap_text"
             type: text
             description: "نص خاص"
+          - name: ph_address
+            label: "ph_address"
+            type: text
+            description: "الصق موقعك هنا"
