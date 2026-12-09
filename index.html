@@ -436,6 +436,26 @@ footer{padding:5rem 1.5rem 3.5rem;text-align:center;background:#fff;border-top:2
 #choco_transfer_banner .banner-detail{font-size:.93rem;opacity:.82;line-height:1.7;}
 #choco_transfer_banner .close-banner{position:absolute;top:12px;right:14px;background:rgba(201,153,58,.12);border:none;color:var(--gold2);cursor:pointer;width:34px;height:34px;border-radius:50%;font-size:1rem;display:flex;align-items:center;justify-content:center;}
 [dir="rtl"] #choco_transfer_banner .close-banner{right:auto;left:14px;}
+
+/* ══ BOX CHOOSER ══ */
+.bx-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;max-width:740px;margin:0 auto 1.5rem;}
+@media(min-width:680px){.bx-grid{grid-template-columns:repeat(3,1fr);}}
+.bx-card{background:linear-gradient(175deg,rgba(59,26,8,.82),rgba(20,8,0,.95));border:2px solid rgba(201,153,58,.18);border-radius:18px;overflow:hidden;cursor:pointer;color:var(--parchment);font:inherit;text-align:center;display:flex;flex-direction:column;}
+.bx-card.selected{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,153,58,.3);}
+.bx-photo{width:100%;height:150px;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:3rem;background:rgba(201,153,58,.08);}
+.bx-name{font-weight:700;padding:.6rem .5rem .1rem;}
+.bx-price{color:var(--gold);font-size:.85rem;font-weight:700;padding-bottom:.6rem;min-height:1.6rem;}
+.bx-options{max-width:620px;margin:0 auto;background:rgba(59,26,8,.55);border:1.5px solid rgba(201,153,58,.28);border-radius:18px;padding:1.3rem;color:var(--parchment);}
+.bx-preview{width:100%;max-height:300px;object-fit:contain;border-radius:12px;margin-bottom:1rem;}
+.bx-label{display:block;color:var(--gold2);font-weight:700;margin-bottom:.6rem;}
+.bx-colors{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.2rem;}
+.bx-color{display:flex;align-items:center;gap:8px;padding:8px 14px;min-height:44px;border-radius:50px;border:2px solid rgba(201,153,58,.28);background:transparent;color:var(--parchment);font:inherit;font-size:.85rem;cursor:pointer;}
+.bx-color.selected{border-color:var(--gold);background:rgba(201,153,58,.18);}
+.bx-dot{width:20px;height:20px;border-radius:50%;border:1px solid rgba(255,255,255,.5);}
+.bx-check{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px;font-weight:700;}
+.bx-check input{-webkit-appearance:auto;appearance:auto;width:22px;height:22px;min-height:0;padding:0;accent-color:var(--gold);flex-shrink:0;}
+.bx-text-wrap{margin-top:.8rem;}
+.bx-actions{display:flex;justify-content:center;gap:10px;margin-top:1.5rem;flex-wrap:wrap;}
 </style>
 <!-- Meta Pixel / Dataset base code -->
 <script>
@@ -590,7 +610,7 @@ document.addEventListener('click', function(e){
           <div class="form-row double">
             <div class="form-group">
               <label data-key="lbl_wilaya">Wilaya *</label>
-              <select id="f_wilaya" required onchange="updateCartUI()">
+              <select id="f_wilaya">
                 <option value="" data-key="sel_wilaya_ph">-- Sélectionner --</option>
               </select>
             </div>
@@ -599,9 +619,7 @@ document.addEventListener('click', function(e){
               <input type="text" id="f_address" placeholder="Rue, Quartier, N°...">
             </div>
           </div>
-          <div style="background:rgba(74,4,4,.06);border-left:3px solid var(--gold);padding:12px 16px;border-radius:0 10px 10px 0;font-size:.88rem;color:var(--ink);line-height:1.7;" data-key="shipping_info">
-            🚚 <strong>Alger :</strong> 800 DA · <strong>Gratuit dès 5 000 DA</strong>
-          </div>
+          <div id="shipping_info_box" style="background:rgba(74,4,4,.06);border-left:3px solid var(--gold);padding:12px 16px;border-radius:0 10px 10px 0;font-size:.88rem;color:var(--ink);line-height:1.7;"></div>
         </div>
 
         <div id="section_retrait" style="display:none;">
@@ -769,7 +787,9 @@ document.addEventListener('click', function(e){
     <div class="c-step-connector" id="csconn1"></div>
     <div class="c-step-item" id="csi2"><div class="c-step-circle" id="csc2">2</div><span class="c-step-label" data-key="cs2_lbl">Chocolats</span></div>
     <div class="c-step-connector" id="csconn2"></div>
-    <div class="c-step-item" id="csi3"><div class="c-step-circle" id="csc3">3</div><span class="c-step-label" data-key="cs3_lbl">Récap</span></div>
+    <div class="c-step-item" id="csi3"><div class="c-step-circle" id="csc3">3</div><span class="c-step-label" data-key="cs_box_lbl">Boîte</span></div>
+    <div class="c-step-connector" id="csconn3"></div>
+    <div class="c-step-item" id="csi4"><div class="c-step-circle" id="csc4">4</div><span class="c-step-label" data-key="cs3_lbl">Récap</span></div>
   </div>
 </div>
 <div class="choco-hero-strip">
@@ -790,6 +810,16 @@ document.addEventListener('click', function(e){
     <p class="c-err-msg" id="c_err2"></p>
   </div>
   <div class="c-panel" id="cpanel3">
+    <div class="c-panel-title"><h2 data-key="bx_h2">Choisissez votre boîte</h2><p data-key="bx_p"></p></div>
+    <div class="bx-grid" id="bx_grid"></div>
+    <div class="bx-options" id="bx_options" style="display:none;"></div>
+    <p class="c-err-msg" id="c_err3"></p>
+    <div class="bx-actions">
+      <button class="c-cnt-back" onclick="chocoGoToStep(2)" data-key="bx_back">← Chocolats</button>
+      <button class="c-cnt-next" onclick="chocoGoToStep(4)" data-key="bx_next">Récap →</button>
+    </div>
+  </div>
+  <div class="c-panel" id="cpanel4">
     <div class="c-panel-title"><h2 data-key="cp3_h2">Votre Coffret</h2><p data-key="cp3_p">Vérifiez votre sélection avant de valider.</p></div>
     <div class="recap-box">
       <h3 id="recap_title">🍫 Coffret</h3>
@@ -835,17 +865,15 @@ document.addEventListener('click', function(e){
 
 <script>
 /* DATA — loaded from /data/*.json at start-up (edit them via the CMS, not here) */
-let TRANS={}, WILAYAS=[], CATALOG=[], CHOCO_DATA={fr:{},ar:{}}, SETTINGS={}, SLIDES=[], TRUST={fr:[],ar:[]};
-const DATA_FILES=['settings','texts','trust','slides','products','chocolates'];
+let TRANS={}, DELIVERY={zones:[]}, BOXES={types:[]}, CATALOG=[], CHOCO_DATA={fr:{},ar:{}}, SETTINGS={}, SLIDES=[], TRUST={fr:[],ar:[]};
+const DATA_FILES=['settings','texts','trust','slides','products','chocolates','delivery','boxes'];
 function fmtNum(n,lang){const s=String(n);return lang==='ar'?s:s.replace(/\B(?=(\d{3})+(?!\d))/g,' ');}
 function fillTpl(str,lang){
   return String(str).replace(/\{(\w+)\}/g,(m,k)=>{
     switch(k){
       case 'phone':return SETTINGS.phone_display;
       case 'store_area':return SETTINGS['store_area_'+lang]||SETTINGS.store_area_fr||'';
-      case 'delivery_fee_alger':return fmtNum(SETTINGS.delivery_fee_alger,lang);
-      case 'delivery_fee_other':return fmtNum(SETTINGS.delivery_fee_other,lang);
-      case 'free_delivery_threshold':return fmtNum(SETTINGS.free_delivery_threshold,lang);
+      case 'free_delivery_threshold':return fmtNum(DELIVERY.free_delivery_threshold||0,lang);
       default:return m;
     }
   });
@@ -853,7 +881,7 @@ function fillTpl(str,lang){
 async function loadData(){
   const res=await Promise.all(DATA_FILES.map(f=>fetch('data/'+f+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(f+'.json: HTTP '+r.status);return r.json();})));
   const d={};DATA_FILES.forEach((f,i)=>d[f]=res[i]);
-  SETTINGS=d.settings;WILAYAS=SETTINGS.wilayas||[];
+  SETTINGS=d.settings;DELIVERY=d.delivery;BOXES=d.boxes;
   TRANS={};
   ['fr','ar'].forEach(l=>{TRANS[l]={};Object.entries(d.texts[l]).forEach(([k,v])=>{TRANS[l][k]=typeof v==='string'?fillTpl(v,l):v;});});
   TRUST=d.trust;SLIDES=d.slides.slides;CATALOG=d.products.products;
@@ -886,13 +914,14 @@ function renderSlider(){
 /* STATE */
 let currentLang='fr', cart=[], currentSel={product:null,variantIndex:0,qty:5};
 let chocoStep=1, selectedBoxSize=null, chocoQuantities={};
+let boxSel={type:null,color:null,custom:false,text:''};
 let sliderIndex=0, sliderTimer=null;
 let deliveryMode='livraison';
-let lastTotalFinal=0;
+let lastTotalFinal=0, lastShipping=0;
 
 /* INIT */
 function startApp(){
-  populateWilayas();
+  populateZones();
   renderSlider();
   renderProducts();
   setupEvents();
@@ -964,14 +993,14 @@ function toggleLang(){
   const lbl=isAr?'Français':'العربية';
   document.getElementById('lang_btn').textContent=lbl;
   document.getElementById('choco_lang_btn').textContent=lbl;
-  renderProducts();renderBoxSizes();renderChocoCards();renderTrustBar();
+  renderProducts();renderBoxSizes();renderChocoCards();renderTrustBar();populateZones();renderBoxStep();
   applyTranslations();updateSliderText();updateCartUI();
-  if(chocoStep===3)renderRecap();
+  if(chocoStep===4)renderRecap();
 }
 function openChocoPage(){
   document.getElementById('page_main').classList.remove('active');
   document.getElementById('page_choco').classList.add('active');
-  chocoStep=1;selectedBoxSize=null;chocoQuantities={};
+  chocoStep=1;selectedBoxSize=null;chocoQuantities={};resetBoxSel();
   renderBoxSizes();renderChocoCards();chocoGoToStep(1);
   window.scrollTo(0,0);
 }
@@ -981,9 +1010,94 @@ function closeChocoPage(){
   window.scrollTo(0,0);
 }
 function scrollToAnchor(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});}
-function populateWilayas(){
-  const sel=document.getElementById('f_wilaya');if(!sel)return;
-  WILAYAS.forEach(w=>{const o=document.createElement('option');o.value=w;o.textContent=w;sel.appendChild(o);});
+/* HELPERS */
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function loc(o,l=currentLang){return (o&&(o['name_'+l]||o.name_fr||o.name_ar))||'';}
+function money(v){return Math.max(0,Number(v)||0);}
+
+/* DELIVERY ZONES — edited in data/delivery.json */
+function getZones(){return (DELIVERY.zones||[]).filter(z=>z&&!z.hidden&&loc(z));}
+function getSelectedZone(){const v=document.getElementById('f_wilaya').value;return v===''?null:getZones()[Number(v)]||null;}
+function populateZones(){
+  const sel=document.getElementById('f_wilaya'),zones=getZones();
+  const keep=zones.length===1?'0':sel.value;
+  while(sel.options.length>1)sel.remove(1);
+  zones.forEach((z,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=`${loc(z)} — ${money(z.price)} DA`;sel.appendChild(o);});
+  sel.value=keep;
+}
+function isFreeDelivery(zone,subtotal){const min=money(DELIVERY.free_delivery_threshold);return !zone.never_free&&min>0&&subtotal>=min;}
+function renderShippingInfo(zone){
+  const t=TRANS[currentLang],box=document.getElementById('shipping_info_box');
+  if(!zone){box.textContent=t.shipping_choose;return;}
+  let html=t.shipping_info.replace('{zone}',()=>esc(loc(zone))).replace('{fee}',()=>fmtNum(money(zone.price),currentLang));
+  if(!zone.never_free&&money(DELIVERY.free_delivery_threshold)>0)html+=' · '+t.shipping_free_from;
+  box.innerHTML=html;
+}
+
+/* BOX CHOOSER — edited in data/boxes.json */
+function resetBoxSel(){boxSel={type:null,color:null,custom:false,text:''};}
+function getBoxTypes(){
+  return (BOXES.types||[]).filter(b=>{
+    if(!b||b.hidden||!loc(b))return false;
+    const sizes=(b.sizes||[]).map(Number).filter(Boolean);
+    return !sizes.length||!selectedBoxSize||sizes.includes(selectedBoxSize);
+  });
+}
+function getColors(b){return ((b&&b.colors)||[]).filter(c=>c&&loc(c));}
+function getChosenBox(){
+  const type=boxSel.type===null?null:getBoxTypes()[boxSel.type]||null;
+  if(!type)return null;
+  const color=boxSel.color===null?null:getColors(type)[boxSel.color]||null;
+  const custom=!type.no_custom_text&&boxSel.custom;
+  return {type,color,custom,text:custom?boxSel.text.trim():'',price:money(type.price),customPrice:custom?money(type.custom_text_price):0};
+}
+function boxError(){
+  const t=TRANS[currentLang];
+  if(!getBoxTypes().length)return '';
+  const c=getChosenBox();
+  if(!c)return t.bx_pick_type;
+  if(getColors(c.type).length&&!c.color)return t.bx_pick_color;
+  if(c.custom&&!c.text)return t.bx_need_text;
+  return '';
+}
+function photoHtml(src,alt,cls){return src?`<img class="${cls}" src="${esc(src)}" alt="${esc(alt)}">`:'';}
+function renderBoxStep(){
+  const t=TRANS[currentLang],types=getBoxTypes();
+  document.getElementById('bx_grid').innerHTML=types.map((b,i)=>{
+    const photo=b.photo||(getColors(b).find(c=>c.photo)||{}).photo;
+    return `<button type="button" class="bx-card${boxSel.type===i?' selected':''}" onclick="pickBoxType(${i})">${photo?photoHtml(photo,loc(b),'bx-photo'):'<span class="bx-photo">🎁</span>'}<span class="bx-name">${esc(loc(b))}</span><span class="bx-price">${money(b.price)?`+${money(b.price)} DA`:''}</span></button>`;
+  }).join('');
+  const opts=document.getElementById('bx_options'),type=boxSel.type===null?null:types[boxSel.type];
+  if(!type){opts.style.display='none';opts.innerHTML='';return;}
+  const colors=getColors(type),color=boxSel.color===null?null:colors[boxSel.color];
+  let html=photoHtml((color&&color.photo)||type.photo,loc(type),'bx-preview');
+  if(colors.length){
+    html+=`<span class="bx-label">${t.bx_color_lbl}</span><div class="bx-colors">${colors.map((c,i)=>{
+      const hex=/^#[0-9a-f]{3,8}$/i.test(String(c.swatch||'').trim())?String(c.swatch).trim():'';
+      return `<button type="button" class="bx-color${boxSel.color===i?' selected':''}" onclick="pickBoxColor(${i})">${hex?`<span class="bx-dot" style="background:${hex}"></span>`:''}${esc(loc(c))}</button>`;
+    }).join('')}</div>`;
+  }
+  if(!type.no_custom_text){
+    const extra=money(type.custom_text_price);
+    html+=`<label class="bx-check"><input type="checkbox" id="bx_custom" ${boxSel.custom?'checked':''} onchange="toggleCustom(this.checked)"><span>${t.bx_custom_lbl}${extra?` (+${extra} DA)`:''}</span></label>`;
+    if(boxSel.custom)html+=`<div class="bx-text-wrap"><label class="bx-label" for="bx_text">${t.bx_text_lbl}</label><input type="text" id="bx_text" maxlength="${money(BOXES.custom_text_max)||40}" placeholder="${esc(t.bx_text_ph)}" value="${esc(boxSel.text)}" oninput="boxSel.text=this.value;document.getElementById('c_err3').style.display='none'"></div>`;
+  }
+  opts.innerHTML=html;opts.style.display=html?'block':'none';
+}
+function pickBoxType(i){
+  if(boxSel.type!==i){boxSel.type=i;boxSel.color=getColors(getBoxTypes()[i]).length===1?0:null;}
+  document.getElementById('c_err3').style.display='none';renderBoxStep();
+}
+function pickBoxColor(i){boxSel.color=i;document.getElementById('c_err3').style.display='none';renderBoxStep();}
+function toggleCustom(on){boxSel.custom=on;document.getElementById('c_err3').style.display='none';renderBoxStep();if(on)document.getElementById('bx_text')?.focus();}
+function getCoffretPricing(){
+  const data=CHOCO_DATA[currentLang];
+  const items=data.chocolates.filter(c=>(chocoQuantities[c.id]||0)>0);
+  const base=items.reduce((s,c)=>s+chocoQuantities[c.id]*c.price_per,0);
+  const discount=getBoxDiscount(),savings=Math.round(base*discount);
+  const chosen=getChosenBox();
+  const extras=chosen?chosen.price+chosen.customPrice:0;
+  return {items,base,discount,savings,chosen,extras,final:base-savings+extras};
 }
 
 /* PRODUCTS */
@@ -1007,7 +1121,7 @@ function renderProducts(){
     return `<div class="product-card reveal" style="transition-delay:${delay}s" onclick="openProduct('${p.id}')">
       ${badge}
       <div class="pc-img-wrap">
-        <img src="${p.variants[0].img}" class="pc-img" alt="${p[currentLang]||p.fr}" onerror="this.src='https://via.placeholder.com/600x400/4a0404/c9993a?text=MyZina'">
+        <img src="${p.variants[0].img}" class="pc-img" alt="${p[currentLang]||p.fr}">
         <div class="pc-img-overlay"></div>
         <div class="pc-quick-view">${t.quick_view}</div>
       </div>
@@ -1021,7 +1135,7 @@ function renderProducts(){
   }).join('');
   html+=`<div class="choco-promo-card reveal" onclick="openChocoPage()">
     <span class="choco-promo-new">${t.choco_promo_new}</span>
-    <div class="choco-promo-img"><img src="https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Firefly_Gemini%20Flash_generer%20photo%20affiche%20bniwen%20sans%20ecritures%20230901.png" alt="Chocolats" onerror="this.src='https://via.placeholder.com/600x400/1a0a00/c9993a?text=Chocolats'"></div>
+    <div class="choco-promo-img"><img src="https://raw.githubusercontent.com/AMKY22/MYZINA/refs/heads/main/Firefly_Gemini%20Flash_generer%20photo%20affiche%20bniwen%20sans%20ecritures%20230901.png" alt="Chocolats"></div>
     <div class="choco-promo-info"><h4>${t.choco_promo_title}</h4><p>${t.choco_promo_sub}</p><div class="choco-promo-cta">${t.choco_promo_cta}</div></div>
   </div>`;
   grid.innerHTML=html;
@@ -1128,6 +1242,7 @@ function updateCartUI(){
   const t=TRANS[currentLang];
   const list=document.getElementById('summary_items_list');
   let subtotal=0,pieces=0,cartText='';
+  const zone=getSelectedZone();
   if(cart.length===0){
     list.innerHTML=`<p class="summary-empty">${t.cart_empty}</p>`;
     document.getElementById('cart_bar').classList.remove('active');
@@ -1135,26 +1250,24 @@ function updateCartUI(){
     document.getElementById('cart_bar').classList.add('active');
     list.innerHTML=cart.map(item=>{
       const base=item.price*item.qty;subtotal+=base;pieces+=item.qty;
-      cartText+=`${item.qty}x ${item.name} (${item.variantName}) - ${base} DA\n`;
-      return `<div class="summary-item"><span style="flex:1;">${item.qty}× ${item.name}<br><small style="opacity:.55;font-size:.82em;">${item.variantName}</small></span><span style="white-space:nowrap;font-family:'Josefin Sans',sans-serif;">${base.toLocaleString()} DA <button type="button" onclick="removeItem(${item.id})" style="color:#e74c3c;font-weight:bold;margin-${currentLang==='ar'?'right':'left'}:7px;cursor:pointer;font-size:1.1rem;background:none;border:none;vertical-align:middle;">✕</button></span></div>`;
+      cartText+=`${item.qty}x ${item.name} (${item.details||item.variantName}) - ${base} DA\n`;
+      return `<div class="summary-item"><span style="flex:1;">${item.qty}× ${esc(item.name)}<br><small style="opacity:.55;font-size:.82em;">${esc(item.variantName)}</small></span><span style="white-space:nowrap;font-family:'Josefin Sans',sans-serif;">${base.toLocaleString()} DA <button type="button" onclick="removeItem(${item.id})" style="color:#e74c3c;font-weight:bold;margin-${currentLang==='ar'?'right':'left'}:7px;cursor:pointer;font-size:1.1rem;background:none;border:none;vertical-align:middle;">✕</button></span></div>`;
     }).join('');
   }
-  const wilaya=document.getElementById('f_wilaya').value;
   let shipping=0;
-  if(deliveryMode==='livraison'&&subtotal>0){
-    if(subtotal>=SETTINGS.free_delivery_threshold)shipping=0;
-    else shipping=wilaya.includes('16 Alger')?SETTINGS.delivery_fee_alger:SETTINGS.delivery_fee_other;
-  }
+  if(deliveryMode==='livraison'&&subtotal>0&&zone&&!isFreeDelivery(zone,subtotal))shipping=money(zone.price);
+  renderShippingInfo(zone);
   const total=Math.round(subtotal+shipping);
   setTxt('cart_count',pieces);
   setTxt('cart_total',Math.round(subtotal).toLocaleString());
   setTxt('sum_subtotal',`${Math.round(subtotal).toLocaleString()} DA`);
   document.getElementById('sum_discount_row').style.display='none';
-  setTxt('sum_shipping',deliveryMode==='retrait'?'0 DA':`${shipping} DA`);
+  setTxt('sum_shipping',deliveryMode==='retrait'?'0 DA':(!zone&&subtotal>0?'—':`${shipping.toLocaleString()} DA`));
   setTxt('sum_total_final',`${total.toLocaleString()} DA`);
   document.getElementById('hidden_cart_data').value=cartText;
   document.getElementById('hidden_total_val').value=`${total} DA`;
   lastTotalFinal=total;
+  lastShipping=shipping;
 }
 
 function selectDelivery(mode){
@@ -1179,11 +1292,22 @@ async function handleOrder(e){
   e.preventDefault();
   const t=TRANS[currentLang];
   if(cart.length===0){alert(t.cart_empty_alert);return;}
+  const zone=getSelectedZone(),address=document.getElementById('f_address').value.trim();
+  if(deliveryMode==='livraison'&&((getZones().length&&!zone)||!address)){
+    document.getElementById('form_msg').innerHTML=`<span style="color:#c0392b;">${t.zone_required}</span>`;
+    document.getElementById(zone||!getZones().length?'f_address':'f_wilaya').focus();return;
+  }
+  updateCartUI();
   const btn=document.getElementById('submit_btn'),btxt=document.getElementById('btn_text'),spin=document.getElementById('form_spinner'),msg=document.getElementById('form_msg');
   btn.disabled=true;btxt.textContent=t.btn_processing;spin.style.display='block';msg.innerHTML='';
   try{
     const fd=new FormData(e.target);
     fd.set('Mode_Livraison',deliveryMode==='livraison'?'Livraison à domicile':'Retrait en boutique');
+    if(deliveryMode==='livraison'){
+      fd.set('Zone_Livraison',zone?loc(zone,'fr'):'');
+      fd.set('Adresse',address);
+      fd.set('Frais_Livraison',`${lastShipping} DA`);
+    }
     const r=await fetch('https://formspree.io/f/xdaywjej',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(Object.fromEntries(fd.entries()))});
     if(r.ok){
       fbq('track', 'Lead', {
@@ -1192,7 +1316,9 @@ async function handleOrder(e){
       });
       confetti({particleCount:180,spread:130,origin:{y:.5},colors:['#c9993a','#e8c86d','#fff','#4a0404','#27ae60']});
       msg.innerHTML=`<span style="color:var(--burg);">${t.msg_ok}</span>`;
-      cart=[];updateCartUI();e.target.reset();
+      cart=[];e.target.reset();
+      document.getElementById('f_address').value='';document.getElementById('f_wilaya').value='';
+      populateZones();updateCartUI();
       document.getElementById('choco_transfer_banner').style.display='none';
       setTimeout(()=>{msg.innerHTML='';},9000);
     }else throw new Error('fail');
@@ -1208,23 +1334,33 @@ function chocoGoToStep(step){
   const t=TRANS[currentLang];
   if(step>1&&!selectedBoxSize){document.getElementById('c_err1').style.display='block';return;}
   document.getElementById('c_err1').style.display='none';
+  const hasBoxes=getBoxTypes().length>0;
   if(step>2){
-    const total=getChocoTotal();
-    if(total!==selectedBoxSize){
-      const e=document.getElementById('c_err2');
+    const e=document.getElementById('c_err2');
+    if(getChocoTotal()!==selectedBoxSize){
       e.textContent=currentLang==='fr'?`Le total doit être exactement de ${selectedBoxSize} pièces.`:`يجب أن يكون الإجمالي ${selectedBoxSize} قطعة بالضبط.`;
       e.style.display='block';return;
     }
-    document.getElementById('c_err2').style.display='none';renderRecap();
+    e.style.display='none';
+  }
+  if(step===3&&!hasBoxes)step=4;
+  document.getElementById('c_err3').style.display='none';
+  if(step===3)renderBoxStep();
+  if(step===4){
+    const err=boxError();
+    if(err){const e=document.getElementById('c_err3');e.textContent=err;e.style.display='block';return;}
+    renderRecap();
   }
   chocoStep=step;
-  ['cpanel1','cpanel2','cpanel3'].forEach((id,i)=>document.getElementById(id).classList.toggle('active',i+1===step));
-  [1,2,3].forEach(i=>{
+  [1,2,3,4].forEach(i=>{
+    document.getElementById('cpanel'+i).classList.toggle('active',i===step);
     document.getElementById('csi'+i).classList.toggle('active',i===step);
     document.getElementById('csi'+i).classList.toggle('done',i<step);
-    document.getElementById('csc'+i).textContent=i<step?'✓':i;
+    document.getElementById('csc'+i).textContent=i<step?'✓':(!hasBoxes&&i===4?3:i);
   });
-  [1,2].forEach(i=>document.getElementById('csconn'+i)?.classList.toggle('done',i<step));
+  [1,2,3].forEach(i=>document.getElementById('csconn'+i)?.classList.toggle('done',i<step));
+  document.getElementById('csi3').style.display=hasBoxes?'':'none';
+  document.getElementById('csconn3').style.display=hasBoxes?'':'none';
   document.getElementById('c_counter').style.display=step===2?'grid':'none';
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -1233,7 +1369,7 @@ function renderBoxSizes(){
   document.getElementById('box_grid_container').innerHTML=data.box_sizes.map(b=>`<div class="box-card${selectedBoxSize===b.size?' selected':''}" onclick="selectBox(${b.size})">${b.badge?`<span class="box-badge">${b.badge}</span>`:''}<span class="box-check">✓</span><div class="box-num">${b.size}</div><div class="box-label">${b.label}</div>${b.discount>0?`<div class="box-discount-pill">-${Math.round(b.discount*100)}%</div>`:''}</div>`).join('');
 }
 function selectBox(size){
-  selectedBoxSize=size;chocoQuantities={};
+  selectedBoxSize=size;chocoQuantities={};resetBoxSel();
   renderBoxSizes();renderChocoCards();updateCounter();
   const data=CHOCO_DATA[currentLang];const box=data.box_sizes.find(b=>b.size===size);
   showChocoToast(`${TRANS[currentLang].recap_box_lbl} ${size} ${box.label}!`,false);
@@ -1243,7 +1379,7 @@ function renderChocoCards(){
   document.getElementById('choco_grid').innerHTML=data.chocolates.map(c=>{
     const qty=chocoQuantities[c.id]||0;
     return `<div class="cc-card${qty>0?' selected':''}" id="cccard_${c.id}">
-      <div class="cc-img-wrap"><img class="cc-img" src="${c.img}" alt="${c.name}" onerror="this.src='https://via.placeholder.com/400x300/3b1a08/c9993a?text=🍫'"><div class="cc-tick">✓</div></div>
+      <div class="cc-img-wrap"><img class="cc-img" src="${c.img}" alt="${c.name}"><div class="cc-tick">✓</div></div>
       <div class="cc-body"><div class="cc-name">${c.name}</div><div class="cc-desc">${c.desc}</div><div class="cc-price">${c.price_per} DA / ${currentLang==='fr'?'pièce':'قطعة'}</div></div>
       <div class="cc-qty">
         <button class="cc-btn" id="ccminus_${c.id}" onclick="ccChange('${c.id}',-1)"${qty===0?' disabled':''}>−</button>
@@ -1284,27 +1420,38 @@ function updateCounter(){
 }
 function renderRecap(){
   const data=CHOCO_DATA[currentLang];const t=TRANS[currentLang];
-  const items=data.chocolates.filter(c=>(chocoQuantities[c.id]||0)>0);
-  let baseTotal=0;
+  const {items,base,discount,savings,chosen,extras,final}=getCoffretPricing();
   const box=selectedBoxSize?data.box_sizes.find(b=>b.size===selectedBoxSize):null;
   document.getElementById('recap_title').textContent=`🍫 ${t.recap_box_lbl} ${selectedBoxSize} ${box?box.label:''}`;
-  document.getElementById('recap_list').innerHTML=items.map(c=>{const qty=chocoQuantities[c.id],sub=qty*c.price_per;baseTotal+=sub;return`<div class="recap-item"><img class="recap-thumb" src="${c.img}" alt="${c.name}" onerror="this.src='https://via.placeholder.com/50x50/3b1a08/c9993a?text=M'"><div class="recap-info"><div class="recap-name">${c.name}</div><div class="recap-qty">${qty} × ${c.price_per} DA</div></div><div class="recap-sub-total">${(qty*c.price_per).toLocaleString()} DA</div></div>`;}).join('');
-  const discount=getBoxDiscount(),savings=Math.round(baseTotal*discount),final=baseTotal-savings;
+  let html=items.map(c=>{const qty=chocoQuantities[c.id];return`<div class="recap-item"><img class="recap-thumb" src="${c.img}" alt="${c.name}"><div class="recap-info"><div class="recap-name">${c.name}</div><div class="recap-qty">${qty} × ${c.price_per} DA</div></div><div class="recap-sub-total">${(qty*c.price_per).toLocaleString()} DA</div></div>`;}).join('');
+  if(chosen){
+    const photo=(chosen.color&&chosen.color.photo)||chosen.type.photo;
+    html+=`<div class="recap-item">${photo?photoHtml(photo,loc(chosen.type),'recap-thumb'):'<span class="recap-thumb" style="display:flex;align-items:center;justify-content:center;">🎁</span>'}<div class="recap-info"><div class="recap-name">${t.bx_recap_box} : ${esc(loc(chosen.type))}</div><div class="recap-qty">${chosen.color?esc(loc(chosen.color)):''}</div></div><div class="recap-sub-total">${chosen.price?`${chosen.price.toLocaleString()} DA`:''}</div></div>`;
+    if(chosen.custom)html+=`<div class="recap-item"><span class="recap-thumb" style="display:flex;align-items:center;justify-content:center;">✍️</span><div class="recap-info"><div class="recap-name">${t.bx_recap_text}</div><div class="recap-qty" style="overflow-wrap:anywhere;">“${esc(chosen.text)}”</div></div><div class="recap-sub-total">${chosen.customPrice?`${chosen.customPrice.toLocaleString()} DA`:''}</div></div>`;
+  }
+  document.getElementById('recap_list').innerHTML=html;
   document.getElementById('recap_orig_wrap').style.display=discount>0?'block':'none';
-  if(discount>0){document.getElementById('recap_orig_val').textContent=`${baseTotal.toLocaleString()} DA`;document.getElementById('recap_disc_row').style.display='flex';document.getElementById('recap_disc_lbl').textContent=`🎉 -${Math.round(discount*100)}%`;document.getElementById('recap_disc_amt').textContent=`-${savings.toLocaleString()} DA`;}
+  if(discount>0){document.getElementById('recap_orig_val').textContent=`${(base+extras).toLocaleString()} DA`;document.getElementById('recap_disc_row').style.display='flex';document.getElementById('recap_disc_lbl').textContent=`🎉 -${Math.round(discount*100)}%`;document.getElementById('recap_disc_amt').textContent=`-${savings.toLocaleString()} DA`;}
   else document.getElementById('recap_disc_row').style.display='none';
   document.getElementById('recap_total_val').textContent=`${final.toLocaleString()} DA`;
 }
+let coffretBusy=false;
 function validateCoffret(){
+  if(coffretBusy)return;
+  if(boxError()){chocoGoToStep(3);return;}
   const data=CHOCO_DATA[currentLang];const t=TRANS[currentLang];
-  const items=data.chocolates.filter(c=>(chocoQuantities[c.id]||0)>0);
-  const baseTotal=items.reduce((s,c)=>s+(chocoQuantities[c.id]*c.price_per),0);
-  const discount=getBoxDiscount(),savings=Math.round(baseTotal*discount),priceTotal=baseTotal-savings;
+  const {items,base,discount,chosen,extras,final}=getCoffretPricing();
   const itemsStr=items.map(c=>`${chocoQuantities[c.id]}x ${c.name}`).join(', ');
   const box=selectedBoxSize?data.box_sizes.find(b=>b.size===selectedBoxSize):null;
   const boxLabel=`${t.recap_box_lbl} ${selectedBoxSize} ${box?box.label:''}`;
   const discInfo=discount>0?` (-${Math.round(discount*100)}%)`:'';
-  cart.push({id:Date.now(),variantKey:`choco_box_${selectedBoxSize}_${Date.now()}`,productId:'choco_box',name:`🍫 ${boxLabel}${discInfo}`,variantName:itemsStr.length>80?itemsStr.slice(0,80)+'…':itemsStr,variant:`box_${selectedBoxSize}`,qty:1,price:priceTotal,originalPrice:discount>0?baseTotal:null,isChocoBox:true});
+  const parts=[];
+  if(chosen){
+    parts.push(`${t.bx_recap_box}: ${loc(chosen.type)}${chosen.color?' – '+loc(chosen.color):''}`);
+    if(chosen.custom)parts.push(`${t.bx_recap_text}: “${chosen.text}”`);
+  }
+  const short=itemsStr.length>80?itemsStr.slice(0,80)+'…':itemsStr;
+  cart.push({id:Date.now(),variantKey:`choco_box_${selectedBoxSize}_${Date.now()}`,productId:'choco_box',name:`🍫 ${boxLabel}${discInfo}`,variantName:[...parts,short].join(' · '),details:[...parts,itemsStr].join(' | '),variant:`box_${selectedBoxSize}`,qty:1,price:final,originalPrice:discount>0?base+extras:null,isChocoBox:true});
   fbq('track', 'AddToCart', {
     value: 0.01,
     currency: 'USD',
@@ -1312,12 +1459,11 @@ function validateCoffret(){
       { id: 'choco_box' }
     ],
   });
+  coffretBusy=true;setTimeout(()=>coffretBusy=false,1600);
   const banner=document.getElementById('choco_transfer_banner');
   banner.style.display='block';
   document.getElementById('banner_title_txt').textContent=t.banner_title_choco;
-  document.getElementById('banner_detail_txt').innerHTML=`${t.banner_detail_choco}<br><strong style="color:var(--gold2);">${boxLabel} — ${priceTotal.toLocaleString()} DA</strong><br><small style="opacity:.6;">${itemsStr}</small>`;
-  const ta=document.getElementById('f_message');
-  ta.value=`🍫 ${boxLabel}\n${itemsStr}\nTotal: ${priceTotal.toLocaleString()} DA\n\n`+ta.value;
+  document.getElementById('banner_detail_txt').innerHTML=`${t.banner_detail_choco}<br><strong style="color:var(--gold2);">${boxLabel} — ${final.toLocaleString()} DA</strong><br><small style="opacity:.6;">${esc([...parts,itemsStr].join(' · '))}</small>`;
   confetti({particleCount:160,spread:130,origin:{y:.6},colors:['#c9993a','#e8c86d','#1a0a00','#27ae60']});
   showChocoToast(t.choco_added,false);
   setTimeout(()=>{closeChocoPage();updateCartUI();setTimeout(()=>document.getElementById('commande').scrollIntoView({behavior:'smooth'}),400);},1500);
@@ -1332,7 +1478,11 @@ function spawnParticle(id){
 function showChocoToast(msg,isError=false){
   const t=document.getElementById('choco_toast');t.textContent=msg;t.classList.toggle('error',isError);t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),3000);
 }
-document.addEventListener('error',e=>{if(e.target.tagName==='IMG'){e.target.onerror=null;e.target.src='https://via.placeholder.com/600x400/4a0404/c9993a?text=MyZina';}},true);
+document.addEventListener('error',e=>{
+  const img=e.target;if(img.tagName!=='IMG'||img.dataset.fallback)return;
+  img.dataset.fallback='1';img.onerror=null;
+  img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><rect width="600" height="400" fill="#4a0404"/><text x="300" y="212" fill="#c9993a" font-size="42" text-anchor="middle" font-family="serif">MyZina</text></svg>');
+},true);
 </script>
 </body>
 </html>

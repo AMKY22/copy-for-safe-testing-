@@ -8,12 +8,6 @@
   "address_ar": "المرادية، الجزائر",
   "store_area_fr": "El Mouradia, Alger",
   "store_area_ar": "المرادية، الجزائر",
-  "delivery_fee_alger": 450,
-  "delivery_fee_other": 800,
-  "free_delivery_threshold": 5000,
-  "wilayas": [
-    "16 Alger"
-  ],
   "logo_header": "images/logo-header.png",
   "logo_footer": "images/logo-footer.png",
   "logo_choco": "images/logo-choco.png"

@@ -1,0 +1,53 @@
+{
+  "custom_text_max": 40,
+  "types": [
+    {
+      "name_fr": "Boîte A",
+      "name_ar": "العلبة أ",
+      "photo": "",
+      "price": 0,
+      "sizes": [],
+      "no_custom_text": false,
+      "custom_text_price": 0,
+      "hidden": false,
+      "colors": [
+        {
+          "name_fr": "Bordeaux",
+          "name_ar": "خمري",
+          "swatch": "#4a0404",
+          "photo": ""
+        },
+        {
+          "name_fr": "Doré",
+          "name_ar": "ذهبي",
+          "swatch": "#c9993a",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "name_fr": "Boîte B",
+      "name_ar": "العلبة ب",
+      "photo": "",
+      "price": 0,
+      "sizes": [],
+      "no_custom_text": false,
+      "custom_text_price": 0,
+      "hidden": false,
+      "colors": [
+        {
+          "name_fr": "Blanc",
+          "name_ar": "أبيض",
+          "swatch": "#ffffff",
+          "photo": ""
+        },
+        {
+          "name_fr": "Noir",
+          "name_ar": "أسود",
+          "swatch": "#111111",
+          "photo": ""
+        }
+      ]
+    }
+  ]
+}
