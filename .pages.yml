@@ -91,7 +91,7 @@ content:
 
   # ---------------- SETTINGS ----------------
   - name: settings
-    label: Réglages (contact, livraison) / إعدادات
+    label: Réglages (contact) / إعدادات
     type: file
     path: data/settings.json
     format: json
@@ -105,13 +105,68 @@ content:
       - { name: address_ar, label: العنوان (عربي), type: string }
       - { name: store_area_fr, label: Quartier boutique FR (retrait), type: string }
       - { name: store_area_ar, label: حي المحل (عربي), type: string }
-      - { name: delivery_fee_alger, label: Frais de livraison Alger (DA), type: number }
-      - { name: delivery_fee_other, label: Frais de livraison autres wilayas (DA), type: number }
-      - { name: free_delivery_threshold, label: Livraison gratuite à partir de (DA), type: number }
-      - { name: wilayas, label: Wilayas proposées (ex "16 Alger"), type: string, list: true }
       - { name: logo_header, label: Logo en-tête (chemin), type: string }
       - { name: logo_footer, label: Logo pied de page (chemin), type: string }
       - { name: logo_choco, label: Logo page chocolats (chemin), type: string }
+
+  # ---------------- DELIVERY ----------------
+  - name: delivery
+    label: Livraison (zones et prix) / التوصيل
+    type: file
+    path: data/delivery.json
+    format: json
+    fields:
+      - { name: free_delivery_threshold, label: "Livraison gratuite à partir de (DA) — 0 = jamais", type: number }
+      - name: zones
+        label: Zones de livraison
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.name_fr} — {fields.price} DA"
+        fields:
+          - { name: name_fr, label: Nom de la zone (Français), type: string, required: true }
+          - { name: name_ar, label: اسم المنطقة (عربي), type: string }
+          - { name: price, label: Prix de livraison (DA), type: number, required: true }
+          - { name: never_free, label: "Jamais gratuite pour cette zone", type: boolean }
+          - { name: hidden, label: "Masquer cette zone", type: boolean }
+
+  # ---------------- BOXES ----------------
+  - name: boxes
+    label: Boîtes (modèles et couleurs) / العلب
+    type: file
+    path: data/boxes.json
+    format: json
+    fields:
+      - { name: custom_text_max, label: "Texte personnalisé : nombre maximum de caractères", type: number }
+      - name: types
+        label: Modèles de boîte
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.name_fr}"
+        fields:
+          - { name: name_fr, label: Nom (Français), type: string, required: true }
+          - { name: name_ar, label: الاسم (عربي), type: string }
+          - { name: photo, label: Photo de la boîte, type: image }
+          - { name: price, label: "Supplément pour cette boîte (DA) — 0 = inclus", type: number }
+          - { name: sizes, label: "Tailles compatibles (6, 12...) — vide = toutes", type: number, list: true }
+          - { name: no_custom_text, label: "Désactiver le texte personnalisé pour ce modèle", type: boolean }
+          - { name: custom_text_price, label: "Supplément texte personnalisé (DA) — 0 = gratuit", type: number }
+          - { name: hidden, label: "Masquer ce modèle", type: boolean }
+          - name: colors
+            label: Couleurs
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.name_fr}"
+            fields:
+              - { name: name_fr, label: Couleur (Français), type: string, required: true }
+              - { name: name_ar, label: اللون (عربي), type: string }
+              - { name: swatch, label: "Code couleur pour la pastille (ex #4a0404)", type: string }
+              - { name: photo, label: Photo de la boîte dans cette couleur, type: image }
 
   # ---------------- SLIDER ----------------
   - name: slides
@@ -607,6 +662,74 @@ content:
             label: "shipping_info"
             type: text
             description: "🚚 <strong>Alger :</strong> {delivery_fee_alger} DA · <strong"
+          - name: shipping_free_from
+            label: "shipping_free_from"
+            type: text
+            description: "<strong>Gratuit dès {free_delivery_threshold} DA</strong>"
+          - name: shipping_choose
+            label: "shipping_choose"
+            type: text
+            description: "Choisissez votre zone pour voir les frais de livraison."
+          - name: zone_required
+            label: "zone_required"
+            type: text
+            description: "Veuillez choisir la zone de livraison et saisir votre adress"
+          - name: cs_box_lbl
+            label: "cs_box_lbl"
+            type: text
+            description: "Boîte"
+          - name: bx_h2
+            label: "bx_h2"
+            type: text
+            description: "Choisissez votre boîte"
+          - name: bx_p
+            label: "bx_p"
+            type: text
+            description: "Le modèle, la couleur et votre texte."
+          - name: bx_color_lbl
+            label: "bx_color_lbl"
+            type: text
+            description: "Couleur"
+          - name: bx_custom_lbl
+            label: "bx_custom_lbl"
+            type: text
+            description: "Personnaliser la boîte avec un texte"
+          - name: bx_text_lbl
+            label: "bx_text_lbl"
+            type: text
+            description: "Texte à écrire sur la boîte"
+          - name: bx_text_ph
+            label: "bx_text_ph"
+            type: text
+            description: "Ex : Félicitations Amina"
+          - name: bx_pick_type
+            label: "bx_pick_type"
+            type: text
+            description: "Choisissez une boîte."
+          - name: bx_pick_color
+            label: "bx_pick_color"
+            type: text
+            description: "Choisissez une couleur."
+          - name: bx_need_text
+            label: "bx_need_text"
+            type: text
+            description: "Écrivez votre texte ou décochez la case."
+          - name: bx_back
+            label: "bx_back"
+            type: text
+            description: "← Chocolats"
+          - name: bx_next
+            label: "bx_next"
+            type: text
+            description: "Récap →"
+          - name: bx_recap_box
+            label: "bx_recap_box"
+            type: text
+            description: "Boîte"
+          - name: bx_recap_text
+            label: "bx_recap_text"
+            type: text
+            description: "Texte personnalisé"
       - name: ar
         label: عربي
         type: object
@@ -1051,3 +1174,71 @@ content:
             label: "shipping_info"
             type: text
             description: "🚚 <strong>الجزائر :</strong> {delivery_fee_alger} دج · <stro"
+          - name: shipping_free_from
+            label: "shipping_free_from"
+            type: text
+            description: "<strong>مجاناً ابتداءً من {free_delivery_threshold} دج</stro"
+          - name: shipping_choose
+            label: "shipping_choose"
+            type: text
+            description: "اختر منطقتك لمعرفة رسوم التوصيل."
+          - name: zone_required
+            label: "zone_required"
+            type: text
+            description: "يرجى اختيار منطقة التوصيل وكتابة العنوان."
+          - name: cs_box_lbl
+            label: "cs_box_lbl"
+            type: text
+            description: "العلبة"
+          - name: bx_h2
+            label: "bx_h2"
+            type: text
+            description: "اختر علبتك"
+          - name: bx_p
+            label: "bx_p"
+            type: text
+            description: "الشكل واللون ونصك الخاص."
+          - name: bx_color_lbl
+            label: "bx_color_lbl"
+            type: text
+            description: "اللون"
+          - name: bx_custom_lbl
+            label: "bx_custom_lbl"
+            type: text
+            description: "إضافة نص خاص على العلبة"
+          - name: bx_text_lbl
+            label: "bx_text_lbl"
+            type: text
+            description: "النص المكتوب على العلبة"
+          - name: bx_text_ph
+            label: "bx_text_ph"
+            type: text
+            description: "مثال: مبروك أمينة"
+          - name: bx_pick_type
+            label: "bx_pick_type"
+            type: text
+            description: "اختر علبة."
+          - name: bx_pick_color
+            label: "bx_pick_color"
+            type: text
+            description: "اختر لوناً."
+          - name: bx_need_text
+            label: "bx_need_text"
+            type: text
+            description: "اكتب النص أو ألغِ التحديد."
+          - name: bx_back
+            label: "bx_back"
+            type: text
+            description: "← الشوكولاتة"
+          - name: bx_next
+            label: "bx_next"
+            type: text
+            description: "الملخص ←"
+          - name: bx_recap_box
+            label: "bx_recap_box"
+            type: text
+            description: "العلبة"
+          - name: bx_recap_text
+            label: "bx_recap_text"
+            type: text
+            description: "نص خاص"
