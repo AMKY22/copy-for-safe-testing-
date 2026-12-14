@@ -1,12 +1,6 @@
 {
   "items": [
     {
-      "label": "Facebook",
-      "enabled": true,
-      "url": "https://www.facebook.com/share/19ubAkoR9e/?mibextid=wwXIfr",
-      "icon": "images/Facebook Webp bigger.webp"
-    },
-    {
       "label": "Instagram",
       "enabled": true,
       "url": "https://www.instagram.com/myzina.traditionnelle?cnvx=MXV5b2c2ZDM5Zno4dA==",
@@ -17,6 +11,12 @@
       "enabled": true,
       "url": "https://www.tiktok.com/@myzina.traditionn?is_from_webapp=1&sender_device=pc",
       "icon": "images/Tiktok webp bigger.webp"
+    },
+    {
+      "label": "Facebook",
+      "enabled": true,
+      "url": "https://www.facebook.com/share/19ubAkoR9e/?mibextid=wwXIfr",
+      "icon": "images/Facebook Webp bigger.webp"
     },
     {
       "label": "Snapchat",
