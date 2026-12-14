@@ -1,6 +1,6 @@
 {
   "hide_box_step": true,
-  "ready_enabled": true,
+  "ready_enabled": false,
   "ready": [
     {
       "name_fr": "30 pieces ",
