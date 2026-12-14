@@ -154,10 +154,11 @@ content:
         list:
           collapsible:
             collapsed: true
-            summary: "{fields.name_fr} — {fields.price} DA"
+            summary: "{fields.name_fr} — {fields.size} pièces — {fields.price} DA"
         fields:
           - { name: name_fr, label: Nom (Français), type: string, required: true }
           - { name: name_ar, label: الاسم (عربي), type: string }
+          - { name: size, label: "Nombre de pièces (le même qu'un format : 6, 12, 20, 30)", type: number, required: true }
           - { name: desc_fr, label: "Contenu / description (Français)", type: string }
           - { name: desc_ar, label: الوصف (عربي), type: string }
           - { name: photo, label: Photo, type: image }
@@ -797,18 +798,22 @@ content:
             label: "recap_boxes_lbl"
             type: text
             description: "coffrets"
-          - name: rz_custom_title
-            label: "rz_custom_title"
+          - name: rz_heading
+            label: "rz_heading"
+            type: text
+            description: "Ou prenez un coffret prêt"
+          - name: rz_own_title
+            label: "rz_own_title"
             type: text
             description: "Personnaliser mon coffret"
-          - name: rz_custom_sub
-            label: "rz_custom_sub"
+          - name: rz_own_sub
+            label: "rz_own_sub"
             type: text
-            description: "Choisissez la taille et vos chocolats"
-          - name: rz_add
-            label: "rz_add"
+            description: "Je choisis mes chocolats"
+          - name: rz_choose
+            label: "rz_choose"
             type: text
-            description: "Commander ce coffret"
+            description: "Choisir ce coffret"
           - name: rz_label
             label: "rz_label"
             type: text
@@ -1365,18 +1370,22 @@ content:
             label: "recap_boxes_lbl"
             type: text
             description: "علب"
-          - name: rz_custom_title
-            label: "rz_custom_title"
+          - name: rz_heading
+            label: "rz_heading"
+            type: text
+            description: "أو اختر علبة جاهزة"
+          - name: rz_own_title
+            label: "rz_own_title"
             type: text
             description: "صمّم علبتك"
-          - name: rz_custom_sub
-            label: "rz_custom_sub"
+          - name: rz_own_sub
+            label: "rz_own_sub"
             type: text
-            description: "اختر الحجم والشوكولاتة"
-          - name: rz_add
-            label: "rz_add"
+            description: "أختار الشوكولاتة بنفسي"
+          - name: rz_choose
+            label: "rz_choose"
             type: text
-            description: "اطلب هذه العلبة"
+            description: "اختر هذه العلبة"
           - name: rz_label
             label: "rz_label"
             type: text
