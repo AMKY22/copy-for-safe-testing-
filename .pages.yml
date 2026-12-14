@@ -141,11 +141,28 @@ content:
 
   # ---------------- BOXES ----------------
   - name: boxes
-    label: Boîtes (modèles et couleurs) / العلب
+    label: Boîtes et coffrets prêts / العلب
     type: file
     path: data/boxes.json
     format: json
     fields:
+      - { name: hide_box_step, label: "⛔ Désactiver l'étape « Choisir la boîte » (activé = le client saute cette étape) / إيقاف خطوة اختيار العلبة", type: boolean }
+      - { name: ready_enabled, label: "✅ Afficher les coffrets prêts / إظهار العلب الجاهزة", type: boolean }
+      - name: ready
+        label: Coffrets prêts (sans personnalisation)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.name_fr} — {fields.price} DA"
+        fields:
+          - { name: name_fr, label: Nom (Français), type: string, required: true }
+          - { name: name_ar, label: الاسم (عربي), type: string }
+          - { name: desc_fr, label: "Contenu / description (Français)", type: string }
+          - { name: desc_ar, label: الوصف (عربي), type: string }
+          - { name: photo, label: Photo, type: image }
+          - { name: price, label: Prix du coffret (DA), type: number, required: true }
+          - { name: hidden, label: "Masquer ce coffret", type: boolean }
       - { name: custom_text_max, label: "Texte personnalisé : nombre maximum de caractères", type: number }
       - name: types
         label: Modèles de boîte
@@ -780,6 +797,22 @@ content:
             label: "recap_boxes_lbl"
             type: text
             description: "coffrets"
+          - name: rz_custom_title
+            label: "rz_custom_title"
+            type: text
+            description: "Personnaliser mon coffret"
+          - name: rz_custom_sub
+            label: "rz_custom_sub"
+            type: text
+            description: "Choisissez la taille et vos chocolats"
+          - name: rz_add
+            label: "rz_add"
+            type: text
+            description: "Commander ce coffret"
+          - name: rz_label
+            label: "rz_label"
+            type: text
+            description: "Coffret prêt"
       - name: ar
         label: عربي
         type: object
@@ -1332,3 +1365,19 @@ content:
             label: "recap_boxes_lbl"
             type: text
             description: "علب"
+          - name: rz_custom_title
+            label: "rz_custom_title"
+            type: text
+            description: "صمّم علبتك"
+          - name: rz_custom_sub
+            label: "rz_custom_sub"
+            type: text
+            description: "اختر الحجم والشوكولاتة"
+          - name: rz_add
+            label: "rz_add"
+            type: text
+            description: "اطلب هذه العلبة"
+          - name: rz_label
+            label: "rz_label"
+            type: text
+            description: "علبة جاهزة"
