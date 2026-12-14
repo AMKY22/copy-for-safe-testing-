@@ -457,6 +457,15 @@ footer{padding:5rem 1.5rem 3.5rem;text-align:center;background:#fff;border-top:2
 .bx-text-wrap{margin-top:.8rem;}
 .bx-actions{display:flex;justify-content:center;gap:10px;margin-top:1.5rem;flex-wrap:wrap;}
 
+/* ready boxes */
+.rz-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;max-width:740px;margin:1.8rem auto 0;}
+@media(min-width:680px){.rz-grid{grid-template-columns:repeat(3,1fr);}}
+.rz-grid .bx-card{cursor:default;}
+.rz-grid .rz-custom{cursor:pointer;justify-content:center;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,153,58,.3);padding-bottom:.6rem;}
+.rz-desc{font-size:.78rem;font-style:italic;color:rgba(245,234,214,.72);padding:0 .6rem .4rem;line-height:1.5;}
+.rz-add{margin:auto .6rem .7rem;min-height:46px;border:none;border-radius:10px;background:var(--gold);color:var(--choco-deep);font:inherit;font-size:.82rem;font-weight:900;cursor:pointer;padding:8px;}
+#cp1_title{scroll-margin-top:90px;}
+
 /* multi-box */
 .c-cnt-left{min-width:0;}
 @media(max-width:420px){.c-cnt-back{padding:12px 10px;font-size:.72rem;}.c-cnt-next{padding:12px 14px;font-size:.78rem;}}
@@ -819,7 +828,8 @@ document.addEventListener('click', function(e){
 </div>
 <div class="c-panels-wrap">
   <div class="c-panel active" id="cpanel1">
-    <div class="c-panel-title"><h2 data-key="cp1_h2">Choisissez votre format</h2><p data-key="cp1_p">Chaque coffret est une expérience unique !</p></div>
+    <div class="rz-grid" id="ready_grid" style="display:none;"></div>
+    <div class="c-panel-title" id="cp1_title"><h2 data-key="cp1_h2">Choisissez votre format</h2><p data-key="cp1_p">Chaque coffret est une expérience unique !</p></div>
     <div class="box-grid" id="box_grid_container"></div>
     <div class="plan-list" id="plan_list"></div>
     <p class="c-err-msg" id="c_err1" data-key="c_err1">Veuillez sélectionner un format pour continuer.</p>
@@ -1064,6 +1074,7 @@ function curB(){return boxes[curBox]||null;}
 function boxTotal(bx){return Object.values(bx.q).reduce((a,b)=>a+b,0);}
 function pieceLabel(){const s=CHOCO_DATA[currentLang].box_sizes[0];return s?s.label:'';}
 function getBoxTypes(size){
+  if(BOXES.hide_box_step)return [];
   return (BOXES.types||[]).filter(b=>{
     if(!b||b.hidden||!loc(b))return false;
     const sizes=(b.sizes||[]).map(Number).filter(Boolean);
@@ -1417,7 +1428,7 @@ function chocoGoToStep(step){
     }
     document.getElementById('c_err2').style.display='none';
   }
-  const hasBoxes=boxes.some(b=>getBoxTypes(b.size).length>0);
+  const hasBoxes=boxes.length?boxes.some(b=>getBoxTypes(b.size).length>0):getBoxTypes(0).length>0;
   if(step===3&&!hasBoxes)step=4;
   document.getElementById('c_err3').style.display='none';
   if(step===3){if(chocoStep===2)curBox=0;renderBoxStep();}
@@ -1445,7 +1456,56 @@ function chocoGoToStep(step){
   document.getElementById('c_counter').style.display=step===2?'grid':'none';
   window.scrollTo({top:0,behavior:'smooth'});
 }
+/* READY BOXES — edited in data/boxes.json */
+const RZ_TXT={
+  fr:{rz_custom_title:'Personnaliser mon coffret',rz_custom_sub:'Choisissez la taille et vos chocolats',rz_add:'Commander ce coffret',rz_label:'Coffret prêt'},
+  ar:{rz_custom_title:'صمّم علبتك',rz_custom_sub:'اختر الحجم والشوكولاتة',rz_add:'اطلب هذه العلبة',rz_label:'علبة جاهزة'}
+};
+function rzTxt(k){return TRANS[currentLang][k]||RZ_TXT[currentLang][k];}
+function getReadyBoxes(){
+  if(!BOXES.ready_enabled)return [];
+  return (BOXES.ready||[]).filter(r=>r&&!r.hidden&&loc(r)&&money(r.price)>0);
+}
+function readyDesc(r){return r['desc_'+currentLang]||r.desc_fr||r.desc_ar||'';}
+function renderReadyBoxes(){
+  const grid=document.getElementById('ready_grid'),list=getReadyBoxes();
+  grid.style.display=list.length?'grid':'none';
+  if(!list.length){grid.innerHTML='';return;}
+  grid.innerHTML=`<button type="button" class="bx-card rz-custom" onclick="showCustomBox()"><span class="bx-photo">✨</span><span class="bx-name">${esc(rzTxt('rz_custom_title'))}</span><span class="rz-desc">${esc(rzTxt('rz_custom_sub'))}</span></button>`+
+    list.map((r,i)=>`<div class="bx-card">${r.photo?photoHtml(r.photo,loc(r),'bx-photo'):'<span class="bx-photo">🎁</span>'}<span class="bx-name">${esc(loc(r))}</span><span class="rz-desc">${esc(readyDesc(r))}</span><span class="bx-price">${fmtNum(money(r.price),currentLang)} DA</span><button type="button" class="rz-add" onclick="addReadyBox(${i})">${esc(rzTxt('rz_add'))}</button></div>`).join('');
+}
+function showCustomBox(){document.getElementById('cp1_title').scrollIntoView({behavior:'smooth'});}
+function addReadyBox(i){
+  const r=getReadyBoxes()[i];
+  if(!r||coffretBusy)return;
+  coffretBusy=true;setTimeout(()=>coffretBusy=false,1600);
+  const key=`ready_${r.name_fr||r.name_ar}`,price=money(r.price),info=readyDesc(r)||rzTxt('rz_label');
+  const ex=cart.find(x=>x.variantKey===key);
+  if(ex)ex.qty++;
+  else cart.push({id:Date.now(),variantKey:key,productId:'ready_box',name:`🎁 ${loc(r)}`,variantName:info,details:`${rzTxt('rz_label')} : ${info}`,variant:'ready_box',qty:1,price,originalPrice:null});
+  fbq('track', 'AddToCart', {
+    value: 0.01,
+    currency: 'USD',
+    contents: [
+      { id: 'ready_box' }
+    ],
+  });
+  finishCoffret([`${esc(loc(r))} — ${price.toLocaleString()} DA`]);
+}
+/* shared by custom and ready boxes: banner, confetti, go to the order form */
+function finishCoffret(lines){
+  const t=TRANS[currentLang];
+  document.getElementById('choco_transfer_banner').style.display='block';
+  document.getElementById('banner_title_txt').textContent=t.banner_title_choco;
+  document.getElementById('banner_detail_txt').innerHTML=`${t.banner_detail_choco}<br><strong style="color:var(--gold2);">${lines.join('<br>')}</strong>`;
+  updateCartUI();
+  confetti({particleCount:160,spread:130,origin:{y:.6},colors:['#c9993a','#e8c86d','#1a0a00','#27ae60']});
+  showChocoToast(t.choco_added,false);
+  setTimeout(()=>{closeChocoPage();setTimeout(()=>document.getElementById('commande').scrollIntoView({behavior:'smooth'}),400);},1500);
+}
+
 function renderBoxSizes(){
+  renderReadyBoxes();
   const data=CHOCO_DATA[currentLang],t=TRANS[currentLang];
   const count=s=>plan.filter(x=>x===s).length;
   let html=data.box_sizes.map(b=>`<div class="box-card${count(b.size)?' selected':''}" onclick="addPlan(${b.size})">${b.badge?`<span class="box-badge">${b.badge}</span>`:''}<span class="box-check">×${count(b.size)}</span><div class="box-num">${b.size}</div><div class="box-label">${b.label}</div>${b.discount>0?`<div class="box-discount-pill">-${Math.round(b.discount*100)}%</div>`:''}</div>`).join('');
@@ -1558,13 +1618,7 @@ function validateCoffret(){
       { id: 'choco_box' }
     ],
   });
-  const banner=document.getElementById('choco_transfer_banner');
-  banner.style.display='block';
-  document.getElementById('banner_title_txt').textContent=t.banner_title_choco;
-  document.getElementById('banner_detail_txt').innerHTML=`${t.banner_detail_choco}<br><strong style="color:var(--gold2);">${lines.join('<br>')}</strong>`;
-  confetti({particleCount:160,spread:130,origin:{y:.6},colors:['#c9993a','#e8c86d','#1a0a00','#27ae60']});
-  showChocoToast(t.choco_added,false);
-  setTimeout(()=>{closeChocoPage();updateCartUI();setTimeout(()=>document.getElementById('commande').scrollIntoView({behavior:'smooth'}),400);},1500);
+  finishCoffret(lines);
 }
 function spawnParticle(id){
   const card=document.getElementById('cccard_'+id);if(!card)return;
