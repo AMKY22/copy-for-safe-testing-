@@ -1,5 +1,5 @@
 {
-  "hide_box_step": true,
+  "hide_box_step": false,
   "ready_enabled": true,
   "ready": [
     {
