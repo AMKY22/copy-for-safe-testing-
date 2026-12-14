@@ -2,27 +2,21 @@
   "items": [
     {
       "label": "Facebook",
-      "enabled": false,
-      "url": "",
-      "icon": ""
+      "enabled": true,
+      "url": "https://www.facebook.com/share/19ubAkoR9e/?mibextid=wwXIfr",
+      "icon": "images/Facebook-Logo-PNG8.png"
     },
     {
       "label": "Instagram",
-      "enabled": false,
-      "url": "",
-      "icon": ""
+      "enabled": false
     },
     {
       "label": "TikTok",
-      "enabled": false,
-      "url": "",
-      "icon": ""
+      "enabled": false
     },
     {
       "label": "Snapchat",
-      "enabled": false,
-      "url": "",
-      "icon": ""
+      "enabled": false
     }
   ]
 }
