@@ -147,6 +147,8 @@ content:
     format: json
     fields:
       - { name: hide_box_step, label: "⛔ Désactiver l'étape « Choisir la boîte » (activé = le client saute cette étape) / إيقاف خطوة اختيار العلبة", type: boolean }
+      - { name: skipped_note_fr, label: "Message affiché quand l'étape boîte est désactivée (Français) — vide = message par défaut", type: text }
+      - { name: skipped_note_ar, label: "الرسالة عند إيقاف خطوة العلبة (عربي) — فارغ = الرسالة الافتراضية", type: text }
       - { name: ready_enabled, label: "✅ Afficher les coffrets prêts / إظهار العلب الجاهزة", type: boolean }
       - name: ready
         label: Coffrets prêts (sans personnalisation)
@@ -235,8 +237,30 @@ content:
     path: data/trust.json
     format: json
     fields:
+      - { name: use_photo_icons, label: "🖼️ Utiliser des icônes photo (activé = remplace les petits symboles ✦ par vos images) / استعمال أيقونات صور", type: boolean }
+      - { name: icons, label: "Icônes photo — l'icône n°1 va avec la phrase n°1, n°2 avec la phrase n°2, etc. (laisser vide = garder le symbole)", type: image, list: true }
       - { name: fr, label: Phrases (Français), type: string, list: true }
       - { name: ar, label: العبارات (عربي), type: string, list: true }
+
+  # ---------------- SOCIAL LINKS ----------------
+  - name: socials
+    label: Réseaux sociaux (pied de page) / مواقع التواصل
+    type: file
+    path: data/socials.json
+    format: json
+    fields:
+      - name: items
+        label: "Réseaux — ajoutez-en un (ex Snapchat) avec le bouton +"
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.label}"
+        fields:
+          - { name: label, label: "Nom du réseau (ex Instagram)", type: string, required: true }
+          - { name: enabled, label: "✅ Afficher ce réseau sur le site (désactivé = caché)", type: boolean }
+          - { name: url, label: "Lien (ex https://instagram.com/myzina)", type: string }
+          - { name: icon, label: "Icône (image) — sans icône, le nom s'affiche en texte", type: image }
 
   # ---------------- TEXTS ----------------
   # Placeholders like {phone}, {delivery_fee_alger}, {free_delivery_threshold}, {store_area} are filled in automatically from Réglages. Do not remove them.
