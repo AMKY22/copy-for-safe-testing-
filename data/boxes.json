@@ -1,6 +1,15 @@
 {
   "hide_box_step": true,
-  "ready_enabled": false,
+  "ready_enabled": true,
+  "ready": [
+    {
+      "name_fr": "30 pieces ",
+      "size": 30,
+      "photo": "images/make this as a clean photo on a  858622 oxO_result.webp",
+      "price": 2250,
+      "hidden": false
+    }
+  ],
   "custom_text_max": 40,
   "types": [
     {
