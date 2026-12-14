@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "label": "Facebook",
+      "enabled": false,
+      "url": "",
+      "icon": ""
+    },
+    {
+      "label": "Instagram",
+      "enabled": false,
+      "url": "",
+      "icon": ""
+    },
+    {
+      "label": "TikTok",
+      "enabled": false,
+      "url": "",
+      "icon": ""
+    },
+    {
+      "label": "Snapchat",
+      "enabled": false,
+      "url": "",
+      "icon": ""
+    }
+  ]
+}
