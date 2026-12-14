@@ -458,13 +458,13 @@ footer{padding:5rem 1.5rem 3.5rem;text-align:center;background:#fff;border-top:2
 .bx-actions{display:flex;justify-content:center;gap:10px;margin-top:1.5rem;flex-wrap:wrap;}
 
 /* ready boxes */
-.rz-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;max-width:740px;margin:1.8rem auto 0;}
+.rz-wrap{max-width:740px;margin:0 auto 1.5rem;}
+.rz-head{text-align:center;color:var(--gold2);font-weight:700;margin-bottom:.8rem;}
+.rz-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;}
 @media(min-width:680px){.rz-grid{grid-template-columns:repeat(3,1fr);}}
-.rz-grid .bx-card{cursor:default;}
-.rz-grid .rz-custom{cursor:pointer;justify-content:center;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,153,58,.3);padding-bottom:.6rem;}
+.rz-grid .rz-own{justify-content:center;padding-bottom:.6rem;}
 .rz-desc{font-size:.78rem;font-style:italic;color:rgba(245,234,214,.72);padding:0 .6rem .4rem;line-height:1.5;}
-.rz-add{margin:auto .6rem .7rem;min-height:46px;border:none;border-radius:10px;background:var(--gold);color:var(--choco-deep);font:inherit;font-size:.82rem;font-weight:900;cursor:pointer;padding:8px;}
-#cp1_title{scroll-margin-top:90px;}
+.rz-add{display:block;margin:auto .6rem .7rem;padding:10px 8px;border-radius:10px;background:var(--gold);color:var(--choco-deep);font-size:.82rem;font-weight:900;}
 
 /* multi-box */
 .c-cnt-left{min-width:0;}
@@ -828,16 +828,17 @@ document.addEventListener('click', function(e){
 </div>
 <div class="c-panels-wrap">
   <div class="c-panel active" id="cpanel1">
-    <div class="rz-grid" id="ready_grid" style="display:none;"></div>
-    <div class="c-panel-title" id="cp1_title"><h2 data-key="cp1_h2">Choisissez votre format</h2><p data-key="cp1_p">Chaque coffret est une expérience unique !</p></div>
+    <div class="c-panel-title"><h2 data-key="cp1_h2">Choisissez votre format</h2><p data-key="cp1_p">Chaque coffret est une expérience unique !</p></div>
     <div class="box-grid" id="box_grid_container"></div>
     <div class="plan-list" id="plan_list"></div>
     <p class="c-err-msg" id="c_err1" data-key="c_err1">Veuillez sélectionner un format pour continuer.</p>
     <div class="step1-cta"><button class="step1-next-btn" id="step1_next_btn" onclick="chocoGoToStep(2)" data-key="cp1_next">Choisir mes chocolats →</button></div>
+    <div class="rz-wrap" id="ready_first" style="display:none;"></div>
   </div>
   <div class="c-panel" id="cpanel2">
     <div class="c-panel-title"><h2 data-key="cp2_h2">Choisissez vos chocolats</h2><p data-key="cp2_p">Appuyez sur + pour ajouter.</p></div>
     <div class="box-tabs" id="box_tabs"></div>
+    <div class="rz-wrap" id="ready_pick" style="display:none;"></div>
     <div class="choco-grid" id="choco_grid"></div>
     <p class="c-err-msg" id="c_err2"></p>
   </div>
@@ -1069,9 +1070,9 @@ function renderShippingInfo(zone){
 }
 
 /* BOX CHOOSER — edited in data/boxes.json */
-function blankBox(size){return {size,q:{},type:null,color:null,custom:false,text:''};}
+function blankBox(size){return {size,q:{},ready:null,type:null,color:null,custom:false,text:''};}
 function curB(){return boxes[curBox]||null;}
-function boxTotal(bx){return Object.values(bx.q).reduce((a,b)=>a+b,0);}
+function boxTotal(bx){return bx.ready?bx.size:Object.values(bx.q).reduce((a,b)=>a+b,0);}
 function pieceLabel(){const s=CHOCO_DATA[currentLang].box_sizes[0];return s?s.label:'';}
 function getBoxTypes(size){
   if(BOXES.hide_box_step)return [];
@@ -1162,12 +1163,13 @@ function sizeDiscount(size){
   return s?s.discount:(d.custom&&d.custom.enabled?d.custom.discount:0);
 }
 function getPricing(bx){
-  const items=CHOCO_DATA[currentLang].chocolates.filter(c=>(bx.q[c.id]||0)>0);
-  const base=items.reduce((s,c)=>s+bx.q[c.id]*c.price_per,0);
-  const discount=sizeDiscount(bx.size),savings=Math.round(base*discount);
+  const ready=getReady(bx);
+  const items=ready?[]:CHOCO_DATA[currentLang].chocolates.filter(c=>(bx.q[c.id]||0)>0);
+  const base=ready?money(ready.price):items.reduce((s,c)=>s+bx.q[c.id]*c.price_per,0);
+  const discount=ready?0:sizeDiscount(bx.size),savings=Math.round(base*discount);
   const chosen=getChosenBox(bx);
   const extras=chosen?chosen.price+chosen.customPrice:0;
-  return {items,base,discount,savings,chosen,extras,final:base-savings+extras};
+  return {ready,items,base,discount,savings,chosen,extras,final:base-savings+extras};
 }
 
 /* PRODUCTS */
@@ -1406,7 +1408,7 @@ function addPlan(size){
   plan.push(size);document.getElementById('c_err1').style.display='none';renderBoxSizes();
   showChocoToast(`${t.recap_box_lbl} ${plan.length} · ${size} ${pieceLabel()}`,false);
 }
-function removePlan(i){plan.splice(i,1);renderBoxSizes();}
+function removePlan(i){plan.splice(i,1);if(i<boxes.length)boxes.splice(i,1);curBox=0;renderBoxSizes();}
 function addCustomPlan(){
   const c=CHOCO_DATA[currentLang].custom,t=TRANS[currentLang];
   const v=parseInt(document.getElementById('cz_input').value,10);
@@ -1442,7 +1444,10 @@ function chocoGoToStep(step){
     }
     renderRecap();
   }
-  if(step===2){renderChocoCards();}
+  if(step===2){
+    if(chocoStep===1){const i=boxes.findIndex(b=>boxTotal(b)!==b.size);curBox=i<0?0:i;}
+    renderChocoCards();
+  }
   chocoStep=step;
   [1,2,3,4].forEach(i=>{
     document.getElementById('cpanel'+i).classList.toggle('active',i===step);
@@ -1456,43 +1461,56 @@ function chocoGoToStep(step){
   document.getElementById('c_counter').style.display=step===2?'grid':'none';
   window.scrollTo({top:0,behavior:'smooth'});
 }
-/* READY BOXES — edited in data/boxes.json */
+/* READY BOXES — edited in data/boxes.json. A ready box is a pre-made assortment for one size. */
 const RZ_TXT={
-  fr:{rz_custom_title:'Personnaliser mon coffret',rz_custom_sub:'Choisissez la taille et vos chocolats',rz_add:'Commander ce coffret',rz_label:'Coffret prêt'},
-  ar:{rz_custom_title:'صمّم علبتك',rz_custom_sub:'اختر الحجم والشوكولاتة',rz_add:'اطلب هذه العلبة',rz_label:'علبة جاهزة'}
+  fr:{rz_heading:'Ou prenez un coffret prêt',rz_own_title:'Personnaliser mon coffret',rz_own_sub:'Je choisis mes chocolats',rz_choose:'Choisir ce coffret',rz_label:'Coffret prêt'},
+  ar:{rz_heading:'أو اختر علبة جاهزة',rz_own_title:'صمّم علبتك',rz_own_sub:'أختار الشوكولاتة بنفسي',rz_choose:'اختر هذه العلبة',rz_label:'علبة جاهزة'}
 };
 function rzTxt(k){return TRANS[currentLang][k]||RZ_TXT[currentLang][k];}
 function getReadyBoxes(){
   if(!BOXES.ready_enabled)return [];
-  return (BOXES.ready||[]).filter(r=>r&&!r.hidden&&loc(r)&&money(r.price)>0);
+  return (BOXES.ready||[]).filter(r=>r&&!r.hidden&&loc(r)&&money(r.price)>0&&money(r.size)>0);
 }
+function readyKey(r){return r.name_fr||r.name_ar;}
 function readyDesc(r){return r['desc_'+currentLang]||r.desc_fr||r.desc_ar||'';}
-function renderReadyBoxes(){
-  const grid=document.getElementById('ready_grid'),list=getReadyBoxes();
-  grid.style.display=list.length?'grid':'none';
-  if(!list.length){grid.innerHTML='';return;}
-  grid.innerHTML=`<button type="button" class="bx-card rz-custom" onclick="showCustomBox()"><span class="bx-photo">✨</span><span class="bx-name">${esc(rzTxt('rz_custom_title'))}</span><span class="rz-desc">${esc(rzTxt('rz_custom_sub'))}</span></button>`+
-    list.map((r,i)=>`<div class="bx-card">${r.photo?photoHtml(r.photo,loc(r),'bx-photo'):'<span class="bx-photo">🎁</span>'}<span class="bx-name">${esc(loc(r))}</span><span class="rz-desc">${esc(readyDesc(r))}</span><span class="bx-price">${fmtNum(money(r.price),currentLang)} DA</span><button type="button" class="rz-add" onclick="addReadyBox(${i})">${esc(rzTxt('rz_add'))}</button></div>`).join('');
+function getReady(bx){return bx&&bx.ready?getReadyBoxes().find(r=>readyKey(r)===bx.ready&&money(r.size)===bx.size)||null:null;}
+function readyCard(r,onclick,selected){
+  return `<button type="button" class="bx-card${selected?' selected':''}" onclick="${onclick}">${r.photo?photoHtml(r.photo,loc(r),'bx-photo'):'<span class="bx-photo">🎁</span>'}<span class="bx-name">${esc(loc(r))}</span><span class="rz-desc">${money(r.size)} ${esc(pieceLabel())}${readyDesc(r)?' · '+esc(readyDesc(r)):''}</span><span class="bx-price">${fmtNum(money(r.price),currentLang)} DA</span><span class="rz-add">${esc(rzTxt('rz_choose'))}</span></button>`;
 }
-function showCustomBox(){document.getElementById('cp1_title').scrollIntoView({behavior:'smooth'});}
+/* step 1: every ready box, below the formats */
+function renderReadyFirst(){
+  const el=document.getElementById('ready_first'),list=getReadyBoxes();
+  el.style.display=list.length?'block':'none';
+  el.innerHTML=list.length?`<div class="rz-head">${esc(rzTxt('rz_heading'))}</div><div class="rz-grid">${list.map((r,i)=>readyCard(r,`addReadyBox(${i})`,false)).join('')}</div>`:'';
+}
+/* step 2: "make my own" + the ready boxes of the current size */
+function renderReadyPick(){
+  const el=document.getElementById('ready_pick'),bx=curB();
+  const list=bx?getReadyBoxes().filter(r=>money(r.size)===bx.size):[];
+  const chosen=getReady(bx);
+  document.getElementById('choco_grid').style.display=chosen?'none':'';
+  el.style.display=list.length?'block':'none';
+  el.innerHTML=list.length?`<div class="rz-grid"><button type="button" class="bx-card rz-own${chosen?'':' selected'}" onclick="pickReady(-1)"><span class="bx-photo">✨</span><span class="bx-name">${esc(rzTxt('rz_own_title'))}</span><span class="rz-desc">${esc(rzTxt('rz_own_sub'))}</span></button>${list.map((r,i)=>readyCard(r,`pickReady(${i})`,chosen===r)).join('')}</div>`:'';
+}
+function pickReady(i){
+  const bx=curB();if(!bx)return;
+  const r=i<0?null:getReadyBoxes().filter(x=>money(x.size)===bx.size)[i];
+  bx.ready=r?readyKey(r):null;
+  document.getElementById('c_err2').style.display='none';
+  renderChocoCards();
+  if(r)counterNext();
+}
 function addReadyBox(i){
-  const r=getReadyBoxes()[i];
-  if(!r||coffretBusy)return;
-  coffretBusy=true;setTimeout(()=>coffretBusy=false,1600);
-  const key=`ready_${r.name_fr||r.name_ar}`,price=money(r.price),info=readyDesc(r)||rzTxt('rz_label');
-  const ex=cart.find(x=>x.variantKey===key);
-  if(ex)ex.qty++;
-  else cart.push({id:Date.now(),variantKey:key,productId:'ready_box',name:`🎁 ${loc(r)}`,variantName:info,details:`${rzTxt('rz_label')} : ${info}`,variant:'ready_box',qty:1,price,originalPrice:null});
-  fbq('track', 'AddToCart', {
-    value: 0.01,
-    currency: 'USD',
-    contents: [
-      { id: 'ready_box' }
-    ],
-  });
-  finishCoffret([`${esc(loc(r))} — ${price.toLocaleString()} DA`]);
+  const r=getReadyBoxes()[i];if(!r)return;
+  if(plan.length>=10){showChocoToast(TRANS[currentLang].plan_max,true);return;}
+  plan.push(money(r.size));syncBoxes();
+  boxes[boxes.length-1].ready=readyKey(r);
+  renderBoxSizes();
+  if(boxes.every(b=>boxTotal(b)===b.size))chocoGoToStep(3);
+  else showChocoToast(`${loc(r)} ✓`,false);
 }
-/* shared by custom and ready boxes: banner, confetti, go to the order form */
+
+/* after validating: banner, confetti, go to the order form */
 function finishCoffret(lines){
   const t=TRANS[currentLang];
   document.getElementById('choco_transfer_banner').style.display='block';
@@ -1505,14 +1523,14 @@ function finishCoffret(lines){
 }
 
 function renderBoxSizes(){
-  renderReadyBoxes();
+  renderReadyFirst();
   const data=CHOCO_DATA[currentLang],t=TRANS[currentLang];
   const count=s=>plan.filter(x=>x===s).length;
   let html=data.box_sizes.map(b=>`<div class="box-card${count(b.size)?' selected':''}" onclick="addPlan(${b.size})">${b.badge?`<span class="box-badge">${b.badge}</span>`:''}<span class="box-check">×${count(b.size)}</span><div class="box-num">${b.size}</div><div class="box-label">${b.label}</div>${b.discount>0?`<div class="box-discount-pill">-${Math.round(b.discount*100)}%</div>`:''}</div>`).join('');
   const c=data.custom;
   if(c&&c.enabled)html+=`<div class="box-card box-custom"><label class="bx-label" for="cz_input">${t.cz_lbl.replace('{min}',c.min).replace('{max}',c.max)}</label>${c.discount>0?`<span class="box-discount-pill">-${Math.round(c.discount*100)}%</span>`:''}<input type="number" id="cz_input" inputmode="numeric" min="${c.min}" max="${c.max}" placeholder="${c.min}+"><button type="button" class="cz-add" onclick="addCustomPlan()">${t.cz_add}</button></div>`;
   document.getElementById('box_grid_container').innerHTML=html;
-  document.getElementById('plan_list').innerHTML=plan.length?`<span class="bx-label">${t.plan_lbl}</span>`+plan.map((s,i)=>`<span class="plan-chip">${t.recap_box_lbl} ${i+1} · ${s} ${pieceLabel()}<button type="button" onclick="removePlan(${i})" aria-label="✕">✕</button></span>`).join(''):'';
+  document.getElementById('plan_list').innerHTML=plan.length?`<span class="bx-label">${t.plan_lbl}</span>`+plan.map((s,i)=>`<span class="plan-chip">${t.recap_box_lbl} ${i+1} · ${s} ${pieceLabel()}${getReady(boxes[i])?' · '+esc(loc(getReady(boxes[i]))):''}<button type="button" onclick="removePlan(${i})" aria-label="✕">✕</button></span>`).join(''):'';
 }
 function renderChocoCards(){
   const data=CHOCO_DATA[currentLang],bx=curB(),q=bx?bx.q:{};
@@ -1528,6 +1546,7 @@ function renderChocoCards(){
       </div>
     </div>`;
   }).join('');
+  renderReadyPick();
   if(bx)updateCounter();else renderTabs();
 }
 function ccChange(id,delta){
@@ -1572,6 +1591,10 @@ function renderRecap(){
     const p=getPricing(bx);orig+=p.base+p.extras;sav+=p.savings;fin+=p.final;if(p.discount>0)pcts.add(Math.round(p.discount*100));
     if(boxes.length>1)html+=`<div class="recap-box-head">${t.recap_box_lbl} ${i+1} · ${bx.size} ${pl}${p.discount>0?` (-${Math.round(p.discount*100)}%)`:''}</div>`;
     html+=p.items.map(c=>{const qty=bx.q[c.id];return `<div class="recap-item"><img class="recap-thumb" src="${c.img}" alt="${c.name}"><div class="recap-info"><div class="recap-name">${c.name}</div><div class="recap-qty">${qty} × ${c.price_per} DA</div></div><div class="recap-sub-total">${(qty*c.price_per).toLocaleString()} DA</div></div>`;}).join('');
+    if(p.ready){
+      const r=p.ready;
+      html+=`<div class="recap-item">${r.photo?photoHtml(r.photo,loc(r),'recap-thumb'):'<span class="recap-thumb" style="display:flex;align-items:center;justify-content:center;">🎁</span>'}<div class="recap-info"><div class="recap-name">${rzTxt('rz_label')} : ${esc(loc(r))}</div><div class="recap-qty">${esc(readyDesc(r))}</div></div><div class="recap-sub-total">${p.base.toLocaleString()} DA</div></div>`;
+    }
     const chosen=p.chosen;
     if(chosen){
       const photo=boxPhoto(chosen);
@@ -1598,8 +1621,8 @@ function validateCoffret(){
   const t=TRANS[currentLang],pl=pieceLabel();
   let totalAll=0;const lines=[];
   boxes.forEach((bx,i)=>{
-    const {items,base,discount,chosen,extras,final}=getPricing(bx);
-    const itemsStr=items.map(c=>`${bx.q[c.id]}x ${c.name}`).join(', ');
+    const {ready,items,base,discount,chosen,extras,final}=getPricing(bx);
+    const itemsStr=ready?`${rzTxt('rz_label')}: ${loc(ready)}${readyDesc(ready)?' ('+readyDesc(ready)+')':''}`:items.map(c=>`${bx.q[c.id]}x ${c.name}`).join(', ');
     const boxLabel=`${t.recap_box_lbl} ${bx.size} ${pl}`;
     const discInfo=discount>0?` (-${Math.round(discount*100)}%)`:'';
     const parts=[];
